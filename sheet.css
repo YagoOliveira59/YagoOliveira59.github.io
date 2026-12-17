@@ -180,6 +180,7 @@ h3{font-weight:600;font-size:2.3rem;line-height:1.05}
 .fig .scroll{max-width:124rem;margin:0 auto}
 .fig svg{display:block;width:100%;height:auto;min-width:86rem}
 .fig figcaption{max-width:124rem;margin:2rem auto 0;color:var(--ink3);font-size:1.5rem}
+.fig video{display:block;width:100%;max-width:124rem;height:auto;margin:0 auto;border:1px solid var(--line);background:#111010}
 
 /* tabelas */
 table{width:100%;border-collapse:collapse}
