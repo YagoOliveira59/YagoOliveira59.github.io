@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yago Oliveira · Case studies</title>
+<meta name="description" content="Two projects by Yago Oliveira, Tech Lead and Senior Software Engineer, told as design docs: a security engineering platform with measured detection and precision, and a multi-tenant, offline-first SaaS for connected devices.">
+<meta name="author" content="Yago Oliveira">
+<link rel="canonical" href="https://yagooliveira59.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yago Oliveira · Case studies">
+<meta property="og:title" content="Yago Oliveira · Case studies">
+<meta property="og:description" content="Two projects told as design docs: a security engineering platform with measured detection and precision, and a multi-tenant, offline-first SaaS for connected devices.">
+<meta property="og:url" content="https://yagooliveira59.github.io/">
+<meta property="og:image" content="https://yagooliveira59.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blueprint drawings of two systems: a security evidence engine and a device fleet connected to a cloud API.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Host+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="Yago Oliveira, case studies">
+    <span class="ym">YO</span>
+    <span><b>Yago Oliveira</b><small>Case studies</small></span>
+  </a>
+  <nav aria-label="Pages">
+    <a class="nc" href="security-platform/">Security platform</a>
+    <a class="nc" href="device-platform/">Device platform</a>
+    <a class="nc" href="https://github.com/YagoOliveira59">GitHub</a>
+    <a class="nc cta" href="https://www.linkedin.com/in/yagooliveira599/">LinkedIn<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></a>
+  </nav>
+</header>
+
+<main>
+<section class="hbar" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
+  <div class="ht">
+    <span class="lab">Case studies · 2 projects</span>
+    <h1>Yago Oliveira</h1>
+  </div>
+  <div class="hl"><p>Tech Lead and Senior Software Engineer. I design and build distributed systems on the cloud, with application security and applied AI. These are two of my own projects, written as design docs: the problem, the architecture, the decisions and what each one cost, and the measured results.</p></div>
+</section>
+
+<section class="cases">
+  <article class="case">
+    <a class="field cf" href="security-platform/" aria-label="Open case study 1, security engineering platform">
+      <i class="fr"></i><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
+      <svg class="art" viewBox="0 0 1200 470" role="img" aria-label="Source code, scanner SARIF, live probes and documents feed one deterministic engine. It checks evidence against a knowledge graph of 95 controls and feeds a CI gate, a framework report and MCP tools that AI agents reach through a grounding guard.">
+    <defs>
+      <pattern id="ph" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="pi" x1="0" y1="0" x2="0" y2="5"/></pattern>
+      <marker id="a1" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="fk" d="M0 .5L8 4L0 7.5z"/></marker>
+    </defs>
+    <line class="ln" x1="20" y1="420" x2="1180" y2="420"/>
+    <!-- entradas -->
+    <rect class="ln fp" x="58" y="32" width="110" height="58"/>
+    <rect class="ln fp" x="48" y="40" width="110" height="58"/>
+    <path class="lm" d="M60 54h60M70 63h70M70 72h44M60 81h52"/>
+    <text class="t" x="48" y="116">SOURCE CODE · AST</text>
+    <rect class="ln fp" x="48" y="134" width="110" height="58"/>
+    <rect class="ln fh" x="58" y="144" width="58" height="22"/>
+    <path class="ln" d="M58 176h8v8h-8zM70 176h8v8h-8zM82 176h8v8h-8zM94 176h8v8h-8zM106 176h8v8h-8z"/>
+    <text class="t" x="48" y="210">SCANNERS · SARIF</text>
+    <rect class="ln fp" x="48" y="226" width="110" height="58"/>
+    <path class="ln" d="M48 238h110"/>
+    <circle class="fk" cx="55" cy="232" r="2"/><circle class="fk" cx="62" cy="232" r="2"/><circle class="fk" cx="69" cy="232" r="2"/>
+    <text class="tm" x="56" y="256">GET /login ×2</text>
+    <text class="tm" x="56" y="272">run 1 = run 2</text>
+    <text class="t" x="48" y="302">LIVE PROBES</text>
+    <path class="ln fp" d="M48 318h88l22 22v36h-110z"/>
+    <path class="ln" d="M136 318v22h22"/>
+    <path class="lm" d="M58 334h56M58 344h66M58 354h40"/>
+    <circle class="ln fh" cx="138" cy="362" r="9"/>
+    <text class="t" x="48" y="396">DOCUMENTS · HASH</text>
+    <path class="ln" d="M158 69H270M158 163H270M158 255H270M158 347H270M270 69V347"/>
+    <text class="tm" x="170" y="63">AST</text><text class="tm" x="170" y="157">SARIF</text><text class="tm" x="170" y="249">HTTP</text><text class="tm" x="170" y="341">MANIFEST</text>
+    <path class="ln" d="M270 248H398" marker-end="url(#a1)"/>
+    <text class="tm" x="280" y="241">EVIDENCE + ORIGIN</text>
+    <!-- base de conhecimento -->
+    <path class="ln fp" d="M516 48V100A74 11 0 0 0 664 100V48"/>
+    <ellipse class="ln fp" cx="590" cy="48" rx="74" ry="11"/>
+    <path class="lm" d="M516 66A74 11 0 0 0 664 66M516 84A74 11 0 0 0 664 84"/>
+    <text class="t" x="680" y="52">SKG · KNOWLEDGE GRAPH</text>
+    <text class="tm" x="680" y="68">95 controls · 14 frameworks</text>
+    <text class="tm" x="680" y="82">421 CWE · 560 CAPEC · STRIDE</text>
+    <path class="ln" d="M590 111V148" marker-end="url(#a1)"/>
+    <text class="tm" x="582" y="136" text-anchor="end">CONTROL IDS</text>
+    <!-- motor -->
+    <rect class="ln fp" x="400" y="150" width="380" height="180"/>
+    <rect class="fsd" x="400.5" y="150.5" width="379" height="25"/>
+    <path class="ln" d="M400 176h380"/>
+    <text class="t" x="412" y="168">SAE · DETERMINISTIC ENGINE · NO LLM</text>
+    <rect class="ln" x="416" y="192" width="104" height="106"/>
+    <rect class="ln" x="538" y="192" width="104" height="106"/>
+    <rect class="ln" x="660" y="192" width="104" height="106"/>
+    <text class="t" x="426" y="210">PROVIDERS</text>
+    <text class="tm" x="426" y="230">ts-ast</text><text class="tm" x="426" y="244">sarif · iac</text><text class="tm" x="426" y="258">dynamic</text><text class="tm" x="426" y="272">document</text><text class="tm" x="426" y="286">ai hypotheses</text>
+    <text class="t" x="548" y="210">CORRELATOR</text>
+    <text class="tm" x="548" y="230">joins evidence</text><text class="tm" x="548" y="244">by control,</text><text class="tm" x="548" y="258">keeps origin</text>
+    <text class="t" x="670" y="210">RULES</text>
+    <text class="tm" x="670" y="230">118 rules</text><text class="tm" x="670" y="244">11 packs</text><text class="tm" x="670" y="258">linted vs SKG</text><text class="tm" x="670" y="272">coverage-aware</text>
+    <path class="ln" d="M642 245h16" marker-end="url(#a1)"/>
+    <path class="ln" d="M520 245h16" marker-end="url(#a1)"/>
+    <path class="lt" d="M400 304h380"/>
+    <text class="tm" x="412" y="322">PER CONTROL: MET · PARTIAL · GAP · <tspan class="tr">INSUFFICIENT EVIDENCE</tspan></text>
+    <rect class="ln fh" x="390" y="330" width="400" height="12"/>
+    <rect class="ln fp" x="420" y="342" width="14" height="78"/>
+    <rect class="ln fp" x="746" y="342" width="14" height="78"/>
+    <!-- saídas -->
+    <path class="ln" d="M780 240H830M830 120V370M830 120H846M830 240H864M830 370H864"/>
+    <rect class="fk" x="848" y="102" width="18" height="14"/>
+    <rect class="ln fp" x="866" y="98" width="16" height="56"/>
+    <rect class="ln fp" x="860" y="154" width="28" height="6"/>
+    <rect class="ln fp" x="882" y="104" width="240" height="12"/>
+    <path class="fr" d="M882 104h24v12h-24zM930 104h24v12h-24zM978 104h24v12h-24zM1026 104h24v12h-24zM1074 104h24v12h-24z"/>
+    <text class="t" x="896" y="138">CI GATE · RATCHET</text>
+    <text class="tm" x="896" y="152">fails on a silent zero</text>
+    <rect class="ln fp" x="874" y="194" width="124" height="78"/>
+    <rect class="ln fp" x="866" y="202" width="124" height="78"/>
+    <path class="fk" d="M878 216h90v5h-90zM878 228h64v5h-64zM878 240h98v5h-98zM878 252h40v5h-40z"/>
+    <text class="t" x="1006" y="222">FRAMEWORK REPORT</text>
+    <text class="tm" x="1006" y="238">LGPD · ISO 27001</text>
+    <text class="tm" x="1006" y="252">OWASP · PCI · NIST mapped</text>
+    <rect class="ln fp" x="866" y="350" width="52" height="40"/>
+    <path class="ln" d="M878 350v-8M892 350v-8M906 350v-8"/>
+    <text class="tb2" x="876" y="375">MCP</text>
+    <path class="ln" d="M964 370H986" marker-end="url(#a1)"/>
+    <path class="ln" d="M918 370H940" marker-end="url(#a1)"/>
+    <rect class="lr2 fh" x="942" y="344" width="22" height="52"/>
+    <rect class="ln fp" x="988" y="348" width="122" height="44"/>
+    <text class="t" x="998" y="367">AI AGENT</text>
+    <text class="tm" x="998" y="382">any MCP host</text>
+    <text class="t" x="866" y="412">MCP · 9 TOOLS</text>
+    <!-- chamadas -->
+    <path class="lr" d="M406 30V310"/>
+    <rect class="fr mk" x="403" y="310" width="6" height="6"/>
+    <text class="tr" x="406" y="22">CODE IT CANNOT READ → INSUFFICIENT, NEVER CLEAN</text>
+    <path class="lr" d="M953 398V434"/>
+    <rect class="fr mk" x="950" y="434" width="6" height="6"/>
+    <text class="tr" x="966" y="441">GROUNDING GUARD:</text><text class="tr" x="966" y="455">EVERY CITED ID IS CHECKED</text>
+    <!-- cotas -->
+    <path class="ln" d="M48 438v12M158 438v12M48 444H158M400 438v12M780 438v12M400 444H780"/>
+    <text class="t" x="103" y="462" text-anchor="middle">4 ORIGINS</text>
+    <text class="t" x="590" y="462" text-anchor="middle">118 RULES · 11 PACKS · 95 CONTROLS</text>
+  </svg>
+    </a>
+    <div class="cb">
+      <span class="lab">Case study 1 · AppSec and AI engineering</span>
+      <h2>Security engineering platform</h2>
+      <p>A deterministic engine that turns source code, scanner output, live probes and documents into evidence for each security control, and refuses to call anything clean where it did not look. AI agents reach it through MCP, and every claim they make is checked.</p>
+      <div class="kv"><div><b>96–100%</b><span>Gap detection</span></div><div><b>92–100%</b><span>Precision</span></div><div><b class="r">0</b><span>Silent zeros in CI</span></div></div>
+      <a class="btn" href="security-platform/"><span class="bl">Read the case study</span><span class="bi"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></span></a>
+    </div>
+  </article>
+  <article class="case">
+    <a class="field cf" href="device-platform/" aria-label="Open case study 2, multi-tenant SaaS for connected devices">
+      <i class="fr"></i><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
+      <svg class="art" viewBox="0 0 1200 470" role="img" aria-label="Browser-based devices keep media, a compiled schedule and an outbox of events in local storage. Over an unreliable network they retry with growing, jittered delays to an API on Cloud Run, which queues events through Pub/Sub into time-partitioned PostgreSQL, where a unique event-ID registry turns any resend into a duplicate. Two web dashboards manage the fleet through the same API.">
+    <line class="ln" x1="20" y1="420" x2="1180" y2="420"/>
+    <!-- detalhe A: armazenamento local -->
+    <rect class="ln fp" x="40" y="40" width="300" height="170"/>
+    <rect class="fsd" x="40.5" y="40.5" width="299" height="23"/>
+    <path class="ln" d="M40 64h300"/>
+    <text class="t" x="52" y="57">DETAIL A · DEVICE STORAGE</text>
+    <text class="t" x="52" y="90">MEDIA CACHE</text><text class="tm" x="52" y="104">500 MB · LRU above 80%</text>
+    <rect class="ln" x="250" y="82" width="76" height="16"/><rect class="fh" x="250.5" y="82.5" width="52" height="15"/>
+    <text class="t" x="52" y="132">SCHEDULE</text><text class="tm" x="52" y="146">per device · valid 24 h</text>
+    <rect class="ln" x="250" y="124" width="76" height="16"/><path class="lm" d="M262 124v16M276 124v16M296 124v16M310 124v16"/>
+    <text class="tr" x="52" y="174">OUTBOX</text><text class="tm" x="52" y="188">50k events · ID set on device</text>
+    <path class="fk" d="M250 166h8v16h-8zM261 166h8v16h-8zM272 166h8v16h-8zM283 166h8v16h-8zM294 166h8v16h-8zM305 166h8v16h-8z"/>
+    <rect class="fr" x="316" y="166" width="8" height="16"/>
+    <path class="ld" d="M217 210V320"/>
+    <!-- frota -->
+    <rect class="ln fp" x="44" y="300" width="66" height="92" rx="4"/>
+    <rect class="ln fh" x="50" y="306" width="54" height="74"/>
+    <circle class="fk" cx="77" cy="386" r="2"/>
+    <path class="ln" d="M77 392V420M62 420h30"/>
+    <rect class="ln fp" x="165" y="296" width="104" height="68"/>
+    <rect class="ln fh" x="171" y="302" width="92" height="56"/>
+    <path class="ln fp" d="M155 364h124l6 8h-136z"/>
+    <rect class="ln fp" x="130" y="372" width="170" height="6"/>
+    <rect class="ln fp" x="138" y="378" width="6" height="42"/><rect class="ln fp" x="286" y="378" width="6" height="42"/>
+    <circle class="ln fp" cx="217" cy="330" r="10"/><text class="tb2" x="217" y="335" text-anchor="middle">A</text>
+    <rect class="ln fp" x="320" y="372" width="60" height="48"/>
+    <path class="lm" d="M330 384h20M330 392h20M330 400h20"/>
+    <circle class="fk" cx="368" cy="384" r="3"/>
+    <path class="ln" d="M372 372V344"/><circle class="ln fp" cx="372" cy="341" r="3"/>
+    <!-- rede -->
+    <text class="t" x="400" y="276">UNRELIABLE NETWORK</text>
+    <path class="ln" d="M392 296H450l8-10 8 20 8-20 8 10"/>
+    <path class="ld" d="M482 296H600"/>
+    <path class="ln" d="M600 296H618" marker-end="url(#a1)"/>
+    <path class="ld" d="M618 236H402" marker-end="url(#a1)"/>
+    <text class="tm" x="404" y="228">heartbeat 60 s · reply carries commands</text>
+    <path class="lt" d="M410 336H590"/>
+    <path class="ln" d="M410 330v12M416 330v12M428 330v12M452 330v12M500 330v12M590 330v12"/>
+    <text class="tm" x="410" y="358">30 s</text><text class="tm" x="590" y="358" text-anchor="end">15 min cap</text>
+    <text class="tr" x="500" y="374" text-anchor="middle">±20% JITTER</text>
+    <!-- nuvem -->
+    <rect class="ln fp" x="620" y="250" width="170" height="146"/>
+    <rect class="fsd" x="620.5" y="250.5" width="169" height="23"/>
+    <path class="ln" d="M620 274h170"/>
+    <text class="t" x="632" y="267">API · CLOUD RUN</text>
+    <text class="tm" x="632" y="292">Express 5 · TypeScript</text>
+    <text class="tm" x="632" y="306">0–3 instances</text>
+    <path class="ln" d="M632 318h12v12h-12zM650 318h12v12h-12zM668 318h12v12h-12zM686 318h12v12h-12zM704 318h12v12h-12zM632 336h12v12h-12zM650 336h12v12h-12zM668 336h12v12h-12zM686 336h12v12h-12zM704 336h12v12h-12zM632 354h12v12h-12zM650 354h12v12h-12zM668 354h12v12h-12zM686 354h12v12h-12zM704 354h12v12h-12z"/>
+    <text class="tm" x="632" y="386">15 workers · leases</text>
+    <text class="t" x="820" y="292">PUB/SUB</text>
+    <rect class="ln fp" x="820" y="300" width="150" height="34"/>
+    <path class="fk" d="M828 307h14v20h-14zM848 307h14v20h-14zM868 307h14v20h-14zM888 307h14v20h-14z"/>
+    <path class="ln" d="M908 307h14v20h-14zM928 307h14v20h-14zM948 307h14v20h-14z"/>
+    <path class="ln" d="M970 317H1008" marker-end="url(#a1)"/>
+    <path class="ln" d="M790 317H818" marker-end="url(#a1)"/>
+    <path class="ld" d="M935 334V350"/>
+    <rect class="ln fp" x="884" y="350" width="96" height="30"/><text class="tm" x="893" y="369">DLQ · replay</text>
+    <text class="t" x="812" y="352">REDIS</text>
+    <path class="ln fp" d="M812 366V386A26 6 0 0 0 864 386V366"/><ellipse class="ln fp" cx="838" cy="366" rx="26" ry="6"/>
+    <path class="ln" d="M790 376H810" marker-end="url(#a1)"/>
+    <path class="ln fp" d="M1010 300V380A70 10 0 0 0 1150 380V300"/>
+    <ellipse class="ln fp" cx="1080" cy="300" rx="70" ry="10"/>
+    <path class="lm" d="M1038 312V388M1066 312V390M1094 312V390M1122 312V388"/>
+    <rect class="fr mk" x="1077" y="346" width="6" height="6"/>
+    <text class="t" x="1010" y="270">POSTGRES 17 · TIME PARTITIONS</text>
+    <text class="tr" x="1010" y="286">UNIQUE EVENT ID → DUPLICATE</text>
+    <!-- painéis -->
+    <rect class="ln fp" x="820" y="60" width="150" height="92"/><path class="ln" d="M820 74h150"/>
+    <circle class="fk" cx="828" cy="67" r="2"/><circle class="fk" cx="835" cy="67" r="2"/><circle class="fk" cx="842" cy="67" r="2"/>
+    <path class="fk" d="M834 136h12v-30h-12zM852 136h12v-44h-12zM870 136h12v-22h-12zM888 136h12v-38h-12zM906 136h12v-50h-12z"/>
+    <path class="lm" d="M928 96h30M928 108h22M928 120h30"/>
+    <text class="t" x="820" y="170">TENANT DASHBOARD</text>
+    <rect class="ln fp" x="1000" y="60" width="150" height="92"/><path class="ln" d="M1000 74h150"/>
+    <circle class="fk" cx="1008" cy="67" r="2"/><circle class="fk" cx="1015" cy="67" r="2"/><circle class="fk" cx="1022" cy="67" r="2"/>
+    <path class="lm" d="M1010 90h130M1010 104h130M1010 118h130M1010 132h130M1050 82v60M1100 82v60"/>
+    <text class="t" x="1000" y="170">BACK-OFFICE</text>
+    <path class="ln" d="M1075 180V205H705V248" marker-end="url(#a1)"/>
+    <path class="ln" d="M895 180V205"/>
+    <text class="tm" x="712" y="222">Firebase ID token · REST</text>
+    <!-- base e cotas -->
+    <rect class="ln fh" x="600" y="396" width="570" height="10"/>
+    <rect class="ln fp" x="620" y="406" width="10" height="14"/><rect class="ln fp" x="1140" y="406" width="10" height="14"/>
+    <path class="ln" d="M40 438v12M380 438v12M40 444H380M600 438v12M1170 438v12M600 444H1170"/>
+    <text class="t" x="210" y="462" text-anchor="middle">DEVICE FLEET · BROWSER APP</text>
+    <text class="t" x="885" y="462" text-anchor="middle">GOOGLE CLOUD · CLOUD RUN · MANAGED POSTGRES, REDIS, PUB/SUB</text>
+  </svg>
+    </a>
+    <div class="cb">
+      <span class="lab">Case study 2 · Distributed systems and cloud</span>
+      <h2>Multi-tenant SaaS for connected devices</h2>
+      <p>An API, two web dashboards and an offline-first device app, built solo. Devices keep working through outages and every event is stored once; tenants are isolated, every write is audited, and releases go out through a zero-traffic canary.</p>
+      <div class="kv"><div><b>~8 days</b><span>Offline, no event lost</span></div><div><b>1,530</b><span>Tests in CI</span></div><div><b class="r">0%</b><span>Traffic before smoke test</span></div></div>
+      <a class="btn" href="device-platform/"><span class="bl">Read the case study</span><span class="bi"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></span></a>
+    </div>
+  </article>
+</section>
+
+<section class="close">
+  <div class="clt">
+    <h2>The code is private. The walkthrough is not.</h2>
+    <p>Both repositories are private. On a call I can walk through either system, its architecture and a live run.</p>
+    <div class="btns">
+      <a class="btn btn-r" href="https://www.linkedin.com/in/yagooliveira599/"><span class="bl">Message me on LinkedIn</span><span class="bi"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></span></a>
+      <a class="btn" href="https://github.com/YagoOliveira59"><span class="bl">GitHub profile</span><span class="bi"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></span></a>
+    </div>
+  </div>
+  <div class="wmf"><svg class="wm" viewBox="0 0 1560 200" role="img" aria-label="Yago Oliveira"><path class="g" d="M0 30H1560M0 172H1560"/><text x="0" y="170" textLength="1560" lengthAdjust="spacingAndGlyphs">YAGO OLIVEIRA</text></svg></div>
+  <footer class="ft">
+    <div><span class="h5">Case studies</span><span class="lab">Tech Lead &amp; Senior Software Engineer · Distributed systems, cloud, AppSec and AI engineering</span></div>
+    <div><span class="lab">Case study 1</span><a href="security-platform/">Security engineering platform</a></div>
+    <div><span class="lab">Case study 2</span><a href="device-platform/">Multi-tenant SaaS for connected devices</a></div>
+    <div><span class="lab">Contact</span><a href="https://www.linkedin.com/in/yagooliveira599/">LinkedIn</a><a href="https://github.com/YagoOliveira59">GitHub</a></div>
+  </footer>
+</section>
+</main>
+</body>
+</html>

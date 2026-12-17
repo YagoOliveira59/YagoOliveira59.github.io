@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-tenant device platform</title>
+<meta name="description" content="An API, two web dashboards and an offline-first device app, built solo: devices survive about 8 days offline and every event is stored once. Tenant isolation, database-level audit, 1,530 tests in CI and zero-traffic canary releases on Google Cloud Run.">
+<meta name="author" content="Yago Oliveira">
+<link rel="canonical" href="https://yagooliveira59.github.io/device-platform/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yago Oliveira · Case studies">
+<meta property="og:title" content="Multi-tenant SaaS for connected devices · Case study">
+<meta property="og:description" content="An API, two web dashboards and an offline-first device app, built solo: devices survive about 8 days offline and every event is stored once. Tenant isolation, database-level audit, 1,530 tests in CI and zero-traffic canary releases on Google Cloud Run.">
+<meta property="og:url" content="https://yagooliveira59.github.io/device-platform/">
+<meta property="og:image" content="https://yagooliveira59.github.io/device-platform/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blueprint drawing of a device fleet with local storage, an unreliable network with jittered retries, and an API on Cloud Run with Pub/Sub, Redis and partitioned PostgreSQL.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Host+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../sheet.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="Yago Oliveira, all case studies">
+    <span class="ym">YO</span>
+    <span><b>Yago Oliveira</b><small>Case study 2 of 2 · Device platform</small></span>
+  </a>
+  <nav aria-label="Sections">
+    <a class="nc" href="#problem">Problem</a>
+    <a class="nc" href="#journey">Event journey</a>
+    <a class="nc" href="#architecture">Architecture</a>
+    <a class="nc" href="#decisions">Decisions</a>
+    <a class="nc" href="#numbers">Numbers</a>
+    <a class="nc" href="#limits">Limits</a>
+    <a class="nc cta" href="https://www.linkedin.com/in/yagooliveira599/">Ask for a demo<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="field hfield" aria-label="Fleet to cloud drawing">
+  <i class="fr"></i><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
+  <span class="crd">[Fig. 01 · Fleet to cloud]</span><span class="crd r">[Elevation · not to scale]</span>
+  <div class="hart">
+  <svg class="art" viewBox="0 0 1200 470" role="img" aria-label="Browser-based devices keep media, a compiled schedule and an outbox of events in local storage. Over an unreliable network they retry with growing, jittered delays to an API on Cloud Run, which queues events through Pub/Sub into time-partitioned PostgreSQL, where a unique event-ID registry turns any resend into a duplicate. Two web dashboards manage the fleet through the same API.">
+    <defs>
+      <pattern id="ph" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="pi" x1="0" y1="0" x2="0" y2="5"/></pattern>
+      <marker id="a1" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="fk" d="M0 .5L8 4L0 7.5z"/></marker>
+    </defs>
+    <line class="ln" x1="20" y1="420" x2="1180" y2="420"/>
+    <!-- detalhe A: armazenamento local -->
+    <rect class="ln fp" x="40" y="40" width="300" height="170"/>
+    <rect class="fsd" x="40.5" y="40.5" width="299" height="23"/>
+    <path class="ln" d="M40 64h300"/>
+    <text class="t" x="52" y="57">DETAIL A · DEVICE STORAGE</text>
+    <text class="t" x="52" y="90">MEDIA CACHE</text><text class="tm" x="52" y="104">500 MB · LRU above 80%</text>
+    <rect class="ln" x="250" y="82" width="76" height="16"/><rect class="fh" x="250.5" y="82.5" width="52" height="15"/>
+    <text class="t" x="52" y="132">SCHEDULE</text><text class="tm" x="52" y="146">per device · valid 24 h</text>
+    <rect class="ln" x="250" y="124" width="76" height="16"/><path class="lm" d="M262 124v16M276 124v16M296 124v16M310 124v16"/>
+    <text class="tr" x="52" y="174">OUTBOX</text><text class="tm" x="52" y="188">50k events · ID set on device</text>
+    <path class="fk" d="M250 166h8v16h-8zM261 166h8v16h-8zM272 166h8v16h-8zM283 166h8v16h-8zM294 166h8v16h-8zM305 166h8v16h-8z"/>
+    <rect class="fr" x="316" y="166" width="8" height="16"/>
+    <path class="ld" d="M217 210V320"/>
+    <!-- frota -->
+    <rect class="ln fp" x="44" y="300" width="66" height="92" rx="4"/>
+    <rect class="ln fh" x="50" y="306" width="54" height="74"/>
+    <circle class="fk" cx="77" cy="386" r="2"/>
+    <path class="ln" d="M77 392V420M62 420h30"/>
+    <rect class="ln fp" x="165" y="296" width="104" height="68"/>
+    <rect class="ln fh" x="171" y="302" width="92" height="56"/>
+    <path class="ln fp" d="M155 364h124l6 8h-136z"/>
+    <rect class="ln fp" x="130" y="372" width="170" height="6"/>
+    <rect class="ln fp" x="138" y="378" width="6" height="42"/><rect class="ln fp" x="286" y="378" width="6" height="42"/>
+    <circle class="ln fp" cx="217" cy="330" r="10"/><text class="tb2" x="217" y="335" text-anchor="middle">A</text>
+    <rect class="ln fp" x="320" y="372" width="60" height="48"/>
+    <path class="lm" d="M330 384h20M330 392h20M330 400h20"/>
+    <circle class="fk" cx="368" cy="384" r="3"/>
+    <path class="ln" d="M372 372V344"/><circle class="ln fp" cx="372" cy="341" r="3"/>
+    <!-- rede -->
+    <text class="t" x="400" y="276">UNRELIABLE NETWORK</text>
+    <path class="ln" d="M392 296H450l8-10 8 20 8-20 8 10"/>
+    <path class="ld" d="M482 296H600"/>
+    <path class="ln" d="M600 296H618" marker-end="url(#a1)"/>
+    <path class="ld" d="M618 236H402" marker-end="url(#a1)"/>
+    <text class="tm" x="404" y="228">heartbeat 60 s · reply carries commands</text>
+    <path class="lt" d="M410 336H590"/>
+    <path class="ln" d="M410 330v12M416 330v12M428 330v12M452 330v12M500 330v12M590 330v12"/>
+    <text class="tm" x="410" y="358">30 s</text><text class="tm" x="590" y="358" text-anchor="end">15 min cap</text>
+    <text class="tr" x="500" y="374" text-anchor="middle">±20% JITTER</text>
+    <!-- nuvem -->
+    <rect class="ln fp" x="620" y="250" width="170" height="146"/>
+    <rect class="fsd" x="620.5" y="250.5" width="169" height="23"/>
+    <path class="ln" d="M620 274h170"/>
+    <text class="t" x="632" y="267">API · CLOUD RUN</text>
+    <text class="tm" x="632" y="292">Express 5 · TypeScript</text>
+    <text class="tm" x="632" y="306">0–3 instances</text>
+    <path class="ln" d="M632 318h12v12h-12zM650 318h12v12h-12zM668 318h12v12h-12zM686 318h12v12h-12zM704 318h12v12h-12zM632 336h12v12h-12zM650 336h12v12h-12zM668 336h12v12h-12zM686 336h12v12h-12zM704 336h12v12h-12zM632 354h12v12h-12zM650 354h12v12h-12zM668 354h12v12h-12zM686 354h12v12h-12zM704 354h12v12h-12z"/>
+    <text class="tm" x="632" y="386">15 workers · leases</text>
+    <text class="t" x="820" y="292">PUB/SUB</text>
+    <rect class="ln fp" x="820" y="300" width="150" height="34"/>
+    <path class="fk" d="M828 307h14v20h-14zM848 307h14v20h-14zM868 307h14v20h-14zM888 307h14v20h-14z"/>
+    <path class="ln" d="M908 307h14v20h-14zM928 307h14v20h-14zM948 307h14v20h-14z"/>
+    <path class="ln" d="M970 317H1008" marker-end="url(#a1)"/>
+    <path class="ln" d="M790 317H818" marker-end="url(#a1)"/>
+    <path class="ld" d="M935 334V350"/>
+    <rect class="ln fp" x="884" y="350" width="96" height="30"/><text class="tm" x="893" y="369">DLQ · replay</text>
+    <text class="t" x="812" y="352">REDIS</text>
+    <path class="ln fp" d="M812 366V386A26 6 0 0 0 864 386V366"/><ellipse class="ln fp" cx="838" cy="366" rx="26" ry="6"/>
+    <path class="ln" d="M790 376H810" marker-end="url(#a1)"/>
+    <path class="ln fp" d="M1010 300V380A70 10 0 0 0 1150 380V300"/>
+    <ellipse class="ln fp" cx="1080" cy="300" rx="70" ry="10"/>
+    <path class="lm" d="M1038 312V388M1066 312V390M1094 312V390M1122 312V388"/>
+    <rect class="fr mk" x="1077" y="346" width="6" height="6"/>
+    <text class="t" x="1010" y="270">POSTGRES 17 · TIME PARTITIONS</text>
+    <text class="tr" x="1010" y="286">UNIQUE EVENT ID → DUPLICATE</text>
+    <!-- painéis -->
+    <rect class="ln fp" x="820" y="60" width="150" height="92"/><path class="ln" d="M820 74h150"/>
+    <circle class="fk" cx="828" cy="67" r="2"/><circle class="fk" cx="835" cy="67" r="2"/><circle class="fk" cx="842" cy="67" r="2"/>
+    <path class="fk" d="M834 136h12v-30h-12zM852 136h12v-44h-12zM870 136h12v-22h-12zM888 136h12v-38h-12zM906 136h12v-50h-12z"/>
+    <path class="lm" d="M928 96h30M928 108h22M928 120h30"/>
+    <text class="t" x="820" y="170">TENANT DASHBOARD</text>
+    <rect class="ln fp" x="1000" y="60" width="150" height="92"/><path class="ln" d="M1000 74h150"/>
+    <circle class="fk" cx="1008" cy="67" r="2"/><circle class="fk" cx="1015" cy="67" r="2"/><circle class="fk" cx="1022" cy="67" r="2"/>
+    <path class="lm" d="M1010 90h130M1010 104h130M1010 118h130M1010 132h130M1050 82v60M1100 82v60"/>
+    <text class="t" x="1000" y="170">BACK-OFFICE</text>
+    <path class="ln" d="M1075 180V205H705V248" marker-end="url(#a1)"/>
+    <path class="ln" d="M895 180V205"/>
+    <text class="tm" x="712" y="222">Firebase ID token · REST</text>
+    <!-- base e cotas -->
+    <rect class="ln fh" x="600" y="396" width="570" height="10"/>
+    <rect class="ln fp" x="620" y="406" width="10" height="14"/><rect class="ln fp" x="1140" y="406" width="10" height="14"/>
+    <path class="ln" d="M40 438v12M380 438v12M40 444H380M600 438v12M1170 438v12M600 444H1170"/>
+    <text class="t" x="210" y="462" text-anchor="middle">DEVICE FLEET · BROWSER APP</text>
+    <text class="t" x="885" y="462" text-anchor="middle">GOOGLE CLOUD · CLOUD RUN · MANAGED POSTGRES, REDIS, PUB/SUB</text>
+  </svg>
+  </div>
+</section>
+
+<section class="hbar">
+  <div class="ht">
+    <span class="lab">Case study · distributed systems and cloud</span>
+    <h1>Multi-tenant SaaS for connected devices</h1>
+  </div>
+  <div class="hl"><p>A platform I built solo, from architecture to deployment: an API, two web dashboards and a browser-based device app. It sends scheduled content and configuration to device fleets, keeps devices working through network outages, and brings back verified, de-duplicated execution logs. Tenants are isolated, every write is audited, and releases reach production through a zero-traffic canary on Google Cloud Run.</p></div>
+  <a class="hc" href="#journey">Follow one event<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></a>
+</section>
+<div class="facts" aria-label="Stack and status">
+  <span>Node.js 22 · Express 5 · TypeScript</span><span>Prisma 7 · PostgreSQL 17</span><span>Redis · Pub/Sub</span><span>React 19 · IndexedDB</span><span>OpenTelemetry · Sentry</span><span class="r">Private repo · walkthrough on request</span>
+</div>
+
+<section class="intro">
+  <div class="ia">
+    <span class="lab">Fig. 02 · Retry delay by attempt</span>
+    <svg class="art" viewBox="0 0 520 230" role="img" aria-label="Retry delay doubles from 30 seconds per attempt up to a 15-minute cap, with plus or minus 20 percent jitter.">
+      <path class="ld" d="M20 48H510"/>
+      <text class="tm" x="24" y="40">15 MIN CAP</text>
+      <path class="lt" d="M20 190H510"/>
+      <rect class="fk" x="30" y="185.3" width="46" height="4.7"/>
+      <rect class="fk" x="98" y="180.6" width="46" height="9.4"/>
+      <rect class="fk" x="166" y="171.1" width="46" height="18.9"/>
+      <rect class="fk" x="234" y="152.2" width="46" height="37.8"/>
+      <rect class="fk" x="302" y="114.4" width="46" height="75.6"/>
+      <rect class="fk" x="370" y="48.3" width="46" height="141.7"/>
+      <rect class="fk" x="438" y="48.3" width="46" height="141.7"/>
+      <path class="lr2" d="M325 99.3V129.6M319 99.3h12M319 129.6h12M393 20V76.7M387 20h12M387 76.7h12M461 20V76.7M455 20h12M455 76.7h12"/>
+      <g class="tm" text-anchor="middle"><text x="53" y="208">30 s</text><text x="121" y="208">1 min</text><text x="189" y="208">2 min</text><text x="257" y="208">4 min</text><text x="325" y="208">8 min</text><text x="393" y="208">15 min</text><text x="461" y="208">15 min</text></g>
+      <text class="tr" x="472" y="14" text-anchor="end">±20% JITTER</text>
+    </svg>
+    <p class="ncap" style="padding:0">Jitter spreads the retries so a fleet that loses the API together does not return together. The device also flushes as soon as the browser reports it is back online.</p>
+  </div>
+  <div class="ib">
+    <div class="ibt">
+      <p class="state">A device can lose its network for about 8 days and still deliver every event, counted once. Past that, it reports what it dropped instead of hiding it.</p>
+      <a class="btn" href="#journey"><span class="bl">Follow one event</span><span class="bi"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></span></a>
+    </div>
+    <div class="crh"><span class="lab">Built with</span><div class="arw"><button type="button" id="cprev" aria-label="Previous"><svg class="arr" viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor"/></svg></button><button type="button" id="cnext" aria-label="Next"><svg class="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></button></div></div>
+    <div class="names" id="corp">
+      <div class="nm"><b>Express 5</b><span>API · Node.js 22</span></div>
+      <div class="nm"><b>Prisma 7</b><span>ORM · 56 models</span></div>
+      <div class="nm"><b>PostgreSQL 17</b><span>Partitioned · triggers</span></div>
+      <div class="nm"><b>Pub/Sub</b><span>Queues · dead letters</span></div>
+      <div class="nm"><b>Redis</b><span>Presence · rate limits</span></div>
+      <div class="nm"><b>Cloud Run</b><span>Zero-traffic canary</span></div>
+      <div class="nm"><b>React 19</b><span>3 front-ends</span></div>
+      <div class="nm"><b>Firebase Auth</b><span>Users · TOTP</span></div>
+      <div class="nm"><b>OpenTelemetry</b><span>Traces · 27 metrics</span></div>
+    </div>
+    <p class="ncap">About 8 days assumes one event every 15 seconds: the outbox holds 50,000.</p>
+  </div>
+</section>
+
+<section class="sec" id="problem">
+  <div class="shead">
+    <div><span class="lab">001 · Problem</span><h2>Devices live on networks nobody controls</h2></div>
+    <div><p>They go offline for hours or days, reboot without warning and all retry at once when the link returns. Each tenant still needs strict isolation, and operators need to know what each device actually ran, not just what it was told to run.</p></div>
+  </div>
+  <div class="pcs">
+    <article class="pc">
+      <div class="pch"><span>Outages</span><span class="n">A</span></div>
+      <div class="pcg"><svg class="art" viewBox="0 0 200 130" aria-hidden="true"><rect class="ln fp" x="70" y="56" width="60" height="44"/><path class="ln" d="M84 46a24 24 0 0 1 32 0"/><path class="ld" d="M74 34a40 40 0 0 1 52 0"/><path class="lr2" d="M120 26l12 12M132 26l-12 12"/><path class="lt" d="M20 112h160"/></svg></div>
+      <div class="pcb"><div class="v">~8<small> days</small></div><h3>Outages are normal</h3><p>The outbox in local storage holds 50,000 events. Media plays from a cache, and each file's SHA-256 is checked before it is used.</p></div>
+    </article>
+    <article class="pc">
+      <div class="pch"><span>Reconnect storm</span><span class="n">B</span></div>
+      <div class="pcg"><svg class="art" viewBox="0 0 200 130" aria-hidden="true"><rect class="ln fp" x="140" y="40" width="36" height="56"/><path class="ln" d="M30 30H134M44 52H134M24 74H134M52 96H134"/><path class="ln" d="M126 26l8 4-8 4M126 48l8 4-8 4M126 70l8 4-8 4M126 92l8 4-8 4"/><path class="lt" d="M20 112h160"/></svg></div>
+      <div class="pcb"><div class="v">±20<small>%</small></div><h3>The fleet comes back at once</h3><p>Retry delays double from 30 seconds to a 15-minute cap, with jitter, so a fleet that drops together does not hit the API together.</p></div>
+    </article>
+    <article class="pc">
+      <div class="pch"><span>Duplicates</span><span class="n">C</span></div>
+      <div class="pcg"><svg class="art" viewBox="0 0 200 130" aria-hidden="true"><rect class="ln fk" x="40" y="30" width="30" height="22"/><rect class="ln fk" x="40" y="70" width="30" height="22"/><path class="ln" d="M70 41h30l20 20M70 81h30l20-20"/><rect class="ln fp" x="122" y="48" width="40" height="26"/><text class="tm" x="142" y="65" text-anchor="middle">1×</text><path class="lt" d="M20 112h160"/></svg></div>
+      <div class="pcb"><div class="v">1<small>×</small></div><h3>A resend must be harmless</h3><p>The device sets each event's ID before sending. A unique registry on the server turns any resend after a reboot into a duplicate, not a second count.</p></div>
+    </article>
+    <article class="pc hot">
+      <div class="pch"><span>Tenants and audit</span><span class="n">D</span></div>
+      <div class="pcg"><svg class="art" viewBox="0 0 200 130" aria-hidden="true"><rect class="ln fp" x="44" y="24" width="112" height="76"/><path class="ln" d="M44 43h112M44 62h112M44 81h112M82 24v76M120 24v76"/><rect class="fr" x="122" y="64" width="32" height="15"/><path class="lt" d="M20 112h160"/></svg></div>
+      <div class="pcb"><div class="v">22<small> tables</small></div><h3>Every write is attributed</h3><p>Database triggers on 22 tables record field-level diffs with the operator, hashed IP, trace ID and action that caused them.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="journey">
+  <div class="shead">
+    <div><span class="lab">002 · Event journey</span><h2>Each event is stored once, or accounted for</h2></div>
+    <div><p>The top row is the normal path. Every branch below it is a failure the system expects, with a place for the event to go and a way back.</p></div>
+  </div>
+  <div class="field pfield">
+    <i class="fr"></i><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
+    <div class="plt" style="max-width:124rem">
+      <div class="scroll">
+      <svg class="art" viewBox="0 0 1200 420" role="img" aria-label="An event goes from the device outbox to the API, Pub/Sub, an ingest worker, a unique ID registry, a time-partitioned table and aggregates. Offline devices back off. Rejected batches are split in halves and an item rejected five times is dead-lettered on the device. Pub/Sub retries transient errors; permanent errors go to a dead-letter table and a replay script. A repeated event ID resolves to duplicate." style="min-width:86rem">
+        <defs><marker id="a4" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="fk" d="M0 .5L8 4L0 7.5z"/></marker></defs>
+        <!-- caminho normal -->
+        <rect class="ln fp" x="50" y="84" width="140" height="56"/><text class="t" x="62" y="106">DEVICE OUTBOX</text><text class="tm" x="62" y="124">ID set on device</text>
+        <rect class="ln fp" x="210" y="84" width="140" height="56"/><text class="t" x="222" y="106">API</text><text class="tm" x="222" y="124">50 per batch</text>
+        <rect class="ln fp" x="370" y="84" width="140" height="56"/><text class="t" x="382" y="106">PUB/SUB</text><text class="tm" x="382" y="124">at least once</text>
+        <rect class="ln fp" x="530" y="84" width="140" height="56"/><text class="t" x="542" y="106">INGEST WORKER</text><text class="tm" x="542" y="124">one lease</text>
+        <rect class="lr2 fp" x="690" y="84" width="140" height="56"/><text class="tr" x="702" y="106">ID REGISTRY</text><text class="tm" x="702" y="124">unique event ID</text>
+        <rect class="ln fp" x="850" y="84" width="140" height="56"/><text class="t" x="862" y="106">EVENT TABLE</text><text class="tm" x="862" y="124">time partitions</text>
+        <rect class="ln fk" x="1010" y="84" width="140" height="56"/><text class="t" x="1022" y="106" style="fill:var(--paper)">AGGREGATES</text><text class="tm" x="1022" y="124" style="fill:var(--paper)">hourly · daily</text>
+        <path class="ln" d="M190 112H208" marker-end="url(#a4)"/><path class="ln" d="M350 112H368" marker-end="url(#a4)"/><path class="ln" d="M510 112H528" marker-end="url(#a4)"/><path class="ln" d="M670 112H688" marker-end="url(#a4)"/><path class="ln" d="M830 112H848" marker-end="url(#a4)"/><path class="ln" d="M990 112H1008" marker-end="url(#a4)"/>
+        <text class="tm" x="200" y="76">accepted → device deletes it</text>
+        <path class="ln" d="M410 84C410 52 470 52 470 82" marker-end="url(#a4)"/><text class="tm" x="440" y="46" text-anchor="middle">transient: retry 10–600 s</text>
+        <!-- ramos de falha -->
+        <path class="ld" d="M120 140V228" marker-end="url(#a4)"/><text class="tm" x="128" y="190">offline</text>
+        <rect class="ld fp" x="50" y="230" width="140" height="56"/><text class="t" x="62" y="252">BACKOFF</text><text class="tm" x="62" y="270">30 s → 15 min</text>
+        <path class="ld" d="M280 140V228" marker-end="url(#a4)"/><text class="tm" x="288" y="190">batch rejected</text>
+        <rect class="ld fp" x="210" y="230" width="140" height="56"/><text class="t" x="222" y="252">SPLIT IN HALVES</text><text class="tm" x="222" y="270">up to 16 calls</text>
+        <path class="ld" d="M280 286V328" marker-end="url(#a4)"/><text class="tm" x="288" y="312">5th rejection</text>
+        <rect class="ld fp" x="210" y="330" width="140" height="56"/><text class="t" x="222" y="352">DEAD LETTER</text><text class="tm" x="222" y="370">on device · 2k kept</text>
+        <path class="ld" d="M600 140V228" marker-end="url(#a4)"/><text class="tm" x="608" y="190">permanent error</text>
+        <rect class="ld fp" x="530" y="230" width="140" height="56"/><text class="t" x="542" y="252">DEAD-LETTER TABLE</text><text class="tm" x="542" y="270">alert on arrival</text>
+        <path class="ld" d="M530 258H512" marker-end="url(#a4)"/>
+        <rect class="ld fp" x="370" y="230" width="140" height="56"/><text class="t" x="382" y="252">REPLAY</text><text class="tm" x="382" y="270">script → topic</text>
+        <path class="ld" d="M440 230V142" marker-end="url(#a4)"/>
+        <path class="lr" d="M760 140V228" marker-end="url(#a4)"/><text class="tr" x="768" y="190">same ID again</text>
+        <rect class="lr2 fp" x="690" y="230" width="140" height="56"/><text class="tr" x="702" y="252">DUPLICATE</text><text class="tm" x="702" y="270">acked, not counted</text>
+        <text class="tm" x="370" y="352">Dropped and dead-lettered counts</text><text class="tm" x="370" y="368">ride on the 60 s heartbeat.</text>
+        <path class="lr2" d="M50 404h60"/><text class="tr" x="120" y="408">NORMAL PATH ENDS IN EXACTLY ONE ROW PER EVENT</text>
+      </svg>
+      </div>
+      <div class="pfoot">
+        <p class="ncap" style="padding:0;max-width:56ch">"Accepted" means queued, not yet stored. The device deletes an event only after the API accepts it, and every step from there is idempotent.</p>
+        <div class="tb">
+          <div class="tbt">DEV-01 · Event journey</div>
+          <div><span>Batch</span><strong>50 events</strong></div>
+          <div><span>Outbox</span><strong>50,000 events</strong></div>
+          <div><span>Dead letters</span><strong>2,000 kept</strong></div>
+          <div><span>Device retry</span><strong>30 s → 15 min</strong></div>
+          <div><span>Queue retry</span><strong>10 → 600 s</strong></div>
+          <div><span>Heartbeat</span><strong>60 s</strong></div>
+          <div class="tbl"><span class="st a">Normal path</span><span class="st d">Failure path</span><span class="st r">Duplicate absorbed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="architecture">
+  <div class="shead">
+    <div><span class="lab">003 · Architecture</span><h2>One API, three front-ends, managed parts</h2></div>
+    <div><p>The API is one Cloud Run service with its background workers inside it, built in four layers. Everything stateful is managed: PostgreSQL, Redis, Pub/Sub and object storage.</p></div>
+  </div>
+  <figure class="fig">
+    <div class="scroll">
+    <svg class="art" viewBox="0 0 1200 600" role="img" aria-label="The device app and two dashboards call one API on Cloud Run, built as api, core, infra and main layers with 15 workers. The API uses PostgreSQL, Redis, Pub/Sub, Cloud Storage, Firebase and OpenTelemetry. Devices download media straight from storage. CI builds once and promotes the same image from staging to production.">
+      <defs><marker id="a5" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="fk" d="M0 .5L8 4L0 7.5z"/></marker></defs>
+      <!-- clientes -->
+      <rect class="ln fp" x="35" y="30" width="300" height="74"/><text class="t" x="47" y="52">DEVICE APP</text><text class="tm" x="47" y="70">React 19 · IndexedDB · hls.js</text><text class="tm" x="47" y="88">Cloudflare Pages</text>
+      <rect class="ln fp" x="365" y="30" width="300" height="74"/><text class="t" x="377" y="52">TENANT DASHBOARD</text><text class="tm" x="377" y="70">React 19 · TanStack · Zod forms</text><text class="tm" x="377" y="88">Vercel</text>
+      <rect class="ln fp" x="695" y="30" width="230" height="74"/><text class="t" x="707" y="52">BACK-OFFICE</text><text class="tm" x="707" y="70">React 19 · platform admins</text><text class="tm" x="707" y="88">Vercel</text>
+      <rect class="ld fp" x="955" y="30" width="210" height="74"/><text class="t" x="967" y="52">SHARED PACKAGE</text><text class="tm" x="967" y="70">permissions · roles</text><text class="tm" x="967" y="88">used by API and dashboards</text>
+      <path class="ln" d="M185 104V168" marker-end="url(#a5)"/><text class="tm" x="193" y="140">device token</text>
+      <path class="ln" d="M515 104V168" marker-end="url(#a5)"/><text class="tm" x="523" y="140">Firebase ID token</text>
+      <path class="ln" d="M810 104V168" marker-end="url(#a5)"/><text class="tm" x="818" y="140">admin only</text>
+      <!-- API -->
+      <rect class="ln fp" x="35" y="170" width="1130" height="170"/>
+      <text class="t" x="47" y="190">API · ONE CLOUD RUN SERVICE · 0–3 INSTANCES</text>
+      <rect class="ln" x="55" y="204" width="240" height="80"/><text class="t" x="67" y="224">API LAYER</text><text class="tm" x="67" y="242">26 routers · 213 handlers</text><text class="tm" x="67" y="258">auth · Zod 4 · rate limits</text>
+      <rect class="ln fsd" x="330" y="204" width="240" height="80"/><text class="t" x="342" y="224">CORE</text><text class="tm" x="342" y="242">32 domains · 186 use cases</text><text class="tm" x="342" y="258">defines the ports</text>
+      <rect class="ln" x="605" y="204" width="240" height="80"/><text class="t" x="617" y="224">INFRA</text><text class="tm" x="617" y="242">Prisma 7 · Pub/Sub · Redis</text><text class="tm" x="617" y="258">15 workers with leases</text>
+      <rect class="ln" x="880" y="204" width="265" height="80"/><text class="t" x="892" y="224">MAIN</text><text class="tm" x="892" y="242">tsyringe wiring · config</text><text class="tm" x="892" y="258">OpenTelemetry bootstrap</text>
+      <path class="ln" d="M295 244H328" marker-end="url(#a5)"/><path class="ln" d="M605 244H572" marker-end="url(#a5)"/>
+      <text class="tr" x="47" y="318">CORE MAY NOT IMPORT API OR INFRA: BIOME FAILS THE BUILD</text>
+      <!-- serviços -->
+      <rect class="ln fp" x="35" y="400" width="170" height="64"/><text class="t" x="47" y="422">POSTGRES 17</text><text class="tm" x="47" y="440">56 models · triggers</text>
+      <rect class="ln fp" x="227" y="400" width="170" height="64"/><text class="t" x="239" y="422">REDIS</text><text class="tm" x="239" y="440">presence · limits</text>
+      <rect class="ln fp" x="419" y="400" width="170" height="64"/><text class="t" x="431" y="422">PUB/SUB</text><text class="tm" x="431" y="440">4 topics · DLQs</text>
+      <rect class="ln fp" x="611" y="400" width="170" height="64"/><text class="t" x="623" y="422">CLOUD STORAGE</text><text class="tm" x="623" y="440">media · signed URLs</text>
+      <rect class="ln fp" x="803" y="400" width="170" height="64"/><text class="t" x="815" y="422">FIREBASE</text><text class="tm" x="815" y="440">users · TOTP</text>
+      <rect class="ln fp" x="995" y="400" width="170" height="64"/><text class="t" x="1007" y="422">OTEL · SENTRY</text><text class="tm" x="1007" y="440">traces · errors</text>
+      <path class="ln" d="M120 340V398" marker-end="url(#a5)"/><path class="ln" d="M312 340V398" marker-end="url(#a5)"/><path class="ln" d="M504 340V398" marker-end="url(#a5)"/><path class="ln" d="M696 340V398" marker-end="url(#a5)"/><path class="ln" d="M888 340V398" marker-end="url(#a5)"/><path class="ln" d="M1080 340V398" marker-end="url(#a5)"/>
+      <text class="tm" x="128" y="374">Unit of Work</text><text class="tm" x="320" y="374">shared counters</text><text class="tm" x="512" y="374">publish · consume</text><text class="tm" x="704" y="374">sign uploads</text><text class="tm" x="896" y="374">verify tokens</text><text class="tm" x="1088" y="374">OTLP</text>
+      <path class="ld" d="M35 67H18V484H696V466" marker-end="url(#a5)"/><text class="tm" x="26" y="500">devices download media straight from storage, 3 at a time</text>
+      <!-- entrega -->
+      <rect class="ln fp" x="35" y="530" width="200" height="44"/><text class="t" x="47" y="557">GITHUB ACTIONS</text>
+      <rect class="ln fp" x="265" y="530" width="200" height="44"/><text class="t" x="277" y="557">CLOUD BUILD</text>
+      <rect class="ln fp" x="495" y="530" width="200" height="44"/><text class="t" x="507" y="557">STAGING</text>
+      <rect class="ln fp" x="725" y="530" width="200" height="44"/><text class="t" x="737" y="557">PRODUCTION</text>
+      <path class="ln" d="M235 552H263" marker-end="url(#a5)"/><path class="ln" d="M465 552H493" marker-end="url(#a5)"/><path class="ln" d="M695 552H723" marker-end="url(#a5)"/>
+      <text class="tr" x="955" y="548">SAME IMAGE, BY DIGEST</text><text class="tm" x="955" y="564">keyless: Workload Identity</text>
+    </svg>
+    </div>
+    <figcaption>Identity comes only from verified tokens. The API strips any identity header a client sends before routing, and sets them itself after verification.</figcaption>
+  </figure>
+  <table class="stack">
+    <thead><tr><th>Component</th><th>Role</th><th>Built with</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Device app</strong></td><td>Pairs with a short-lived code and a one-time claim secret, plays a compiled schedule from cache, keeps an event outbox, sends a heartbeat every 60 s and runs remote commands.</td><td class="m">React 19, Vite, Zustand, IndexedDB, hls.js</td></tr>
+      <tr><td><strong>Tenant dashboard</strong></td><td>Sites, device groups, devices, media, schedules with recurrence rules, fleet health and reports. 8 role profiles, 51 permissions.</td><td class="m">React 19, TanStack Query and Table, Tailwind 4</td></tr>
+      <tr><td><strong>Back-office</strong></td><td>Tenant lifecycle, plans, trials and audited support sessions that act as a tenant but cannot write.</td><td class="m">React 19, TanStack Query</td></tr>
+      <tr><td><strong>API</strong></td><td>186 use cases behind 213 handlers. Device tokens are stored hashed and can be revoked.</td><td class="m">Node.js 22, Express 5, TypeScript, Zod 4, tsyringe</td></tr>
+      <tr><td><strong>Workers</strong></td><td>15 jobs in the API process: batched heartbeat writes, event ingest, thumbnails, video to HLS, offline alerts, partition upkeep, retention.</td><td class="m">Leases in PostgreSQL, sharp, ffmpeg</td></tr>
+      <tr><td><strong>Data</strong></td><td>56 models and 47 migrations. Events are range-partitioned by time with a BRIN index.</td><td class="m">PostgreSQL 17, Prisma 7, Redis</td></tr>
+      <tr><td><strong>Observability</strong></td><td>Auto-instrumented HTTP, database and Redis, 27 custom metrics, alert policies and an uptime check kept as code.</td><td class="m">OpenTelemetry, Cloud Monitoring, Sentry</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="sec" id="decisions">
+  <div class="shead">
+    <div><span class="lab">004 · Decisions</span><h2>Eight decisions, each with its price</h2></div>
+    <div><p>The reasoning lives in the specs and in two written adversarial engineering reviews, whose findings were tracked to fixes.</p></div>
+  </div>
+  <div class="cg">
+    <article class="gc r"><div class="gch"><span>Sync model</span><span>Core</span></div><div class="gcb"><h3>The server owns the configuration</h3><p>Devices pull a schedule compiled for them and only ever append: events, telemetry and command acknowledgements. With no shared state to edit, there are no merge conflicts to resolve.</p></div><div class="gcf"><b>Trade-off</b>Nothing is authored offline. A change reaches a device within 60 s, or 15 min at worst; a cached schedule lasts 24 h.</div></article>
+    <article class="gc"><div class="gch"><span>Outbox</span></div><div class="gcb"><h3>Keys are born on the device</h3><p>Each event gets its ID when it is queued and is written to local storage before sending. A rejected batch is split in halves to isolate the bad item.</p></div><div class="gcf"><b>Trade-off</b>A 50,000-event cap. Older events are dropped, but counted and reported.</div></article>
+    <article class="gc"><div class="gch"><span>De-duplication</span></div><div class="gcb"><h3>A unique ID on a partitioned table</h3><p>PostgreSQL cannot enforce a unique index across partitions unless it includes the partition key. A trigger keeps a registry of event IDs, and a race resolves to "duplicate".</p></div><div class="gcf"><b>Trade-off</b>One extra write per event.</div></article>
+    <article class="gc"><div class="gch"><span>Retries</span></div><div class="gcb"><h3>Transient or permanent, at every hop</h3><p>Devices back off with jitter, the queue retries for 10–600 s, and deadlocks retry 3 times. Permanent errors go to a dead-letter table with a replay script.</p></div><div class="gcf"><b>Trade-off</b>More moving parts, so every dead letter raises an alert.</div></article>
+    <article class="gc"><div class="gch"><span>Isolation</span></div><div class="gcb"><h3>The tenant comes from the token</h3><p>Never from the body or the query. A tenant-scoped query without a tenant throws; without that guard the ORM silently reads across all tenants.</p></div><div class="gcf"><b>Trade-off</b>Isolation lives in the application. Row-level security is not there yet as a second wall.</div></article>
+    <article class="gc"><div class="gch"><span>Audit</span></div><div class="gcb"><h3>Audit below the application</h3><p>Every write runs in a Unit of Work that hands the operator, hashed IP, trace ID and action to the transaction. Triggers write the diff and a SHA-256 checksum per row.</p></div><div class="gcf"><b>Trade-off</b>Checksums are per row, not chained: they catch accidents, not a database superuser.</div></article>
+    <article class="gc"><div class="gch"><span>Layers</span></div><div class="gcb"><h3>A boundary the linter enforces</h3><p>Requests flow from the api layer to core; infra implements the ports core defines. If core imports api or infra, the build fails.</p></div><div class="gcf"><b>Trade-off</b>Boilerplate: 186 use cases, each with its own class.</div></article>
+    <article class="gc"><div class="gch"><span>Releases</span></div><div class="gcb"><h3>Releases you can reverse</h3><p>The image is built once and promoted by digest. Migrations are linted for expand-and-contract safety. A new revision takes no traffic until a smoke test passes.</p></div><div class="gcf"><b>Trade-off</b>The smoke test checks health and readiness only.</div></article>
+  </div>
+</section>
+
+<section class="sec" id="numbers">
+  <div class="shead">
+    <div><span class="lab">005 · Numbers</span><h2>1,530 tests run on every change</h2></div>
+    <div><p>Counted from local runs of each suite on Dec 17, 2026, all passing. The CI jobs run the same suites against real PostgreSQL 17 and Redis 7 containers.</p></div>
+  </div>
+  <div class="figs">
+    <div class="fg"><b>186</b><p>Use cases behind 213 HTTP handlers, in 32 domain modules.</p></div>
+    <div class="fg"><b>47</b><p>Database migrations, each linted for expand-and-contract safety and checked for drift.</p></div>
+    <div class="fg"><b>15</b><p>Background workers, each holding a lease so only one instance runs a job.</p></div>
+    <div class="fg r"><b>0<small>%</small></b><p>Traffic a new revision gets until its smoke test passes.</p></div>
+  </div>
+  <div class="res" aria-label="Tests by suite">
+    <div class="rr h sr"><span>Suite</span><span>Share of 1,530</span><span>Tests</span></div>
+    <div id="suites"></div>
+  </div>
+  <div class="key"><span class="st d">18 end-to-end tests against a real database exist, and are not in CI yet</span></div>
+  <div class="steps">
+    <div class="sp"><h3>Check</h3><p>Biome lint, type-check across 5 packages, and a dependency audit that blocks High and Critical.</p></div>
+    <div class="sp"><h3>Test</h3><p>Real PostgreSQL 17 and Redis 7, migrations deployed, and a schema-drift gate.</p></div>
+    <div class="sp"><h3>Build once</h3><p>One image pinned by digest. Actions pinned by commit SHA, keyless sign-in to Google Cloud.</p></div>
+    <div class="sp"><h3>Staging</h3><p>Migrations, a revision with no traffic, smoke test, then the traffic shift.</p></div>
+    <div class="sp"><h3>Production</h3><p>The same digest, verified equal, then the same zero-traffic canary.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="limits">
+  <div class="shead">
+    <div><span class="lab">006 · Limits and next steps</span><h2>What is not proven yet</h2></div>
+    <div><p>Both reviews and the docs record these openly, next to the fixes already made.</p></div>
+  </div>
+  <div class="row c2">
+    <div class="note r"><span class="lab">Known limits</span><ul>
+      <li><strong>No load tests yet.</strong> Limits such as 300 requests a minute per tenant are design settings, not measured capacity.</li>
+      <li><strong>API tests mock the database.</strong> The registry trigger and locks are not exercised automatically, and the end-to-end suite is outside CI.</li>
+      <li><strong>Admin MFA runs in report mode.</strong> TOTP is built end to end; a missing second factor is logged, not blocked.</li>
+      <li><strong>Isolation is in the application only</strong>, with no row-level security behind it.</li>
+      <li><strong>Not yet proven on a field fleet.</strong> The pilot ran in browsers, not on deployed hardware, and the service scales to zero to keep costs down.</li>
+    </ul></div>
+    <div class="note"><span class="lab">Next</span><ul>
+      <li><strong>Load and soak tests</strong> of a full fleet reconnecting at once.</li>
+      <li><strong>Database-level tests</strong> and the end-to-end suite in CI.</li>
+      <li><strong>Enforce admin MFA</strong> and add row-level security as a second wall.</li>
+      <li><strong>Chained audit checksums</strong>, so tampering by a database superuser shows.</li>
+      <li><strong>Native device apps</strong>, already designed.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="clt">
+    <h2>The code is private. The walkthrough is not.</h2>
+    <p>On a call I can walk through the architecture, the event path and the release pipeline, with the running system.</p>
+    <div class="btns">
+      <a class="btn btn-r" href="https://www.linkedin.com/in/yagooliveira599/"><span class="bl">Message me on LinkedIn</span><span class="bi"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></span></a>
+      <a class="btn" href="../security-platform/"><span class="bl">Case study 1 · Security platform</span><span class="bi"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></span></a>
+    </div>
+  </div>
+  <div class="wmf"><svg class="wm" viewBox="0 0 1560 200" role="img" aria-label="Yago Oliveira"><path class="g" d="M0 30H1560M0 172H1560"/><text x="0" y="170" textLength="1560" lengthAdjust="spacingAndGlyphs">YAGO OLIVEIRA</text></svg></div>
+  <footer class="ft">
+    <div><span class="h5">Multi-tenant SaaS for connected devices</span><span class="lab">Case study 2 of 2 · numbers as of Dec 17, 2026, from the repository and local test runs</span></div>
+    <div><span class="lab">Back end</span><span>Node.js 22 · Express 5</span><span>TypeScript · Prisma 7 · Zod 4</span><span>PostgreSQL 17 · Redis · Pub/Sub</span></div>
+    <div><span class="lab">Front end and ops</span><span>React 19 · Vite · TanStack</span><span>Cloud Run · GitHub Actions</span><span>OpenTelemetry · Sentry</span></div>
+    <div><span class="lab">Author</span><span>Yago Oliveira</span><span>Tech Lead &amp; Senior Software Engineer</span><a href="https://www.linkedin.com/in/yagooliveira599/">LinkedIn</a><a href="https://github.com/YagoOliveira59">GitHub</a><a href="../security-platform/">Case study 1 · Security platform</a></div>
+  </footer>
+</section>
+</main>
+
+<script>
+{
+  const suites = [
+    ['API · unit', 820], ['API · use cases', 313], ['Device app', 199], ['Tenant dashboard', 117],
+    ['Back-office', 42], ['Pipeline scripts', 22], ['API · core', 17]
+  ];
+  const total = suites.reduce((s, x) => s + x[1], 0);
+  document.getElementById('suites').innerHTML = suites.map(([n, v]) =>
+    `<div class="rr sr">` +
+    `<div class="nmc"><b style="font-size:1.7rem">${n}</b></div>` +
+    `<div><div class="bar" style="margin-top:0"><i style="width:${(100 * v / total).toFixed(1)}%"></i></div></div>` +
+    `<div class="mt"><b style="font-size:2.2rem">${v.toLocaleString('en-US')}</b></div></div>`
+  ).join('');
+
+  const corp = document.getElementById('corp');
+  const step = dir => corp.scrollBy({left: dir * corp.clientWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  document.getElementById('cprev').addEventListener('click', () => step(-1));
+  document.getElementById('cnext').addEventListener('click', () => step(1));
+  corp.tabIndex = 0;
+  corp.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+}
+</script>
+</body>
+</html>
