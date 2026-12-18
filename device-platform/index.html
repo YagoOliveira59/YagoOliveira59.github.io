@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Host+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../sheet.css">
+<script src="../motion.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -45,7 +46,7 @@
   <i class="fr"></i><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
   <span class="crd">[Fig. 01 · Fleet to cloud]</span><span class="crd r">[Elevation · not to scale]</span>
   <div class="hart">
-  <svg class="art" viewBox="0 0 1200 470" role="img" aria-label="Browser-based devices keep media, a compiled schedule and an outbox of events in local storage. Over an unreliable network they retry with growing, jittered delays to an API on Cloud Run, which queues events through Pub/Sub into time-partitioned PostgreSQL, where a unique event-ID registry turns any resend into a duplicate. Two web dashboards manage the fleet through the same API.">
+  <svg class="art" data-flow="dev" viewBox="0 0 1200 470" role="img" aria-label="Browser-based devices keep media, a compiled schedule and an outbox of events in local storage. Over an unreliable network they retry with growing, jittered delays to an API on Cloud Run, which queues events through Pub/Sub into time-partitioned PostgreSQL, where a unique event-ID registry turns any resend into a duplicate. Two web dashboards manage the fleet through the same API.">
     <defs>
       <pattern id="ph" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="pi" x1="0" y1="0" x2="0" y2="5"/></pattern>
       <marker id="a1" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="fk" d="M0 .5L8 4L0 7.5z"/></marker>
@@ -114,8 +115,8 @@
     <ellipse class="ln fp" cx="1080" cy="300" rx="70" ry="10"/>
     <path class="lm" d="M1038 312V388M1066 312V390M1094 312V390M1122 312V388"/>
     <rect class="fr mk" x="1077" y="346" width="6" height="6"/>
-    <text class="t" x="1010" y="270">POSTGRES 17 · TIME PARTITIONS</text>
-    <text class="tr" x="1010" y="286">UNIQUE EVENT ID → DUPLICATE</text>
+    <text class="t" x="990" y="270">POSTGRES 17 · TIME PARTITIONS</text>
+    <text class="tr" x="990" y="286">UNIQUE EVENT ID → DUPLICATE</text>
     <!-- painéis -->
     <rect class="ln fp" x="820" y="60" width="150" height="92"/><path class="ln" d="M820 74h150"/>
     <circle class="fk" cx="828" cy="67" r="2"/><circle class="fk" cx="835" cy="67" r="2"/><circle class="fk" cx="842" cy="67" r="2"/>
@@ -154,7 +155,7 @@
 <section class="intro">
   <div class="ia">
     <span class="lab">Fig. 02 · Retry delay by attempt</span>
-    <svg class="art" viewBox="0 0 520 230" role="img" aria-label="Retry delay doubles from 30 seconds per attempt up to a 15-minute cap, with plus or minus 20 percent jitter.">
+    <svg class="art" data-draw viewBox="0 0 520 230" role="img" aria-label="Retry delay doubles from 30 seconds per attempt up to a 15-minute cap, with plus or minus 20 percent jitter.">
       <path class="ld" d="M20 48H510"/>
       <text class="tm" x="24" y="40">15 MIN CAP</text>
       <path class="lt" d="M20 190H510"/>

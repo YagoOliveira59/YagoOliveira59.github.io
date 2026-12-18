@@ -297,7 +297,16 @@ td strong{font-weight:600}
 .art .tw{font:600 11px var(--mono);fill:var(--on-red);letter-spacing:0}
 .art .mk{transform-box:fill-box;transform-origin:center;animation:mk 2.4s ease-in-out infinite}
 @keyframes mk{0%,100%{opacity:.75;transform:scale(.9)}50%{opacity:1;transform:scale(1.05)}}
-@media (prefers-reduced-motion:reduce){.art .mk{animation:none}html{scroll-behavior:auto}}
+/* fluxo de dados (motion.js): pacotes, realces e anéis; sem JS ou com movimento reduzido, nada disso aparece */
+.art .fxl,.art .fxu{pointer-events:none}
+.art .fxp{fill:none;stroke:var(--ink);stroke-width:calc(3px*var(--fxk,1));stroke-linejoin:round}
+.art .fxt{fill:none;stroke:var(--ink);stroke-width:calc(3px*var(--fxk,1));opacity:0}
+.art .fxh{fill:var(--sand);opacity:0}
+.art .fxf{fill:var(--red);opacity:0}
+.art .fxr{fill:none;stroke:var(--red);stroke-width:2;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center}
+.art.fxon .mk{animation:none}
+.art[data-draw] rect.fk{transform-box:fill-box;transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){.art .mk{animation:none}html{scroll-behavior:auto}.art .fxl,.art .fxu{display:none}}
 
 /* página inicial */
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line)}
