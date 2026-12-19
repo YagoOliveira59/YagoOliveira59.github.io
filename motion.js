@@ -155,3 +155,15 @@
     flows.forEach(fl => { fl.live.forEach(a => a.cancel()); fl.under.remove(); fl.top.remove(); fl.svg.classList.remove('fxon'); });
   });
 })();
+
+/* Nome do rodapé: as letras sobem uma a uma quando a faixa aparece.
+   Sem JavaScript ou com movimento reduzido, ficam paradas no lugar. */
+(() => {
+  const el = document.querySelector('.wmf');
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+  el.classList.add('wm-ready');
+  const io = new IntersectionObserver(es => {
+    if (es.some(e => e.isIntersecting)) { el.classList.add('is-in'); io.disconnect(); }
+  }, {threshold: .3});
+  io.observe(el);
+})();

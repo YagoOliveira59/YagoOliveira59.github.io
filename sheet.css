@@ -264,10 +264,17 @@ td strong{font-weight:600}
 .clt h2{max-width:22ch;margin:0 auto}
 .clt p{margin:1.8rem auto 0;max-width:56ch;color:var(--ink3)}
 .clt .btns{justify-content:center;margin-top:3.2rem}
-.wmf{padding:3.6rem var(--px) 3rem;border-bottom:1px solid var(--line)}
-.wm{display:block;width:100%;height:auto;overflow:visible}
-.wm text{font:700 190px/1 var(--sans);letter-spacing:-.02em;fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-.wm .g{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+/* Nome gigante no pé da página, cortado pela borda de baixo.
+   Host Grotesk 700: "YAGO OLIVEIRA" mede 7,14em, então 12,6vw ocupa ~90% da largura.
+   Com line-height 1,1 o topo das maiúsculas fica 0,18em abaixo da linha; a margem de -0,15em
+   sobe para 0,03em, e a faixa (0,62em) mostra ~82% da letra e corta a base. */
+.wmf{display:flex;justify-content:center;height:calc(3.2rem + 7.8vw);padding-top:3.2rem;overflow:hidden;border-top:1px solid var(--line);user-select:none}
+.wmi{display:flex;margin-top:-.15em;font:700 12.6vw/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.wl{display:inline-block;color:light-dark(#D3D2CC,#363533)}
+.wl.o{color:light-dark(#F5B6A0,#5D2612)}
+.ws{display:inline-block;width:.26em}
+.wm-ready .wl{transform:translateY(108%);transition:transform 1s var(--ease);transition-delay:var(--d,0ms)}
+.wm-ready.is-in .wl{transform:none}
 .ft{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
 .ft>div{padding:2.4rem 2rem 3.2rem;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:.9rem}
 .ft>div:last-child{border-right:0}
@@ -322,3 +329,11 @@ td strong{font-weight:600}
 .kv b.r{color:var(--red)}
 .kv span{display:block;margin-top:.6rem;font:500 1.15rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:0;color:var(--mute)}
 @media(max-width:991px){.cases{grid-template-columns:minmax(0,1fr)}.case{border-right:0}.case+.case{border-top:1px solid var(--line)}}
+/* trabalho em produção: a Mog em destaque */
+.cg.pw{grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr))}
+@media(max-width:1100px){.cg.pw{grid-template-columns:repeat(2,minmax(0,1fr))}.cg.pw>.r{grid-column:1/-1}}
+@media(max-width:600px){.cg.pw{grid-template-columns:minmax(0,1fr)}}
+.ft a{overflow-wrap:anywhere}
+.hbar.h2c{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media(max-width:991px){.hbar.h2c{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:991px){.wmf{border-top:0}}
