@@ -48,6 +48,53 @@
     }
   };
 
+  // Desenhos simples da página inicial: deitado (hsec, hdev) e em pé no celular (hsecv, hdevv).
+  const HIN = [60, 116, 172, 228].map(y => `M152 ${y}H184V144H226`);
+  const HOUT = ['M452 144H476V84H514', 'M452 144H514', 'M452 144H476V204H486'], HAG = 'M496 204H514';
+  FLOWS.hsec = {
+    under: '[data-u]',
+    story: [
+      [0, 'p', HIN[0]], [.4, 'p', HIN[1]], [.8, 'p', HIN[2]], [1.1, 'p', HIN[3]],
+      [1.6, 'h', 1.4, 229, 79, 222, 120],
+      [2.8, 'h', 1.2, 229, 201, 222, 38], [2.9, 'r', 241, 220], [2.9, 'm', 0],
+      [3.7, 'p', HOUT[0]], [3.7, 'p', HOUT[1]], [3.7, 'p', HOUT[2]],
+      [4.15, 'f', 486, 192, 10, 24], [4.15, 'r', 491, 239], [4.15, 'm', 1], [4.5, 'p', HAG]
+    ],
+    idle: [
+      [0, 'p', HIN[0]], [1.5, 'p', HOUT[1]], [3, 'p', HIN[2]], [4.5, 'p', HOUT[0]], [6, 'p', HIN[1]],
+      [7.5, 'p', HOUT[2]], [7.95, 'p', HAG], [9, 'p', HIN[3]], [11, 'w']
+    ]
+  };
+  const VIN = 'M170 116V146', VAG = 'M40 474H58';
+  const VOUT = [378, 426].map(y => `M170 324V344H20V${y}H58`).concat('M170 324V344H20V474H30');
+  FLOWS.hsecv = {
+    under: '[data-u]',
+    story: [
+      [0, 'p', VIN], [.5, 'p', VIN], [1.1, 'h', 1.4, 41, 179, 258, 106],
+      [2.3, 'h', 1.2, 41, 287, 258, 36], [2.4, 'r', 59, 304], [2.4, 'm', 0],
+      [3.2, 'p', VOUT[0]], [3.2, 'p', VOUT[1]], [3.2, 'p', VOUT[2]],
+      [4.35, 'f', 30, 462, 10, 24], [4.35, 'r', 35, 501], [4.35, 'm', 1], [4.6, 'p', VAG]
+    ],
+    idle: [
+      [0, 'p', VIN], [1.5, 'p', VOUT[1]], [4, 'p', VIN], [5.5, 'p', VOUT[0]], [8, 'p', VIN],
+      [9.5, 'p', VOUT[2]], [10.65, 'p', VAG], [13, 'w']
+    ]
+  };
+  // Pacote perdido na rede, nova tentativa, e o mesmo evento chegando duas vezes ao banco.
+  const devFlow = (lost, up, q, d, ticks, hl, ring) => ({
+    under: '[data-u]',
+    story: [
+      [0, 'p', lost], [.5, 't', .6, ticks[0]], [.9, 'p', lost], [1.4, 't', .9, ticks[1]],
+      [2.1, 'p', up], [2.7, 'p', q], [3.15, 'p', d], [3.6, 'h', 1, ...hl],
+      [3.9, 'p', up], [4.5, 'p', q], [4.95, 'p', d], [5.4, 'r', ...ring], [5.4, 'm', 0]
+    ],
+    idle: [[0, 'p', up], [.6, 'p', q], [1.05, 'p', d], [3, 'p', lost], [4.5, 'p', up], [5.1, 'p', q], [5.55, 'p', d], [8, 'w']]
+  });
+  FLOWS.hdev = devFlow('M164 144H198l6-8 6 16', 'M164 144H198l6-8 6 16 6-16 6 8H296', 'M422 144H456', 'M554 144H584',
+    ['M196 184v8', 'M202 184v8'], [588, 112, 84, 70], [630, 215]);
+  FLOWS.hdevv = devFlow('M170 172V190l-8 6 16 6', 'M170 172V190l-8 6 16 6-16 6 8 6V244', 'M170 322V346', 'M170 404V428',
+    ['M186 230v8', 'M192 230v8'], [128, 452, 84, 50], [170, 527]);
+
   const make = (tag, cls, at, parent) => {
     const e = document.createElementNS(NS, tag);
     e.setAttribute('class', cls);
@@ -113,7 +160,7 @@
   }
 
   const ro = window.ResizeObserver && new ResizeObserver(es => es.forEach(e => {
-    const s = e.contentRect.width / 1200;
+    const s = e.contentRect.width / ((e.target.viewBox && e.target.viewBox.baseVal.width) || 1200);
     if (s) e.target.style.setProperty('--fxk', Math.min(2.2, Math.max(1, .8 / s)).toFixed(2));
   }));
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -153,6 +200,21 @@
     io.disconnect(); dio.disconnect(); if (ro) ro.disconnect();
     if (document.getAnimations) document.getAnimations().forEach(a => a.cancel());
     flows.forEach(fl => { fl.live.forEach(a => a.cancel()); fl.under.remove(); fl.top.remove(); fl.svg.classList.remove('fxon'); });
+  });
+})();
+
+/* Seções que começam abaixo da dobra sobem de leve ao entrar na tela.
+   O que já está visível ao abrir fica como está; sem JavaScript ou com movimento reduzido, nada muda. */
+(() => {
+  const els = document.querySelectorAll('[data-rv]');
+  if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .12, rootMargin: '0px 0px -6% 0px'});
+  els.forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight * .9) return;
+    el.classList.add('rv');
+    io.observe(el);
   });
 })();
 
