@@ -38,7 +38,8 @@ section[id]{scroll-margin-top:1.5rem}
 .note p{max-inline-size:42ch;color:var(--soft);font-size:clamp(1.125rem,1.3vw,1.4rem);line-height:1.4}
 .draw{grid-area:draw;position:relative;margin-inline:calc(var(--side)*-.5)}
 .draw svg{display:block;inline-size:100%;block-size:auto;overflow:visible}
-.wide{max-inline-size:max(38rem,calc((100svh - 22.5rem)*1440/600*.78));inline-size:100%;justify-self:center}
+/* drawings stop growing on large screens: the space around them is part of the page */
+.wide{max-inline-size:min(max(36rem,calc((100svh - 22.5rem)*1440/600*.78)),clamp(36rem,30vw + 27rem,70rem));inline-size:100%;justify-self:end;margin-inline:0!important}
 .tall{display:none}
 .draw polygon,.draw path,.draw ellipse,.draw polyline{stroke:var(--line);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;fill:none}
 .t{fill:var(--top)!important}.l{fill:var(--left)!important}.r{fill:var(--right)!important}
@@ -47,7 +48,7 @@ section[id]{scroll-margin-top:1.5rem}
 .dash{stroke-dasharray:.02 .02!important;stroke-width:2!important}
 .next :is(.t,.l,.r){fill:var(--paper)!important;stroke:var(--hair)}
 .nextwire .dash,.traywire .dash{stroke:var(--hair)}
-.names text{fill:var(--ink);font:500 23px "Host Grotesk",Arial,sans-serif}
+.names text{fill:var(--ink);font:500 25px "Host Grotesk",Arial,sans-serif}
 .tall .names text{font-size:14.5px}
 .draw svg :is(.late,.again,.dead,.cut){opacity:0}
 .cut circle{fill:var(--paper);stroke:none!important}.cut path{display:none}
@@ -147,9 +148,9 @@ section[id]{scroll-margin-top:1.5rem}
 .rest{display:grid;gap:2.75rem;align-content:end}
 .rest article{display:grid;gap:.6rem}
 .stack{color:var(--soft)}
-.speed{margin-block-start:clamp(2rem,4vw,4rem);display:grid;gap:.4rem}
+.speed{max-inline-size:48rem;margin-block-start:clamp(2rem,4vw,4rem);display:grid;gap:.4rem}
 .bar{display:grid;grid-template-columns:4.5rem 1fr 7rem;align-items:center;gap:.9rem}
-.bar b{block-size:clamp(2.4rem,4vw,4rem);background:linear-gradient(var(--ink),var(--ink)) 0/calc(var(--b)*1%) 100% no-repeat}
+.bar b{block-size:clamp(1.75rem,2.4vw,2.4rem);background:linear-gradient(var(--ink),var(--ink)) 0/calc(var(--b)*1%) 100% no-repeat}
 .bar.now b{background:linear-gradient(90deg,var(--ink) 50%,color-mix(in srgb,var(--ink) 40%,transparent) 50%) 0/calc(var(--b)*1%) 100% no-repeat}
 .bar em{white-space:nowrap;font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
 .speed figcaption{color:var(--soft);font-size:1rem;margin-block-start:.4rem}
@@ -163,7 +164,7 @@ section[id]{scroll-margin-top:1.5rem}
 .count{font-size:clamp(1.25rem,1.7vw,1.8rem);line-height:1.2;font-weight:500}
 .count b{display:inline-block;min-inline-size:1.25em;color:var(--mark);font-weight:500;font-size:clamp(2.8rem,5vw,5.4rem);line-height:1;font-variant-numeric:tabular-nums}
 .plates{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;position:relative}
-.motion .plates{grid-template-columns:minmax(0,1fr);justify-self:end;inline-size:min(100%,calc(100svh - 9rem))}
+.motion .plates{grid-template-columns:minmax(0,1fr);justify-self:end;inline-size:min(100%,calc(100svh - 9rem),clamp(24rem,38vw,40rem))}
 .motion .plates>.cells{grid-area:1/1}
 .plates .cells{grid-template-columns:repeat(6,minmax(0,1fr));gap:.3rem}
 .plates i{border:0;font-size:clamp(.75rem,1.1vw,1.1rem)}
@@ -227,3 +228,31 @@ footer{padding:1.5rem var(--side);color:var(--soft);font-size:1rem}
  .score td::before{color:var(--soft);font-weight:400;content:attr(data-k) ": "}
 }
 @media(max-width:20rem){h2{font-size:1.5rem!important;overflow-wrap:anywhere;hyphens:auto}.run .top{display:block}.run tr{grid-template-columns:minmax(0,1fr)}.run td:nth-child(3){grid-column:1}.bar{grid-template-columns:minmax(0,1fr) auto}.bar b{grid-column:1/-1;grid-row:2}}
+
+/* lens: the same drawing as a plan, seen only inside the ring. What can fail shows in color. */
+@media(width > 760px){.stage{overflow:clip}}
+.xray,.eye{position:absolute;pointer-events:none}
+.xray{inset:-12rem;clip-path:circle(0);--rule:color-mix(in srgb,var(--paper) 13%,transparent);
+ background:repeating-linear-gradient(30deg,var(--rule) 0 1px,transparent 1px 1.5rem),repeating-linear-gradient(-30deg,var(--rule) 0 1px,transparent 1px 1.5rem),var(--ink)}
+.draw .xray svg{position:absolute;inset:12rem auto auto 12rem;inline-size:calc(100% - 24rem)}
+.xray svg *{animation:none!important;transition:none!important}
+.xray svg :is(polygon,path,ellipse,polyline){fill:none!important;stroke:var(--paper)!important;stroke-width:1.6;stroke-dasharray:none!important}
+.xray svg .t{fill:color-mix(in srgb,var(--paper) 9%,transparent)!important}
+.draw .xray svg .next :is(.t,.l,.r){fill:none!important;stroke-dasharray:.03 .02!important}
+.xray svg .leak :is(.t,.l,.r){fill:var(--mark)!important;stroke:var(--ink)!important}
+.xray svg .ev{opacity:1!important}
+.xray svg text{fill:var(--paper)}
+/* --u undoes the scale of the drawing, so these words keep one size on every screen */
+.xray .spec text{font:400 calc(13px*var(--u,1)) ui-monospace,Consolas,Menlo,monospace}
+.xray .spec rect{fill:var(--ink);x:calc(var(--x)*1px - var(--n)*3.8px*var(--u,1));y:calc(var(--y)*1px - 12px*var(--u,1));width:calc(var(--n)*7.6px*var(--u,1));height:calc(16px*var(--u,1))}
+/* a point steps aside while the lens is over it, unless it is the one being used */
+.point>*{transition:opacity .2s}
+.point.under:not(:hover,:focus-visible)>*{opacity:0}
+.eye{inset:0 auto auto 0;border-radius:50%;opacity:0;border:2px solid var(--ink);box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--ink)}
+.eye::before,.eye::after{content:"";position:absolute;background:var(--paper);opacity:.6}
+.eye::before{inset:calc(50% - .5px) calc(50% - .5rem);block-size:1px}.eye::after{inset:calc(50% - .5rem) calc(50% - .5px);inline-size:1px}
+.draw .point{z-index:2}
+.hint{position:absolute;inset:91% auto auto 5%;margin:0;color:var(--soft);font:400 .8125rem/1.3 ui-monospace,Consolas,Menlo,monospace;white-space:nowrap;transition:opacity .3s}
+.hint.done{opacity:0}
+@media(width > 760px) and (width <= 1200px){.names text{font-size:29px}}
+@media(max-width:760px),print{.xray,.eye,.hint{display:none}}

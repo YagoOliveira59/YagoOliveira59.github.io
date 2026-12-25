@@ -6,7 +6,7 @@
 @media(width > 760px){.open{min-block-size:100svh;align-content:space-between}}
 .case .id h1{font-size:clamp(2.5rem,4.9vw,5.6rem);line-height:.98;letter-spacing:-.034em;text-wrap:balance}
 .open>.draw{margin-inline:0}
-.case .wide{max-inline-size:max(38rem,calc((100svh - 25rem)*1440/540));margin-inline:auto}
+.case .wide{max-inline-size:min(max(36rem,calc((100svh - 25rem)*1440/540)),clamp(36rem,30vw + 28.5rem,72rem))}
 .case .note{min-block-size:0;gap:.9rem}
 .case .id{gap:1.35rem}
 
@@ -36,7 +36,7 @@
 .case .note .fine{font-size:1rem;max-inline-size:44ch}
 
 /* plots: one lot is one control */
-.plots{display:grid;gap:0 clamp(.75rem,2vw,2rem);align-items:end;inline-size:100%;max-inline-size:max(40rem,calc((100svh - 27rem)*3.9));justify-self:center}
+.plots{display:grid;gap:0 clamp(.75rem,2vw,2rem);align-items:end;inline-size:100%;max-inline-size:min(max(38rem,calc((100svh - 27rem)*3.9)),clamp(38rem,30vw + 28.5rem,72rem));justify-self:end}
 .plot{display:grid;justify-items:start;gap:.1rem;padding:0;border:0;background:none;color:var(--ink);font:500 clamp(1rem,1.2vw,1.25rem)/1.2 "Host Grotesk",Arial,sans-serif;text-align:start;cursor:pointer;align-self:end;align-content:end;grid-template-rows:auto auto 2.6em}
 .plot svg{margin-block-end:.6rem}
 .plot b{font-weight:500;font-size:clamp(2rem,3.4vw,3.8rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -55,7 +55,7 @@
 .wait figure{min-inline-size:0}
 .cols{table-layout:fixed}.cols caption{text-align:start;color:var(--soft);padding-block-end:1rem}
 .cols tr{border:0}.cols td{padding:0 .35rem 0 0;vertical-align:bottom}
-.cols i{display:block;block-size:calc(clamp(9rem,19vw,20rem)*var(--v));min-block-size:4px;background:var(--ink);transform-origin:bottom}
+.cols i{display:block;block-size:calc(clamp(8rem,14vw,14rem)*var(--v));min-block-size:4px;background:var(--ink);transform-origin:bottom}
 .cols span{display:block;padding-block-start:.5rem;font-size:clamp(.875rem,1.15vw,1.125rem);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
 .motion .cols i{scale:1 clamp(0,calc(var(--p,1)*2 - var(--n)*.16),1)}
 
@@ -84,7 +84,7 @@
 /* tiers: three plates that slide apart */
 .tiers{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,6vw,7rem);align-items:center}
 .stack{margin:0!important;grid-area:auto}
-.stack svg{max-block-size:min(46rem,88svh);inline-size:100%}
+.stack svg{max-block-size:min(31rem,66svh);inline-size:100%}
 .plate :is(polygon,path,ellipse){stroke-linejoin:round}
 .guess :is(.t,.l,.r){fill:var(--paper)!important;stroke-dasharray:5 5}
 .posts .dash{stroke-dasharray:3 7!important;stroke:var(--hair)}
