@@ -7,7 +7,7 @@
   const make = (tag, cls, inside) => { const e = document.createElement(tag); if (cls) e.className = cls; inside.append(e); return e }
   const clamp = (n, a, b) => Math.min(b, Math.max(a, n))
   // a pinned scene moves inside its track, so the track says where the topic starts
-  const hosts = topics.map(t => t.closest('.track, .scan-track') || t)
+  const hosts = topics.map(t => t.closest('.scan-track') || t)
 
   const lines = make('div', 'rail-lines', document.body), rail = make('div', 'rail', document.body)
   const label = make('span', '', rail), dot = make('b', '', rail)

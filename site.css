@@ -82,20 +82,11 @@ section[id]{scroll-margin-top:1.5rem}
 @keyframes tone{from{fill-opacity:0}to{fill-opacity:1}}
 @keyframes rise{from{opacity:0}to{opacity:1}}
 
-.skip{display:none;justify-self:start;font-weight:500;padding-block:.4rem}
-.pinned .skip{display:inline-block}
+.skip{display:inline-block;justify-self:start;font-weight:500;padding-block:.4rem}
 
-/* scroll: the stage holds still while one event crosses it */
+@media(width > 760px){.stage{min-block-size:100svh;align-content:space-between}}
 .draw svg .rider{opacity:0}
 .rider .t{fill:var(--top)!important}
-.pinned .stage{position:sticky;top:var(--stick)}
-@media(width > 760px){.pinned .stage{min-block-size:100svh;align-content:space-between}}
-.motion .pinned [data-on=network] .draw svg .late:not(.in){opacity:0}
-.motion .pinned .late{transition-delay:0s}
-.pinned [data-on=network] .r1 .t{fill:var(--mark)!important}
-.pinned [data-on=network] .r1 .l{fill:color-mix(in srgb,var(--mark) 82%,#000)!important}
-.pinned [data-on=network] .r1 .r{fill:color-mix(in srgb,var(--mark) 58%,#000)!important}
-.pinned :is(.again,.dead){transition:none}
 .motion .bar.now b{background-size:calc(100% - (100 - var(--b))*1%*var(--p,1)) 100%}
 .motion .run tbody tr{border-color:transparent;background:linear-gradient(var(--hair),var(--hair)) 0 0/calc(var(--p,1)*100%) 1px no-repeat}
 .motion .contact{clip-path:inset(0 calc((1 - var(--p,1))*var(--side)) 0 calc((1 - var(--p,1))*var(--side)))}
