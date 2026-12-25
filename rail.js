@@ -1,4 +1,5 @@
-// The rail: a point at the right edge shows where you are, and its ticks lead to each topic.
+// The rail: a scale of the page at the right edge, from 0 to 100%. A point reads it as you
+// scroll, and the longer marks lead to each topic.
 (() => {
   const topics = [...document.querySelectorAll('[data-topic]')]
   if (topics.length < 3) return
@@ -16,7 +17,13 @@
   open.setAttribute('aria-expanded', 'false')
   open.setAttribute('aria-controls', list.id = 'rail-list')
   here.setAttribute('aria-hidden', 'true')
+  const scale = Array.from({ length: 101 }, (_, i) => {
+    const s = make('s', i % 10 ? i % 5 ? '' : 'five' : 'ten', marks)
+    s.style.top = i + '%'
+    return s
+  })
   const ticks = topics.map(() => make('i', '', marks)), point = make('b', '', marks)
+  const name = make('span', '', here), read = make('em', '', here), grown = []
   const links = topics.map(t => {
     const a = make('a', '', make('li', '', list))
     a.href = '#' + t.id
@@ -44,14 +51,22 @@
     queued = false
     const y = clamp(scrollY, 0, stops.at(-1))
     let i = stops.length - 1
-    while (i > 0 && stops[i] > y) i--
+    // one pixel of slack: the browser can stop a fraction short of the end
+    while (i > 0 && stops[i] > y + 1) i--
     const next = Math.min(i + 1, stops.length - 1), span = stops[next] - stops[i]
     const at = ys[i] + (span ? (y - stops[i]) / span : 0) * (ys[next] - ys[i])
+    const reading = at / ys.at(-1) * 100
     point.style.top = here.style.top = at + 'px'
+    read.textContent = Math.round(reading) + '%'
+    // the lines nearest to the point grow, as if it pressed on the scale
+    scale.forEach((s, k) => {
+      const d = Math.abs(k - reading), g = reduce.matches || d > 6 ? 0 : +(1 - (d / 6) ** 2).toFixed(2)
+      if (g !== (grown[k] || 0)) s.style.setProperty('--g', grown[k] = g)
+    })
     if (i === now) return
     links[now]?.removeAttribute('aria-current')
     links[now = i].setAttribute('aria-current', 'true')
-    here.textContent = open.textContent = topics[i].dataset.topic
+    name.textContent = open.textContent = topics[i].dataset.topic
     open.setAttribute('aria-label', 'On this page: ' + topics[i].dataset.topic)
   }
   function toggle(on) {

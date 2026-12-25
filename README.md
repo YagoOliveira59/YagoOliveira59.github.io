@@ -8,6 +8,6 @@ Static site served by GitHub Pages at **https://yagooliveira59.github.io/**.
 | `/security-platform/` | Security engineering platform |
 | `/device-platform/` | Multi-tenant SaaS for connected devices |
 
-Plain HTML with no build step. The home page has its own styles (`site.css`, `menu.css`) and scripts (`scene.js` for the drawing, `scroll.js` for the scroll effects, `site.js` for the device demo, `menu.js` for the menu). The case studies add `case.css` and `case.js` to it. All three pages use `rail.css` and `rail.js` for the topics at the right edge: each section names its topic in `data-topic`. The font files in `fonts/` are Host Grotesk, under the SIL Open Font License. Each `og.png` is the link-preview image for its page. The projects themselves live in private repositories.
+Plain HTML with no build step. The home page has its own styles (`site.css`, `menu.css`) and scripts (`scene.js` for the drawing, `scroll.js` for the scroll effects, `site.js` for the device demo, `menu.js` for the menu). The case studies add `case.css` and `case.js` to it. All three pages use `rail.css` and `rail.js` for the scale at the right edge, with a mark for each topic: each section names its topic in `data-topic`. The font files in `fonts/` are Host Grotesk, under the SIL Open Font License. Each `og.png` is the link-preview image for its page. The projects themselves live in private repositories.
 
 © 2026 Yago Oliveira. All rights reserved.
