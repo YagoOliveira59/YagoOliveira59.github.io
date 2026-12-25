@@ -20,7 +20,8 @@
 .board .ground{stroke:color-mix(in srgb,var(--ink) 13%,transparent)!important;stroke-width:1px!important;vector-effect:non-scaling-stroke}
 .board .names text,.board .notes text{transition:opacity .3s}
 .board.small .names text{font-size:14.5px}
-.board .plan :is(polygon,path,ellipse,polyline){fill:none!important;stroke:var(--line)!important;stroke-width:1.2px!important;vector-effect:non-scaling-stroke;stroke-dasharray:1!important;stroke-dashoffset:calc(1 - clamp(0,var(--w,0)*1.9 - var(--i,0)*.085,1))}
+.board .plan :is(path,ellipse){--d:calc(1.02/var(--u,1));fill:none!important;stroke:var(--line)!important;stroke-width:var(--pen)!important;stroke-dasharray:var(--d) 9!important;stroke-dashoffset:calc(var(--d)*(1 - clamp(0,var(--w,0)*1.9 - var(--i,0)*.085,1)))}
+.board .plan.drawn :is(path,ellipse){stroke-dasharray:none!important}
 .board .plan .names{opacity:clamp(0,var(--w,0)*3 - 1.6,1)}
 .board .solid .part{opacity:0;translate:0 16px;transition:opacity .35s,translate .45s cubic-bezier(.2,.8,.3,1)}
 .board .solid .part.on{opacity:1;translate:0 0}
@@ -39,7 +40,7 @@
 .board .notes text{font:400 calc(13px*var(--u,1)) ui-monospace,Consolas,Menlo,monospace;fill:var(--ink);opacity:0;paint-order:stroke;stroke:var(--paper);stroke-width:calc(5px*var(--u,1));stroke-linejoin:round}
 .board .notes text.in{opacity:1}
 .board .notes .bad{fill:var(--mark)}
-.live .suite{display:grid;grid-area:board;place-self:center end;inline-size:min(100%,24rem);margin-inline-end:max(0px,calc((100% - var(--art))/2 - 2rem));padding:1.1rem 1.35rem;background:var(--ink);color:var(--paper);font:400 .9375rem/1 ui-monospace,Consolas,Menlo,monospace;z-index:2;opacity:0;visibility:hidden;translate:0 1.5rem;transition:opacity .3s,translate .4s cubic-bezier(.2,.8,.3,1),visibility .3s}
+.live .suite{display:grid;grid-area:board;place-self:center end;inline-size:min(100%,24rem);margin-inline-end:max(0px,calc((100% - var(--art))/2 - 2rem));padding:1.1rem 1.35rem;border-radius:.9rem;background:var(--ink);color:var(--paper);font:400 .9375rem/1 ui-monospace,Consolas,Menlo,monospace;z-index:2;opacity:0;visibility:hidden;translate:0 1.5rem;transition:opacity .3s,translate .4s cubic-bezier(.2,.8,.3,1),visibility .3s}
 .live .suite.in{opacity:1;visibility:visible;translate:0 0}
 .suite div{display:flex;justify-content:space-between;padding-block:.6rem}
 .suite dd{font-variant-numeric:tabular-nums}
@@ -55,7 +56,7 @@
 .live li.now{opacity:1;translate:0 0}
 .live .past{display:inline-block;font:400 .9375rem/1.4 ui-monospace,Consolas,Menlo,monospace;padding-block:.6rem;flex:none}
 @media(max-width:760px){
- .build{--art:min(100%,calc((100svh - 21rem)*.83))}
+ .build{--art:min(100%,calc((100svh - 23rem)*.83))}
  .build ol{grid-template-columns:minmax(0,1fr)}
  .live .board{align-self:center}
  .live .suite{place-self:center;margin:0;inline-size:min(100%,20rem);font-size:.875rem}

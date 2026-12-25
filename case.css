@@ -85,7 +85,6 @@
 .tiers{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,6vw,7rem);align-items:center}
 .stack{margin:0!important;grid-area:auto}
 .stack svg{max-block-size:min(31rem,66svh);inline-size:100%}
-.plate :is(polygon,path,ellipse){stroke-linejoin:round}
 .guess :is(.t,.l,.r){fill:var(--paper)!important;stroke-dasharray:5 5}
 .posts .dash{stroke-dasharray:3 7!important;stroke:var(--hair)}
 .motion .high{translate:0 calc((1 - var(--p,1))*150px)}

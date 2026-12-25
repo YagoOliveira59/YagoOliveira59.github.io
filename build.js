@@ -115,6 +115,7 @@
 
     // 3: outlines. 4: the event crosses, and each part turns solid when it arrives
     s.plan.style.setProperty('--w', past(2, 0, .85).toFixed(3))
+    has(s.plan, 'drawn', past(2, 0, .85) === 1)
     const p = past(3, .04, .86)
     for (const [e, when] of s.arrive) has(e, 'on', step > 3 || (step === 3 && u > .02 && p >= when))
     if (step < 3) place(mx, my, 2.4 - 1.4 * go, past(0, 0, .12))
