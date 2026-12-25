@@ -1,0 +1,35 @@
+/* The rail at the right edge. Its marks invert whatever is behind them. */
+.rail,.rail-marks{position:fixed;inset:18vh 0 18vh auto;inline-size:min(var(--side),3rem);z-index:6}
+.rail-marks{z-index:5;mix-blend-mode:difference;color:#fff;pointer-events:none}
+.rail-marks::before{content:"";position:absolute;inset:0 1.05rem 0 auto;inline-size:1px;background:currentColor;opacity:.45}
+.rail-marks i,.rail-marks b{position:absolute;inset-inline-end:1.05rem;translate:0 -50%;background:currentColor}
+.rail-marks i{inline-size:.55rem;block-size:2px;opacity:.7}
+.rail-marks b{inline-size:.8rem;block-size:.8rem;inset-inline-end:calc(1.05rem - .4rem + .5px)}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail a{position:absolute;inset-inline-end:0;translate:0 -50%;inline-size:100%;block-size:1.75rem;color:var(--ink);text-decoration:none}
+.rail span,.rail-here{position:absolute;inset:50% 100% auto auto;translate:0 -50%;padding:.25rem .55rem;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--hair);font:500 .9375rem/1.2 "Host Grotesk",Arial,sans-serif;white-space:nowrap}
+.rail-here,.rail a[aria-current] span{background:var(--ink);color:var(--paper);box-shadow:0 0 0 1px var(--paper)}
+.rail-here{inset-block-start:0;pointer-events:none;opacity:0}
+.rail span{visibility:hidden}
+.rail.moving .rail-here{opacity:1}
+.rail:is(:hover,:has(a:focus-visible)) span{visibility:visible}
+.rail:is(:hover,:has(a:focus-visible)) .rail-here{opacity:0}
+.rail a:hover span{text-decoration:underline;text-underline-offset:.2em}
+.rail-open{display:none}
+section[tabindex="-1"]:focus{outline:0}
+@media(prefers-reduced-motion:no-preference){.rail-here{transition:opacity .25s}}
+
+@media(max-width:760px){
+ .rail-marks,.rail-here{display:none}
+ .rail{inset:auto 1rem max(1rem,env(safe-area-inset-bottom)) auto;inline-size:auto;display:grid;justify-items:end;gap:.5rem;visibility:hidden;opacity:0}
+ .rail:is(.show,.open){visibility:visible;opacity:1}
+ .rail-open{display:inline-flex;order:2;align-items:center;gap:.7rem;min-block-size:2.75rem;padding:.5rem 1rem;border:0;background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px var(--paper);font:500 1.0625rem/1.2 "Host Grotesk",Arial,sans-serif;cursor:pointer}
+ .rail-open::before{content:"";inline-size:.7rem;block-size:.7rem;background:currentColor;flex:none}
+ .rail ol{display:none;background:var(--paper);box-shadow:0 0 0 1px var(--hair);padding:.35rem 0;max-block-size:70svh;overflow:auto}
+ .rail.open ol{display:block}
+ .rail a{position:static;translate:none;display:flex;align-items:center;inline-size:auto;block-size:auto;min-block-size:2.75rem;padding-inline:1.1rem}
+ .rail span{position:static;translate:none;visibility:inherit;padding:0;background:none!important;color:var(--ink)!important;box-shadow:none!important;font-size:1.0625rem}
+ .rail a[aria-current] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){.rail{transition:opacity .2s,visibility .2s}}
+@media print{.rail,.rail-marks{display:none}}

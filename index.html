@@ -21,15 +21,17 @@
 <link rel="preload" href="fonts/host-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="menu.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="rail.css">
 <script src="menu.js" defer></script>
 <script src="site.js" defer></script>
 <script src="scene.js" defer></script>
 <script src="scroll.js" defer></script>
+<script src="rail.js" defer></script>
 </head>
 <body>
 <main>
 <div class="track">
-<section class="stage" id="top" data-on="normal">
+<section class="stage" id="top" data-topic="Top" data-on="normal">
   <nav class="menu" data-ts-menu aria-label="Main">
     <a href="#work">Work</a>
     <a href="device-platform/">Device platform</a>
@@ -48,7 +50,7 @@
 </section>
 </div>
 
-<section class="jobs" id="work">
+<section class="jobs" id="work" data-topic="Work">
   <article class="lead">
     <h2>Digital signage for cinemas in 13 countries</h2>
     <p class="who">Communique, Mog Design Brasil. Tech Lead 2021–2025, consultant since.</p>
@@ -74,7 +76,7 @@
   </div>
 </section>
 
-<section class="demo" id="device">
+<section class="demo" id="device" data-topic="Offline demo">
   <div class="say">
     <h2>About 8 days offline without losing an event</h2>
     <div>
@@ -91,7 +93,7 @@
 </section>
 
 <div class="scan-track">
-<section class="scan" id="security">
+<section class="scan" id="security" data-topic="Clean scans">
   <div class="say">
     <h2>A clean scan was wrong 25 times out of 36</h2>
     <p class="count"><b id="gaps">25</b> gaps behind 36 clean results</p>
@@ -105,7 +107,7 @@
 </section>
 </div>
 
-<section class="run">
+<section class="run" id="run" data-topic="One run">
   <div class="top">
     <h2>One run on OWASP Juice Shop</h2>
     <p>32 controls assessed in 4.4 seconds. Each result points to the line that explains it.</p>
@@ -117,7 +119,7 @@
   <p class="sum">Seven of the 32 results. In full: 20 gaps, 10 partial, 1 met and 1 with insufficient evidence. <a href="security-platform/demo.mp4">Watch the engine run</a> (73 seconds, no sound).</p>
 </section>
 
-<section class="score">
+<section class="score" id="scores" data-topic="Scores">
   <table>
     <thead><tr><th scope="col">App</th><th scope="col">Gaps found</th><th scope="col">Reports that were right</th><th scope="col">Gaps called safe</th></tr></thead>
     <tbody>
@@ -133,13 +135,13 @@
   </div>
 </section>
 
-<section class="limits">
+<section class="limits" id="limits" data-topic="Not proven yet">
   <h2>What I have not proven yet</h2>
   <p>The device platform has had no load test, and its pilot ran in browsers, not on deployed hardware.</p>
   <p>The security engine reads TypeScript and JavaScript. For Python and C# it relies on scanner reports, which caught 16% of the gaps on the Python app.</p>
 </section>
 
-<section class="contact" id="contact">
+<section class="contact" id="contact" data-topic="Contact">
   <h2>Ask me to walk you through one</h2>
   <div>
     <p>Production code belongs to each company, and my own repositories are private. On a call I can walk through any of these systems.</p>

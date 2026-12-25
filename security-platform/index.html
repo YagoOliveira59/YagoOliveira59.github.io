@@ -22,12 +22,14 @@
 <link rel="stylesheet" href="../menu.css">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="../rail.css">
 <script src="../menu.js" defer></script>
 <script src="../case.js" defer></script>
+<script src="../rail.js" defer></script>
 </head>
 <body class="case sec-page">
 <main>
-<section class="open" id="top">
+<section class="open" id="top" data-topic="Top">
   <nav class="menu" data-ts-menu aria-label="Main">
     <a href="../" rel="home">Yago Oliveira</a>
     <a href="#demo">Demo</a>
@@ -51,7 +53,7 @@
   <div class="note" aria-live="polite"><h2 id="kind-h">95 controls, 13 with no proof yet</h2><p id="kind-p">Each plot is one control, and each group shows what can prove it. For the 13 flat ones the answer is “insufficient evidence”, never “clean”. Pick a group to read more.</p></div>
 </section>
 
-<section class="film" id="demo" aria-label="Demo">
+<section class="film" id="demo" data-topic="Demo" aria-label="Demo">
   <video controls muted playsinline preload="none" poster="demo-poster.png" width="1920" height="1080">
     <source src="demo.mp4" type="video/mp4">
     <a href="demo.mp4">Download the demo video (MP4, 1.4 MB)</a>
@@ -59,7 +61,7 @@
   <div><h2>73 seconds, one real run</h2><p>The platform on OWASP Juice Shop, its score against answers written first, CI stopping a simulated regression, and the answer it gives on Python code it cannot read. No sound. Every line is the script’s real output.</p></div>
 </section>
 
-<section class="silent">
+<section class="silent" id="scanners" data-topic="Scanners">
   <div class="cells" role="img" aria-label="51 real gaps: scanners found 23 and said nothing about 28" data-pass=".8,.3"><i class="found" style="--n:0"></i><i class="found" style="--n:1"></i><i class="found" style="--n:2"></i><i class="found" style="--n:3"></i><i class="found" style="--n:4"></i><i class="found" style="--n:5"></i><i class="found" style="--n:6"></i><i class="found" style="--n:7"></i><i class="found" style="--n:8"></i><i class="found" style="--n:9"></i><i class="found" style="--n:10"></i><i class="found" style="--n:11"></i><i class="found" style="--n:12"></i><i class="found" style="--n:13"></i><i class="found" style="--n:14"></i><i class="found" style="--n:15"></i><i class="found" style="--n:16"></i><i class="found" style="--n:17"></i><i class="found" style="--n:18"></i><i class="found" style="--n:19"></i><i class="found" style="--n:20"></i><i class="found" style="--n:21"></i><i class="found" style="--n:22"></i><i class="miss" style="--n:23"></i><i class="miss" style="--n:24"></i><i class="miss" style="--n:25"></i><i class="miss" style="--n:26"></i><i class="miss" style="--n:27"></i><i class="miss" style="--n:28"></i><i class="miss" style="--n:29"></i><i class="miss" style="--n:30"></i><i class="miss" style="--n:31"></i><i class="miss" style="--n:32"></i><i class="miss" style="--n:33"></i><i class="miss" style="--n:34"></i><i class="miss" style="--n:35"></i><i class="miss" style="--n:36"></i><i class="miss" style="--n:37"></i><i class="miss" style="--n:38"></i><i class="miss" style="--n:39"></i><i class="miss" style="--n:40"></i><i class="miss" style="--n:41"></i><i class="miss" style="--n:42"></i><i class="miss" style="--n:43"></i><i class="miss" style="--n:44"></i><i class="miss" style="--n:45"></i><i class="miss" style="--n:46"></i><i class="miss" style="--n:47"></i><i class="miss" style="--n:48"></i><i class="miss" style="--n:49"></i><i class="miss" style="--n:50"></i></div>
   <div class="say">
     <h2>Scanners said nothing about 28 of 51 real gaps</h2>
@@ -67,7 +69,7 @@
   </div>
 </section>
 
-<section class="sec" id="problem">
+<section class="sec" id="problem" data-topic="Problem">
   <div class="top"><h2>Four ways a review says safe by mistake</h2><p>Each one was measured on the benchmark first. Each one now has a rule in the engine or a check in CI.</p></div>
   <dl class="facts">
     <div><dt><b>25 of 36</b><span>A clean scan is not a pass</span></dt><dd>Marking a control as done because a scan came back clean was wrong 25 of 36 times. A clean scan now counts as insufficient evidence.</dd></div>
@@ -77,7 +79,7 @@
   </dl>
 </section>
 
-<section class="sec" id="architecture">
+<section class="sec" id="architecture" data-topic="Architecture">
   <div class="top"><h2>Rules at the center, AI at the edge</h2></div>
   <div class="tiers">
     <div class="draw stack" data-pass=".85,.25"><svg viewBox="0 0 600 812" aria-hidden="true" focusable="false"><g class="posts"><polyline class="dash" points="85.2,243 85.2,639.8"/><polyline class="dash" points="353.7,398 353.7,794.8"/><polyline class="dash" points="568.5,274 568.5,670.8"/></g><g class="plate low"><polygon class="l" points="85.2,632.4 353.7,787.4 353.7,794.8 85.2,639.8"/><polygon class="r" points="568.5,663.4 353.7,787.4 353.7,794.8 568.5,670.8"/><polygon class="t" points="300,508.4 568.5,663.4 353.7,787.4 85.2,632.4"/><polygon class="l" points="240.9,551.8 466.5,682 466.5,697.5 240.9,567.3"/><polygon class="r" points="525.5,647.9 466.5,682 466.5,697.5 525.5,663.4"/><polygon class="t" points="300,517.7 525.5,647.9 466.5,682 240.9,551.8"/><polygon class="l" points="138.9,589 181.9,613.8 181.9,651 138.9,626.2"/><polygon class="r" points="249,575 181.9,613.8 181.9,651 249,612.2"/><polygon class="t" points="206,550.2 249,575 181.9,613.8 138.9,589"/><polygon class="l" points="200.7,646.3 243.6,671.1 243.6,686.6 200.7,661.8"/><polygon class="r" points="310.7,632.4 243.6,671.1 243.6,686.6 310.7,647.9"/><polygon class="t" points="267.8,607.6 310.7,632.4 243.6,671.1 200.7,646.3"/><polygon class="l" points="262.4,669.6 305.4,694.4 305.4,722.3 262.4,697.5"/><polygon class="r" points="372.5,655.6 305.4,694.4 305.4,722.3 372.5,683.5"/><polygon class="t" points="329.5,630.8 372.5,655.6 305.4,694.4 262.4,669.6"/><polygon class="l" points="324.2,686.6 367.1,711.4 367.1,757.9 324.2,733.1"/><polygon class="r" points="434.2,672.7 367.1,711.4 367.1,757.9 434.2,719.2"/><polygon class="t" points="391.3,647.9 434.2,672.7 367.1,711.4 324.2,686.6"/></g><g class="plate mid"><polygon class="l" points="85.2,434 353.7,589 353.7,596.4 85.2,441.4"/><polygon class="r" points="568.5,465 353.7,589 353.7,596.4 568.5,472.4"/><polygon class="t" points="300,310 568.5,465 353.7,589 85.2,434"/><path class="l" d="M195 384.4V403A51.3 29.6 0 0 0 297.6 403V384.4Z"/><path class="r" d="M260.7 412.8V431.4A51.3 29.6 0 0 0 297.6 403V384.4A51.3 29.6 0 0 1 260.7 412.8Z"/><ellipse class="t" cx="246.3" cy="384.4" rx="51.3" ry="29.6"/><path class="l" d="M195 361.1V379.7A51.3 29.6 0 0 0 297.6 379.7V361.1Z"/><path class="r" d="M260.7 389.5V408.1A51.3 29.6 0 0 0 297.6 379.7V361.1A51.3 29.6 0 0 1 260.7 389.5Z"/><ellipse class="t" cx="246.3" cy="361.1" rx="51.3" ry="29.6"/><path class="l" d="M195 337.9V356.5A51.3 29.6 0 0 0 297.6 356.5V337.9Z"/><path class="r" d="M260.7 366.3V384.9A51.3 29.6 0 0 0 297.6 356.5V337.9A51.3 29.6 0 0 1 260.7 366.3Z"/><ellipse class="t" cx="246.3" cy="337.9" rx="51.3" ry="29.6"/><polygon class="l" points="235.6,424.7 359.1,496 359.1,554.9 235.6,483.6"/><polygon class="r" points="509.4,409.2 359.1,496 359.1,554.9 509.4,468.1"/><polygon class="t" points="385.9,337.9 509.4,409.2 359.1,496 235.6,424.7"/></g><g class="plate high"><polygon class="l" points="85.2,235.6 353.7,390.6 353.7,398 85.2,243"/><polygon class="r" points="568.5,266.6 353.7,390.6 353.7,398 568.5,274"/><polygon class="t" points="300,111.6 568.5,266.6 353.7,390.6 85.2,235.6"/><polygon class="l" points="230.2,148.8 283.9,179.8 283.9,207.7 230.2,176.7"/><polygon class="r" points="343,145.7 283.9,179.8 283.9,207.7 343,173.6"/><polygon class="t" points="289.3,114.7 343,145.7 283.9,179.8 230.2,148.8"/><polygon class="l" points="313.4,196.8 367.1,227.8 367.1,255.7 313.4,224.7"/><polygon class="r" points="426.2,193.7 367.1,227.8 367.1,255.7 426.2,221.6"/><polygon class="t" points="372.5,162.7 426.2,193.7 367.1,227.8 313.4,196.8"/><polygon class="l" points="396.6,244.9 450.3,275.9 450.3,303.8 396.6,272.8"/><polygon class="r" points="509.4,241.8 450.3,275.9 450.3,303.8 509.4,269.7"/><polygon class="t" points="455.7,210.8 509.4,241.8 450.3,275.9 396.6,244.9"/><polygon class="l" points="136.2,203 189.9,234 189.9,261.9 136.2,230.9"/><polygon class="r" points="249,199.9 189.9,234 189.9,261.9 249,227.8"/><polygon class="t" points="195.3,168.9 249,199.9 189.9,234 136.2,203"/><polygon class="l" points="219.5,251.1 273.2,282.1 273.2,310 219.5,279"/><polygon class="r" points="332.2,248 273.2,282.1 273.2,310 332.2,275.9"/><polygon class="t" points="278.5,217 332.2,248 273.2,282.1 219.5,251.1"/><g class="guess"><polygon class="l" points="302.7,299.1 356.4,330.1 356.4,358 302.7,327"/><polygon class="r" points="415.4,296 356.4,330.1 356.4,358 415.4,323.9"/><polygon class="t" points="361.7,265 415.4,296 356.4,330.1 302.7,299.1"/></g></g></svg></div>
@@ -103,7 +105,7 @@
   </table>
 </section>
 
-<section class="sec" id="decisions">
+<section class="sec" id="decisions" data-topic="Decisions">
   <div class="top"><h2>Eight decisions, each with its price</h2><p>Each one is written down as a decision record or a spec, with the measurement behind it.</p></div>
   <table class="choices">
     <thead><tr><th scope="col">Decision</th><th scope="col">How it works</th><th scope="col">What it costs</th></tr></thead>
@@ -120,7 +122,7 @@
   </table>
 </section>
 
-<section class="sec" id="results">
+<section class="sec" id="results" data-topic="Results">
   <div class="top"><h2>96 to 100% of gaps found, on three apps</h2><p>Two are vulnerable on purpose and one is well built. Scored against labels written before the first run. For Juice Shop and NodeGoat, the labels and the scorer are <a href="https://github.com/YagoOliveira59/security-platform-benchmark">public on GitHub</a>.</p></div>
   <table class="meters wide-table" data-pass=".85,.45">
     <thead><tr><th scope="col">App</th><th scope="col">Gaps found</th><th scope="col">Reports that were right</th><th scope="col">Exact status</th><th scope="col">Gaps called safe</th></tr></thead>
@@ -139,7 +141,7 @@
   </dl>
 </section>
 
-<section class="sec" id="method">
+<section class="sec" id="method" data-topic="Method">
   <div class="top"><h2>How a number gets onto this page</h2><p>For eight of the projects, the labels, the engine’s output and the scorer are in <a href="https://github.com/YagoOliveira59/security-platform-benchmark">security-platform-benchmark</a>.</p></div>
   <ol class="steps">
     <li><h3>Pin the projects</h3><p>Each is fixed at one commit: five apps in Node.js, Python and C#, four infrastructure projects, and real apps for work on single findings.</p></li>
@@ -151,7 +153,7 @@
   <p class="sum">Projects: Juice Shop v20.5.0, NodeGoat and Kutt v3.2.6 (Node.js), DVPWA (Python), Example Voting App (Node.js, Python, C#), TerraGoat and a secure baseline (Terraform), Kubernetes Goat and Online Boutique (Kubernetes).</p>
 </section>
 
-<section class="sec" id="limits">
+<section class="sec" id="limits" data-topic="Limits">
   <div class="top"><h2>What it does not do yet</h2></div>
   <div class="two">
     <div><h3>Known limits</h3><ul>
@@ -170,7 +172,7 @@
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="contact" id="contact" data-topic="Contact">
   <h2>Ask me to walk you through it</h2>
   <div>
     <p>The code is private. On a call I can show the architecture, the benchmark and a live run on one of the public apps above.</p>
