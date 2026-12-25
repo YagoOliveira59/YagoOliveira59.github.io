@@ -36,6 +36,13 @@ section[id]{scroll-margin-top:1.5rem}
 .menu .aside{margin-inline-start:clamp(1rem,4vw,4rem)}
 .menu [popover] .aside{margin:0}
 .menu [aria-current=page]{text-decoration-thickness:2px}
+/* the same header, back on demand at the top edge */
+.peek{position:fixed;inset:0 0 auto;z-index:30;padding:.85rem var(--side);background:var(--paper);visibility:hidden;translate:0 -100%;transition:translate .2s ease-in,visibility .2s}
+.peek::after{content:"";position:absolute;inset:auto 0 0;block-size:1px;background:var(--ink);scale:0 1;transform-origin:0 50%;transition:scale .2s}
+.peek.on{visibility:visible;translate:0 0;transition:translate .28s cubic-bezier(.2,.8,.3,1),visibility 0s}
+.peek.on::after{scale:1 1;transition:scale .7s cubic-bezier(.3,.7,.2,1) .08s}
+@media(prefers-reduced-motion:reduce){.peek,.peek::after{transition:none!important}}
+@media print{.peek{display:none}}
 @media(width >= 1280px){
  .menu:has(.ts-routes){display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,5vw,6rem)}
  .menu>.ts-routes:not([popover]){display:flex;gap:1.8rem}
