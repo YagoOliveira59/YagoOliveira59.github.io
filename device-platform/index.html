@@ -18,433 +18,167 @@
 <meta property="og:image:alt" content="Blueprint drawing of a device fleet with local storage, an unreliable network with jittered retries, and an API on Cloud Run with Pub/Sub, Redis and partitioned PostgreSQL.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Host+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../sheet.css">
-<script src="../motion.js" defer></script>
+<link rel="preload" href="../fonts/host-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../menu.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../case.css">
+<script src="../menu.js" defer></script>
+<script src="../case.js" defer></script>
 </head>
-<body>
-<header class="top">
-  <a class="brand" href="../" aria-label="Yago Oliveira, all case studies">
-    <span class="ym">YO</span>
-    <span><b>Yago Oliveira</b><small>Case study 2 of 2 · Device platform</small></span>
-  </a>
-  <nav aria-label="Sections">
-    <a class="nc" href="#problem">Problem</a>
-    <a class="nc" href="#journey">Event journey</a>
-    <a class="nc" href="#architecture">Architecture</a>
-    <a class="nc" href="#decisions">Decisions</a>
-    <a class="nc" href="#numbers">Numbers</a>
-    <a class="nc" href="#limits">Limits</a>
-    <a class="nc cta" href="https://www.linkedin.com/in/yagooliveira599/">Ask for a demo<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></a>
+<body class="case dev">
+<main>
+<section class="open" id="top">
+  <nav class="menu" data-ts-menu aria-label="Main">
+    <a href="../" rel="home">Yago Oliveira</a>
+    <a href="#journey">Event path</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#limits">Limits</a>
+    <a href="../security-platform/">Security platform</a>
+    <a href="mailto:ygocontato@gmail.com" data-ts-keep>Email me</a>
   </nav>
-</header>
-
-<main id="top">
-<section class="field hfield" aria-label="Fleet to cloud drawing">
-  <i class="fr"></i><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
-  <span class="crd">[Fig. 01 · Fleet to cloud]</span><span class="crd r">[Elevation · not to scale]</span>
-  <div class="hart">
-  <svg class="art" data-flow="dev" viewBox="0 0 1200 470" role="img" aria-label="Browser-based devices keep media, a compiled schedule and an outbox of events in local storage. Over an unreliable network they retry with growing, jittered delays to an API on Cloud Run, which queues events through Pub/Sub into time-partitioned PostgreSQL, where a unique event-ID registry turns any resend into a duplicate. Two web dashboards manage the fleet through the same API.">
-    <defs>
-      <pattern id="ph" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="pi" x1="0" y1="0" x2="0" y2="5"/></pattern>
-      <marker id="a1" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="fk" d="M0 .5L8 4L0 7.5z"/></marker>
-    </defs>
-    <line class="ln" x1="20" y1="420" x2="1180" y2="420"/>
-    <!-- detalhe A: armazenamento local -->
-    <rect class="ln fp" x="40" y="40" width="300" height="170"/>
-    <rect class="fsd" x="40.5" y="40.5" width="299" height="23"/>
-    <path class="ln" d="M40 64h300"/>
-    <text class="t" x="52" y="57">DETAIL A · DEVICE STORAGE</text>
-    <text class="t" x="52" y="90">MEDIA CACHE</text><text class="tm" x="52" y="104">500 MB · LRU above 80%</text>
-    <rect class="ln" x="250" y="82" width="76" height="16"/><rect class="fh" x="250.5" y="82.5" width="52" height="15"/>
-    <text class="t" x="52" y="132">SCHEDULE</text><text class="tm" x="52" y="146">per device · valid 24 h</text>
-    <rect class="ln" x="250" y="124" width="76" height="16"/><path class="lm" d="M262 124v16M276 124v16M296 124v16M310 124v16"/>
-    <text class="tr" x="52" y="174">OUTBOX</text><text class="tm" x="52" y="188">50k events · ID set on device</text>
-    <path class="fk" d="M250 166h8v16h-8zM261 166h8v16h-8zM272 166h8v16h-8zM283 166h8v16h-8zM294 166h8v16h-8zM305 166h8v16h-8z"/>
-    <rect class="fr" x="316" y="166" width="8" height="16"/>
-    <path class="ld" d="M217 210V320"/>
-    <!-- frota -->
-    <rect class="ln fp" x="44" y="300" width="66" height="92" rx="4"/>
-    <rect class="ln fh" x="50" y="306" width="54" height="74"/>
-    <circle class="fk" cx="77" cy="386" r="2"/>
-    <path class="ln" d="M77 392V420M62 420h30"/>
-    <rect class="ln fp" x="165" y="296" width="104" height="68"/>
-    <rect class="ln fh" x="171" y="302" width="92" height="56"/>
-    <path class="ln fp" d="M155 364h124l6 8h-136z"/>
-    <rect class="ln fp" x="130" y="372" width="170" height="6"/>
-    <rect class="ln fp" x="138" y="378" width="6" height="42"/><rect class="ln fp" x="286" y="378" width="6" height="42"/>
-    <circle class="ln fp" cx="217" cy="330" r="10"/><text class="tb2" x="217" y="335" text-anchor="middle">A</text>
-    <rect class="ln fp" x="320" y="372" width="60" height="48"/>
-    <path class="lm" d="M330 384h20M330 392h20M330 400h20"/>
-    <circle class="fk" cx="368" cy="384" r="3"/>
-    <path class="ln" d="M372 372V344"/><circle class="ln fp" cx="372" cy="341" r="3"/>
-    <!-- rede -->
-    <text class="t" x="400" y="276">UNRELIABLE NETWORK</text>
-    <path class="ln" d="M392 296H450l8-10 8 20 8-20 8 10"/>
-    <path class="ld" d="M482 296H600"/>
-    <path class="ln" d="M600 296H618" marker-end="url(#a1)"/>
-    <path class="ld" d="M618 236H402" marker-end="url(#a1)"/>
-    <text class="tm" x="404" y="228">heartbeat 60 s · reply carries commands</text>
-    <path class="lt" d="M410 336H590"/>
-    <path class="ln" d="M410 330v12M416 330v12M428 330v12M452 330v12M500 330v12M590 330v12"/>
-    <text class="tm" x="410" y="358">30 s</text><text class="tm" x="590" y="358" text-anchor="end">15 min cap</text>
-    <text class="tr" x="500" y="374" text-anchor="middle">±20% JITTER</text>
-    <!-- nuvem -->
-    <rect class="ln fp" x="620" y="250" width="170" height="146"/>
-    <rect class="fsd" x="620.5" y="250.5" width="169" height="23"/>
-    <path class="ln" d="M620 274h170"/>
-    <text class="t" x="632" y="267">API · CLOUD RUN</text>
-    <text class="tm" x="632" y="292">Express 5 · TypeScript</text>
-    <text class="tm" x="632" y="306">0–3 instances</text>
-    <path class="ln" d="M632 318h12v12h-12zM650 318h12v12h-12zM668 318h12v12h-12zM686 318h12v12h-12zM704 318h12v12h-12zM632 336h12v12h-12zM650 336h12v12h-12zM668 336h12v12h-12zM686 336h12v12h-12zM704 336h12v12h-12zM632 354h12v12h-12zM650 354h12v12h-12zM668 354h12v12h-12zM686 354h12v12h-12zM704 354h12v12h-12z"/>
-    <text class="tm" x="632" y="386">15 workers · leases</text>
-    <text class="t" x="820" y="292">PUB/SUB</text>
-    <rect class="ln fp" x="820" y="300" width="150" height="34"/>
-    <path class="fk" d="M828 307h14v20h-14zM848 307h14v20h-14zM868 307h14v20h-14zM888 307h14v20h-14z"/>
-    <path class="ln" d="M908 307h14v20h-14zM928 307h14v20h-14zM948 307h14v20h-14z"/>
-    <path class="ln" d="M970 317H1008" marker-end="url(#a1)"/>
-    <path class="ln" d="M790 317H818" marker-end="url(#a1)"/>
-    <path class="ld" d="M935 334V350"/>
-    <rect class="ln fp" x="884" y="350" width="96" height="30"/><text class="tm" x="893" y="369">DLQ · replay</text>
-    <text class="t" x="812" y="352">REDIS</text>
-    <path class="ln fp" d="M812 366V386A26 6 0 0 0 864 386V366"/><ellipse class="ln fp" cx="838" cy="366" rx="26" ry="6"/>
-    <path class="ln" d="M790 376H810" marker-end="url(#a1)"/>
-    <path class="ln fp" d="M1010 300V380A70 10 0 0 0 1150 380V300"/>
-    <ellipse class="ln fp" cx="1080" cy="300" rx="70" ry="10"/>
-    <path class="lm" d="M1038 312V388M1066 312V390M1094 312V390M1122 312V388"/>
-    <rect class="fr mk" x="1077" y="346" width="6" height="6"/>
-    <text class="t" x="990" y="270">POSTGRES 17 · TIME PARTITIONS</text>
-    <text class="tr" x="990" y="286">UNIQUE EVENT ID → DUPLICATE</text>
-    <!-- painéis -->
-    <rect class="ln fp" x="820" y="60" width="150" height="92"/><path class="ln" d="M820 74h150"/>
-    <circle class="fk" cx="828" cy="67" r="2"/><circle class="fk" cx="835" cy="67" r="2"/><circle class="fk" cx="842" cy="67" r="2"/>
-    <path class="fk" d="M834 136h12v-30h-12zM852 136h12v-44h-12zM870 136h12v-22h-12zM888 136h12v-38h-12zM906 136h12v-50h-12z"/>
-    <path class="lm" d="M928 96h30M928 108h22M928 120h30"/>
-    <text class="t" x="820" y="170">TENANT DASHBOARD</text>
-    <rect class="ln fp" x="1000" y="60" width="150" height="92"/><path class="ln" d="M1000 74h150"/>
-    <circle class="fk" cx="1008" cy="67" r="2"/><circle class="fk" cx="1015" cy="67" r="2"/><circle class="fk" cx="1022" cy="67" r="2"/>
-    <path class="lm" d="M1010 90h130M1010 104h130M1010 118h130M1010 132h130M1050 82v60M1100 82v60"/>
-    <text class="t" x="1000" y="170">BACK-OFFICE</text>
-    <path class="ln" d="M1075 180V205H705V248" marker-end="url(#a1)"/>
-    <path class="ln" d="M895 180V205"/>
-    <text class="tm" x="712" y="222">Firebase ID token · REST</text>
-    <!-- base e cotas -->
-    <rect class="ln fh" x="600" y="396" width="570" height="10"/>
-    <rect class="ln fp" x="620" y="406" width="10" height="14"/><rect class="ln fp" x="1140" y="406" width="10" height="14"/>
-    <path class="ln" d="M40 438v12M380 438v12M40 444H380M600 438v12M1170 438v12M600 444H1170"/>
-    <text class="t" x="210" y="462" text-anchor="middle">DEVICE FLEET · BROWSER APP</text>
-    <text class="t" x="885" y="462" text-anchor="middle">GOOGLE CLOUD · CLOUD RUN · MANAGED POSTGRES, REDIS, PUB/SUB</text>
-  </svg>
-  </div>
-</section>
-
-<section class="hbar">
-  <div class="ht">
-    <span class="lab">Case study · distributed systems and cloud</span>
+  <div class="draw"><div class="wide"><svg viewBox="0 0 1440 540" aria-hidden="true" focusable="false"><polyline class="w" points="180,262 426.8,119.5 461.4,139.4"/><polyline class="w" points="787.2,196.4 964.9,93.8 1177.1,216.4"/><rect class="gapmark" x="986.5" y="96.7" width="45.6" height="45.6"/><polygon class="l" points="86.2,246.6 184.9,303.6 184.9,316.1 86.2,259.1"/><polygon class="r" points="273.8,252.3 184.9,303.6 184.9,316.1 273.8,264.9"/><polygon class="t" points="175.1,195.3 273.8,252.3 184.9,303.6 86.2,246.6"/><polygon class="l" points="162.2,186.8 180,197 180,259.7 162.2,249.5"/><polygon class="r" points="197.8,186.8 180,197 180,259.7 197.8,249.5"/><polygon class="t" points="180,176.5 197.8,186.8 180,197 162.2,186.8"/><polygon class="l" points="76.3,14.1 263.9,122.4 263.9,253.5 76.3,145.2"/><polygon class="r" points="283.7,110.9 263.9,122.4 263.9,253.5 283.7,242.1"/><polygon class="t" points="96.1,2.7 283.7,110.9 263.9,122.4 76.3,14.1"/><polygon class="pic" points="86.2,31.2 254,128 254,236.3 86.2,139.4"/><polygon class="sun" points="145.4,85.3 145.4,153.7 202.2,152.3"/><path class="l" d="M1147.9 217.5V262A108.2 62.5 0 0 0 1364.3 262V217.5Z"/><path class="r" d="M1286.4 277.5V322A108.2 62.5 0 0 0 1364.3 262V217.5A108.2 62.5 0 0 1 1286.4 277.5Z"/><ellipse class="t" cx="1256.1" cy="217.5" rx="108.2" ry="62.5"/><path class="l" d="M1147.9 163.4V207.8A108.2 62.5 0 0 0 1364.3 207.8V163.4Z"/><path class="r" d="M1286.4 223.4V267.8A108.2 62.5 0 0 0 1364.3 207.8V163.4A108.2 62.5 0 0 1 1286.4 223.4Z"/><ellipse class="t" cx="1256.1" cy="163.4" rx="108.2" ry="62.5"/><path class="l" d="M1147.9 109.2V153.7A108.2 62.5 0 0 0 1364.3 153.7V109.2Z"/><path class="r" d="M1286.4 169.2V213.7A108.2 62.5 0 0 0 1364.3 153.7V109.2A108.2 62.5 0 0 1 1286.4 169.2Z"/><ellipse class="t" cx="1256.1" cy="109.2" rx="108.2" ry="62.5"/><g class="tray"><polygon class="l" points="345.4,192.2 769.9,437.3 769.9,448.7 345.4,203.6"/><polygon class="r" points="997,306.2 769.9,437.3 769.9,448.7 997,317.6"/><polygon class="t" points="572.4,61.1 997,306.2 769.9,437.3 345.4,192.2"/><g class="cube in"><polygon class="l" points="540.8,57.1 572.4,75.3 572.4,111.8 540.8,93.6"/><polygon class="r" points="604,57.1 572.4,75.3 572.4,111.8 604,93.6"/><polygon class="t" points="572.4,38.8 604,57.1 572.4,75.3 540.8,57.1"/></g><g class="cube in"><polygon class="l" points="581.3,80.5 612.9,98.7 612.9,135.2 581.3,116.9"/><polygon class="r" points="644.5,80.5 612.9,98.7 612.9,135.2 644.5,116.9"/><polygon class="t" points="612.9,62.2 644.5,80.5 612.9,98.7 581.3,80.5"/></g><g class="cube in"><polygon class="l" points="621.8,103.8 653.4,122.1 653.4,158.5 621.8,140.3"/><polygon class="r" points="685,103.8 653.4,122.1 653.4,158.5 685,140.3"/><polygon class="t" points="653.4,85.6 685,103.8 653.4,122.1 621.8,103.8"/></g><g class="cube in"><polygon class="l" points="662.3,127.2 693.9,145.4 693.9,181.9 662.3,163.7"/><polygon class="r" points="725.5,127.2 693.9,145.4 693.9,181.9 725.5,163.7"/><polygon class="t" points="693.9,109 725.5,127.2 693.9,145.4 662.3,127.2"/></g><g class="cube in"><polygon class="l" points="702.8,150.6 734.4,168.8 734.4,205.3 702.8,187"/><polygon class="r" points="765.9,150.6 734.4,168.8 734.4,205.3 765.9,187"/><polygon class="t" points="734.4,132.3 765.9,150.6 734.4,168.8 702.8,150.6"/></g><g class="cube in"><polygon class="l" points="743.2,173.9 774.8,192.2 774.8,228.7 743.2,210.4"/><polygon class="r" points="806.4,173.9 774.8,192.2 774.8,228.7 806.4,210.4"/><polygon class="t" points="774.8,155.7 806.4,173.9 774.8,192.2 743.2,173.9"/></g><g class="cube in"><polygon class="l" points="783.7,197.3 815.3,215.5 815.3,252 783.7,233.8"/><polygon class="r" points="846.9,197.3 815.3,215.5 815.3,252 846.9,233.8"/><polygon class="t" points="815.3,179.1 846.9,197.3 815.3,215.5 783.7,197.3"/></g><g class="cube in"><polygon class="l" points="824.2,220.7 855.8,238.9 855.8,275.4 824.2,257.2"/><polygon class="r" points="887.4,220.7 855.8,238.9 855.8,275.4 887.4,257.2"/><polygon class="t" points="855.8,202.4 887.4,220.7 855.8,238.9 824.2,220.7"/></g><g class="cube in"><polygon class="l" points="864.7,244 896.3,262.3 896.3,298.8 864.7,280.5"/><polygon class="r" points="927.9,244 896.3,262.3 896.3,298.8 927.9,280.5"/><polygon class="t" points="896.3,225.8 927.9,244 896.3,262.3 864.7,244"/></g><g class="cube in"><polygon class="l" points="905.1,267.4 936.7,285.7 936.7,322.1 905.1,303.9"/><polygon class="r" points="968.3,267.4 936.7,285.7 936.7,322.1 968.3,303.9"/><polygon class="t" points="936.7,249.2 968.3,267.4 936.7,285.7 905.1,267.4"/></g><g class="cube in"><polygon class="l" points="500.4,80.5 532,98.7 532,135.2 500.4,116.9"/><polygon class="r" points="563.6,80.5 532,98.7 532,135.2 563.6,116.9"/><polygon class="t" points="532,62.2 563.6,80.5 532,98.7 500.4,80.5"/></g><g class="cube in"><polygon class="l" points="540.8,103.8 572.4,122.1 572.4,158.5 540.8,140.3"/><polygon class="r" points="604,103.8 572.4,122.1 572.4,158.5 604,140.3"/><polygon class="t" points="572.4,85.6 604,103.8 572.4,122.1 540.8,103.8"/></g><g class="cube in"><polygon class="l" points="581.3,127.2 612.9,145.4 612.9,181.9 581.3,163.7"/><polygon class="r" points="644.5,127.2 612.9,145.4 612.9,181.9 644.5,163.7"/><polygon class="t" points="612.9,109 644.5,127.2 612.9,145.4 581.3,127.2"/></g><g class="cube in"><polygon class="l" points="621.8,150.6 653.4,168.8 653.4,205.3 621.8,187"/><polygon class="r" points="685,150.6 653.4,168.8 653.4,205.3 685,187"/><polygon class="t" points="653.4,132.3 685,150.6 653.4,168.8 621.8,150.6"/></g><g class="cube in"><polygon class="l" points="662.3,173.9 693.9,192.2 693.9,228.7 662.3,210.4"/><polygon class="r" points="725.5,173.9 693.9,192.2 693.9,228.7 725.5,210.4"/><polygon class="t" points="693.9,155.7 725.5,173.9 693.9,192.2 662.3,173.9"/></g><g class="cube in"><polygon class="l" points="702.8,197.3 734.4,215.5 734.4,252 702.8,233.8"/><polygon class="r" points="765.9,197.3 734.4,215.5 734.4,252 765.9,233.8"/><polygon class="t" points="734.4,179.1 765.9,197.3 734.4,215.5 702.8,197.3"/></g><g class="cube in"><polygon class="l" points="743.2,220.7 774.8,238.9 774.8,275.4 743.2,257.2"/><polygon class="r" points="806.4,220.7 774.8,238.9 774.8,275.4 806.4,257.2"/><polygon class="t" points="774.8,202.4 806.4,220.7 774.8,238.9 743.2,220.7"/></g><g class="cube in"><polygon class="l" points="783.7,244 815.3,262.3 815.3,298.8 783.7,280.5"/><polygon class="r" points="846.9,244 815.3,262.3 815.3,298.8 846.9,280.5"/><polygon class="t" points="815.3,225.8 846.9,244 815.3,262.3 783.7,244"/></g><g class="cube in"><polygon class="l" points="824.2,267.4 855.8,285.7 855.8,322.1 824.2,303.9"/><polygon class="r" points="887.4,267.4 855.8,285.7 855.8,322.1 887.4,303.9"/><polygon class="t" points="855.8,249.2 887.4,267.4 855.8,285.7 824.2,267.4"/></g><g class="cube in"><polygon class="l" points="864.7,290.8 896.3,309 896.3,345.5 864.7,327.3"/><polygon class="r" points="927.9,290.8 896.3,309 896.3,345.5 927.9,327.3"/><polygon class="t" points="896.3,272.5 927.9,290.8 896.3,309 864.7,290.8"/></g><g class="cube in"><polygon class="l" points="459.9,103.8 491.5,122.1 491.5,158.5 459.9,140.3"/><polygon class="r" points="523.1,103.8 491.5,122.1 491.5,158.5 523.1,140.3"/><polygon class="t" points="491.5,85.6 523.1,103.8 491.5,122.1 459.9,103.8"/></g><g class="cube in"><polygon class="l" points="500.4,127.2 532,145.4 532,181.9 500.4,163.7"/><polygon class="r" points="563.6,127.2 532,145.4 532,181.9 563.6,163.7"/><polygon class="t" points="532,109 563.6,127.2 532,145.4 500.4,127.2"/></g><g class="cube in"><polygon class="l" points="540.8,150.6 572.4,168.8 572.4,205.3 540.8,187"/><polygon class="r" points="604,150.6 572.4,168.8 572.4,205.3 604,187"/><polygon class="t" points="572.4,132.3 604,150.6 572.4,168.8 540.8,150.6"/></g><g class="cube in"><polygon class="l" points="581.3,173.9 612.9,192.2 612.9,228.7 581.3,210.4"/><polygon class="r" points="644.5,173.9 612.9,192.2 612.9,228.7 644.5,210.4"/><polygon class="t" points="612.9,155.7 644.5,173.9 612.9,192.2 581.3,173.9"/></g><g class="cube in"><polygon class="l" points="621.8,197.3 653.4,215.5 653.4,252 621.8,233.8"/><polygon class="r" points="685,197.3 653.4,215.5 653.4,252 685,233.8"/><polygon class="t" points="653.4,179.1 685,197.3 653.4,215.5 621.8,197.3"/></g><g class="cube in"><polygon class="l" points="662.3,220.7 693.9,238.9 693.9,275.4 662.3,257.2"/><polygon class="r" points="725.5,220.7 693.9,238.9 693.9,275.4 725.5,257.2"/><polygon class="t" points="693.9,202.4 725.5,220.7 693.9,238.9 662.3,220.7"/></g><g class="cube in"><polygon class="l" points="702.8,244 734.4,262.3 734.4,298.8 702.8,280.5"/><polygon class="r" points="765.9,244 734.4,262.3 734.4,298.8 765.9,280.5"/><polygon class="t" points="734.4,225.8 765.9,244 734.4,262.3 702.8,244"/></g><g class="cube in"><polygon class="l" points="743.2,267.4 774.8,285.7 774.8,322.1 743.2,303.9"/><polygon class="r" points="806.4,267.4 774.8,285.7 774.8,322.1 806.4,303.9"/><polygon class="t" points="774.8,249.2 806.4,267.4 774.8,285.7 743.2,267.4"/></g><g class="cube in"><polygon class="l" points="783.7,290.8 815.3,309 815.3,345.5 783.7,327.3"/><polygon class="r" points="846.9,290.8 815.3,309 815.3,345.5 846.9,327.3"/><polygon class="t" points="815.3,272.5 846.9,290.8 815.3,309 783.7,290.8"/></g><g class="cube in"><polygon class="l" points="824.2,314.2 855.8,332.4 855.8,368.9 824.2,350.6"/><polygon class="r" points="887.4,314.2 855.8,332.4 855.8,368.9 887.4,350.6"/><polygon class="t" points="855.8,295.9 887.4,314.2 855.8,332.4 824.2,314.2"/></g><g class="cube in"><polygon class="l" points="419.4,127.2 451,145.4 451,181.9 419.4,163.7"/><polygon class="r" points="482.6,127.2 451,145.4 451,181.9 482.6,163.7"/><polygon class="t" points="451,109 482.6,127.2 451,145.4 419.4,127.2"/></g><g class="cube in"><polygon class="l" points="459.9,150.6 491.5,168.8 491.5,205.3 459.9,187"/><polygon class="r" points="523.1,150.6 491.5,168.8 491.5,205.3 523.1,187"/><polygon class="t" points="491.5,132.3 523.1,150.6 491.5,168.8 459.9,150.6"/></g><g class="cube in"><polygon class="l" points="500.4,173.9 532,192.2 532,228.7 500.4,210.4"/><polygon class="r" points="563.6,173.9 532,192.2 532,228.7 563.6,210.4"/><polygon class="t" points="532,155.7 563.6,173.9 532,192.2 500.4,173.9"/></g><g class="cube in"><polygon class="l" points="540.8,197.3 572.4,215.5 572.4,252 540.8,233.8"/><polygon class="r" points="604,197.3 572.4,215.5 572.4,252 604,233.8"/><polygon class="t" points="572.4,179.1 604,197.3 572.4,215.5 540.8,197.3"/></g><g class="cube in"><polygon class="l" points="581.3,220.7 612.9,238.9 612.9,275.4 581.3,257.2"/><polygon class="r" points="644.5,220.7 612.9,238.9 612.9,275.4 644.5,257.2"/><polygon class="t" points="612.9,202.4 644.5,220.7 612.9,238.9 581.3,220.7"/></g><g class="cube in"><polygon class="l" points="621.8,244 653.4,262.3 653.4,298.8 621.8,280.5"/><polygon class="r" points="685,244 653.4,262.3 653.4,298.8 685,280.5"/><polygon class="t" points="653.4,225.8 685,244 653.4,262.3 621.8,244"/></g><g class="cube in"><polygon class="l" points="662.3,267.4 693.9,285.7 693.9,322.1 662.3,303.9"/><polygon class="r" points="725.5,267.4 693.9,285.7 693.9,322.1 725.5,303.9"/><polygon class="t" points="693.9,249.2 725.5,267.4 693.9,285.7 662.3,267.4"/></g><g class="cube in"><polygon class="l" points="702.8,290.8 734.4,309 734.4,345.5 702.8,327.3"/><polygon class="r" points="765.9,290.8 734.4,309 734.4,345.5 765.9,327.3"/><polygon class="t" points="734.4,272.5 765.9,290.8 734.4,309 702.8,290.8"/></g><g class="cube in"><polygon class="l" points="743.2,314.2 774.8,332.4 774.8,368.9 743.2,350.6"/><polygon class="r" points="806.4,314.2 774.8,332.4 774.8,368.9 806.4,350.6"/><polygon class="t" points="774.8,295.9 806.4,314.2 774.8,332.4 743.2,314.2"/></g><g class="cube in"><polygon class="l" points="783.7,337.5 815.3,355.8 815.3,392.2 783.7,374"/><polygon class="r" points="846.9,337.5 815.3,355.8 815.3,392.2 846.9,374"/><polygon class="t" points="815.3,319.3 846.9,337.5 815.3,355.8 783.7,337.5"/></g><g class="cube in"><polygon class="l" points="378.9,150.6 410.5,168.8 410.5,205.3 378.9,187"/><polygon class="r" points="442.1,150.6 410.5,168.8 410.5,205.3 442.1,187"/><polygon class="t" points="410.5,132.3 442.1,150.6 410.5,168.8 378.9,150.6"/></g><g class="cube in"><polygon class="l" points="419.4,173.9 451,192.2 451,228.7 419.4,210.4"/><polygon class="r" points="482.6,173.9 451,192.2 451,228.7 482.6,210.4"/><polygon class="t" points="451,155.7 482.6,173.9 451,192.2 419.4,173.9"/></g><g class="cube in"><polygon class="l" points="459.9,197.3 491.5,215.5 491.5,252 459.9,233.8"/><polygon class="r" points="523.1,197.3 491.5,215.5 491.5,252 523.1,233.8"/><polygon class="t" points="491.5,179.1 523.1,197.3 491.5,215.5 459.9,197.3"/></g><g class="cube in"><polygon class="l" points="500.4,220.7 532,238.9 532,275.4 500.4,257.2"/><polygon class="r" points="563.6,220.7 532,238.9 532,275.4 563.6,257.2"/><polygon class="t" points="532,202.4 563.6,220.7 532,238.9 500.4,220.7"/></g><g class="cube in"><polygon class="l" points="540.8,244 572.4,262.3 572.4,298.8 540.8,280.5"/><polygon class="r" points="604,244 572.4,262.3 572.4,298.8 604,280.5"/><polygon class="t" points="572.4,225.8 604,244 572.4,262.3 540.8,244"/></g><g class="cube in"><polygon class="l" points="581.3,267.4 612.9,285.7 612.9,322.1 581.3,303.9"/><polygon class="r" points="644.5,267.4 612.9,285.7 612.9,322.1 644.5,303.9"/><polygon class="t" points="612.9,249.2 644.5,267.4 612.9,285.7 581.3,267.4"/></g><g class="cube "><polygon class="l" points="621.8,290.8 653.4,309 653.4,345.5 621.8,327.3"/><polygon class="r" points="685,290.8 653.4,309 653.4,345.5 685,327.3"/><polygon class="t" points="653.4,272.5 685,290.8 653.4,309 621.8,290.8"/></g><g class="cube "><polygon class="l" points="662.3,314.2 693.9,332.4 693.9,368.9 662.3,350.6"/><polygon class="r" points="725.5,314.2 693.9,332.4 693.9,368.9 725.5,350.6"/><polygon class="t" points="693.9,295.9 725.5,314.2 693.9,332.4 662.3,314.2"/></g><g class="cube "><polygon class="l" points="702.8,337.5 734.4,355.8 734.4,392.2 702.8,374"/><polygon class="r" points="765.9,337.5 734.4,355.8 734.4,392.2 765.9,374"/><polygon class="t" points="734.4,319.3 765.9,337.5 734.4,355.8 702.8,337.5"/></g><g class="cube "><polygon class="l" points="743.2,360.9 774.8,379.1 774.8,415.6 743.2,397.4"/><polygon class="r" points="806.4,360.9 774.8,379.1 774.8,415.6 806.4,397.4"/><polygon class="t" points="774.8,342.7 806.4,360.9 774.8,379.1 743.2,360.9"/></g></g><g class="spill"><polygon class="l" points="927.9,388.8 1110.5,494.3 1110.5,505.7 927.9,400.2"/><polygon class="r" points="1209.2,437.3 1110.5,494.3 1110.5,505.7 1209.2,448.7"/><polygon class="t" points="1026.6,331.8 1209.2,437.3 1110.5,494.3 927.9,388.8"/><g class="cube lost"><polygon class="l" points="996.5,327.6 1028.1,345.8 1028.1,382.3 996.5,364"/><polygon class="r" points="1059.7,327.6 1028.1,345.8 1028.1,382.3 1059.7,364"/><polygon class="t" points="1028.1,309.3 1059.7,327.6 1028.1,345.8 996.5,327.6"/></g><g class="cube lost"><polygon class="l" points="1036.9,350.9 1068.5,369.2 1068.5,405.6 1036.9,387.4"/><polygon class="r" points="1100.1,350.9 1068.5,369.2 1068.5,405.6 1100.1,387.4"/><polygon class="t" points="1068.5,332.7 1100.1,350.9 1068.5,369.2 1036.9,350.9"/></g><g class="cube lost"><polygon class="l" points="1077.4,374.3 1109,392.5 1109,429 1077.4,410.8"/><polygon class="r" points="1140.6,374.3 1109,392.5 1109,429 1140.6,410.8"/><polygon class="t" points="1109,356.1 1140.6,374.3 1109,392.5 1077.4,374.3"/></g><g class="cube lost"><polygon class="l" points="1117.9,397.7 1149.5,415.9 1149.5,452.4 1117.9,434.1"/><polygon class="r" points="1181.1,397.7 1149.5,415.9 1149.5,452.4 1181.1,434.1"/><polygon class="t" points="1149.5,379.4 1181.1,397.7 1149.5,415.9 1117.9,397.7"/></g><g class="cube lost"><polygon class="l" points="956,350.9 987.6,369.2 987.6,405.6 956,387.4"/><polygon class="r" points="1019.2,350.9 987.6,369.2 987.6,405.6 1019.2,387.4"/><polygon class="t" points="987.6,332.7 1019.2,350.9 987.6,369.2 956,350.9"/></g><g class="cube lost"><polygon class="l" points="996.5,374.3 1028.1,392.5 1028.1,429 996.5,410.8"/><polygon class="r" points="1059.7,374.3 1028.1,392.5 1028.1,429 1059.7,410.8"/><polygon class="t" points="1028.1,356.1 1059.7,374.3 1028.1,392.5 996.5,374.3"/></g><g class="cube lost"><polygon class="l" points="1036.9,397.7 1068.5,415.9 1068.5,452.4 1036.9,434.1"/><polygon class="r" points="1100.1,397.7 1068.5,415.9 1068.5,452.4 1100.1,434.1"/><polygon class="t" points="1068.5,379.4 1100.1,397.7 1068.5,415.9 1036.9,397.7"/></g><g class="cube lost"><polygon class="l" points="1077.4,421 1109,439.3 1109,475.8 1077.4,457.5"/><polygon class="r" points="1140.6,421 1109,439.3 1109,475.8 1140.6,457.5"/><polygon class="t" points="1109,402.8 1140.6,421 1109,439.3 1077.4,421"/></g></g><g class="names"><text x="165.2" y="5.5" text-anchor="middle">Device</text><text x="525.5" y="351.6" text-anchor="end">Waiting on the device</text><text x="1009.3" y="62.5" text-anchor="middle">Network</text><text x="1256.1" y="36.8" text-anchor="middle">Database</text><text x="1068.5" y="525.3" text-anchor="middle">Dropped, and counted</text></g></svg></div><div class="tall"><svg viewBox="0 0 390 366" aria-hidden="true" focusable="false"><polyline class="w" points="56.9,115.9 16.8,139 132.1,205.6"/><polyline class="w" points="264.5,154.4 167.4,210.5"/><rect class="gapmark" x="213.79999999999998" y="169.79999999999998" width="17.6" height="17.6"/><polygon class="l" points="37.8,100.1 75.9,122.1 75.9,126.9 37.8,104.9"/><polygon class="r" points="110.2,102.3 75.9,122.1 75.9,126.9 110.2,107.1"/><polygon class="t" points="72.1,80.3 110.2,102.3 75.9,122.1 37.8,100.1"/><polygon class="l" points="67.1,77 74,80.9 74,105.1 67.1,101.2"/><polygon class="r" points="80.9,77 74,80.9 74,105.1 80.9,101.2"/><polygon class="t" points="74,73 80.9,77 74,80.9 67.1,77"/><polygon class="l" points="34,10.3 106.4,52.1 106.4,102.7 34,60.9"/><polygon class="r" points="114,47.7 106.4,52.1 106.4,102.7 114,98.3"/><polygon class="t" points="41.6,5.9 114,47.7 106.4,52.1 34,10.3"/><polygon class="pic" points="37.8,16.9 102.6,54.3 102.6,96.1 37.8,58.7"/><polygon class="sun" points="60.7,37.8 60.7,64.2 82.6,63.6"/><path class="l" d="M253.2 119.6V136.8A41.8 24.1 0 0 0 336.8 136.8V119.6Z"/><path class="r" d="M306.7 142.7V159.9A41.8 24.1 0 0 0 336.8 136.8V119.6A41.8 24.1 0 0 1 306.7 142.7Z"/><ellipse class="t" cx="295" cy="119.6" rx="41.8" ry="24.1"/><path class="l" d="M253.2 98.7V115.9A41.8 24.1 0 0 0 336.8 115.9V98.7Z"/><path class="r" d="M306.7 121.8V139A41.8 24.1 0 0 0 336.8 115.9V98.7A41.8 24.1 0 0 1 306.7 121.8Z"/><ellipse class="t" cx="295" cy="98.7" rx="41.8" ry="24.1"/><path class="l" d="M253.2 77.8V95A41.8 24.1 0 0 0 336.8 95V77.8Z"/><path class="r" d="M306.7 100.9V118.1A41.8 24.1 0 0 0 336.8 95V77.8A41.8 24.1 0 0 1 306.7 100.9Z"/><ellipse class="t" cx="295" cy="77.8" rx="41.8" ry="24.1"/><g class="tray"><polygon class="l" points="57.8,244 221.7,338.7 221.7,343.1 57.8,248.4"/><polygon class="r" points="309.3,288.1 221.7,338.7 221.7,343.1 309.3,292.4"/><polygon class="t" points="145.4,193.5 309.3,288.1 221.7,338.7 57.8,244"/><g class="cube in"><polygon class="l" points="133.3,191.9 145.4,199 145.4,213 133.3,206"/><polygon class="r" points="157.6,191.9 145.4,199 145.4,213 157.6,206"/><polygon class="t" points="145.4,184.9 157.6,191.9 145.4,199 133.3,191.9"/></g><g class="cube in"><polygon class="l" points="148.9,200.9 161.1,208 161.1,222.1 148.9,215"/><polygon class="r" points="173.3,200.9 161.1,208 161.1,222.1 173.3,215"/><polygon class="t" points="161.1,193.9 173.3,200.9 161.1,208 148.9,200.9"/></g><g class="cube in"><polygon class="l" points="164.5,210 176.7,217 176.7,231.1 164.5,224"/><polygon class="r" points="188.9,210 176.7,217 176.7,231.1 188.9,224"/><polygon class="t" points="176.7,202.9 188.9,210 176.7,217 164.5,210"/></g><g class="cube in"><polygon class="l" points="180.1,219 192.3,226 192.3,240.1 180.1,233.1"/><polygon class="r" points="204.5,219 192.3,226 192.3,240.1 204.5,233.1"/><polygon class="t" points="192.3,211.9 204.5,219 192.3,226 180.1,219"/></g><g class="cube in"><polygon class="l" points="195.7,228 207.9,235 207.9,249.1 195.7,242.1"/><polygon class="r" points="220.1,228 207.9,235 207.9,249.1 220.1,242.1"/><polygon class="t" points="207.9,220.9 220.1,228 207.9,235 195.7,228"/></g><g class="cube in"><polygon class="l" points="211.4,237 223.6,244 223.6,258.1 211.4,251.1"/><polygon class="r" points="235.8,237 223.6,244 223.6,258.1 235.8,251.1"/><polygon class="t" points="223.6,230 235.8,237 223.6,244 211.4,237"/></g><g class="cube in"><polygon class="l" points="227,246 239.2,253.1 239.2,267.2 227,260.1"/><polygon class="r" points="251.4,246 239.2,253.1 239.2,267.2 251.4,260.1"/><polygon class="t" points="239.2,239 251.4,246 239.2,253.1 227,246"/></g><g class="cube in"><polygon class="l" points="242.6,255 254.8,262.1 254.8,276.2 242.6,269.1"/><polygon class="r" points="267,255 254.8,262.1 254.8,276.2 267,269.1"/><polygon class="t" points="254.8,248 267,255 254.8,262.1 242.6,255"/></g><g class="cube in"><polygon class="l" points="258.2,264.1 270.4,271.1 270.4,285.2 258.2,278.2"/><polygon class="r" points="282.6,264.1 270.4,271.1 270.4,285.2 282.6,278.2"/><polygon class="t" points="270.4,257 282.6,264.1 270.4,271.1 258.2,264.1"/></g><g class="cube in"><polygon class="l" points="273.9,273.1 286.1,280.1 286.1,294.2 273.9,287.2"/><polygon class="r" points="298.2,273.1 286.1,280.1 286.1,294.2 298.2,287.2"/><polygon class="t" points="286.1,266 298.2,273.1 286.1,280.1 273.9,273.1"/></g><g class="cube in"><polygon class="l" points="117.6,200.9 129.8,208 129.8,222 117.6,215"/><polygon class="r" points="142,200.9 129.8,208 129.8,222 142,215"/><polygon class="t" points="129.8,193.9 142,200.9 129.8,208 117.6,200.9"/></g><g class="cube in"><polygon class="l" points="133.3,210 145.4,217 145.4,231.1 133.3,224"/><polygon class="r" points="157.6,210 145.4,217 145.4,231.1 157.6,224"/><polygon class="t" points="145.4,202.9 157.6,210 145.4,217 133.3,210"/></g><g class="cube in"><polygon class="l" points="148.9,219 161.1,226 161.1,240.1 148.9,233"/><polygon class="r" points="173.3,219 161.1,226 161.1,240.1 173.3,233"/><polygon class="t" points="161.1,211.9 173.3,219 161.1,226 148.9,219"/></g><g class="cube in"><polygon class="l" points="164.5,228 176.7,235 176.7,249.1 164.5,242.1"/><polygon class="r" points="188.9,228 176.7,235 176.7,249.1 188.9,242.1"/><polygon class="t" points="176.7,221 188.9,228 176.7,235 164.5,228"/></g><g class="cube in"><polygon class="l" points="180.1,237 192.3,244 192.3,258.1 180.1,251.1"/><polygon class="r" points="204.5,237 192.3,244 192.3,258.1 204.5,251.1"/><polygon class="t" points="192.3,230 204.5,237 192.3,244 180.1,237"/></g><g class="cube in"><polygon class="l" points="195.7,246 207.9,253.1 207.9,267.2 195.7,260.1"/><polygon class="r" points="220.1,246 207.9,253.1 207.9,267.2 220.1,260.1"/><polygon class="t" points="207.9,239 220.1,246 207.9,253.1 195.7,246"/></g><g class="cube in"><polygon class="l" points="211.4,255 223.6,262.1 223.6,276.2 211.4,269.1"/><polygon class="r" points="235.8,255 223.6,262.1 223.6,276.2 235.8,269.1"/><polygon class="t" points="223.6,248 235.8,255 223.6,262.1 211.4,255"/></g><g class="cube in"><polygon class="l" points="227,264.1 239.2,271.1 239.2,285.2 227,278.1"/><polygon class="r" points="251.4,264.1 239.2,271.1 239.2,285.2 251.4,278.2"/><polygon class="t" points="239.2,257 251.4,264.1 239.2,271.1 227,264.1"/></g><g class="cube in"><polygon class="l" points="242.6,273.1 254.8,280.1 254.8,294.2 242.6,287.2"/><polygon class="r" points="267,273.1 254.8,280.1 254.8,294.2 267,287.2"/><polygon class="t" points="254.8,266 267,273.1 254.8,280.1 242.6,273.1"/></g><g class="cube in"><polygon class="l" points="258.2,282.1 270.4,289.1 270.4,303.2 258.2,296.2"/><polygon class="r" points="282.6,282.1 270.4,289.1 270.4,303.2 282.6,296.2"/><polygon class="t" points="270.4,275.1 282.6,282.1 270.4,289.1 258.2,282.1"/></g><g class="cube in"><polygon class="l" points="102,210 114.2,217 114.2,231.1 102,224"/><polygon class="r" points="126.4,210 114.2,217 114.2,231.1 126.4,224"/><polygon class="t" points="114.2,202.9 126.4,210 114.2,217 102,210"/></g><g class="cube in"><polygon class="l" points="117.6,219 129.8,226 129.8,240.1 117.6,233"/><polygon class="r" points="142,219 129.8,226 129.8,240.1 142,233"/><polygon class="t" points="129.8,211.9 142,219 129.8,226 117.6,219"/></g><g class="cube in"><polygon class="l" points="133.3,228 145.4,235 145.4,249.1 133.3,242.1"/><polygon class="r" points="157.6,228 145.4,235 145.4,249.1 157.6,242.1"/><polygon class="t" points="145.4,220.9 157.6,228 145.4,235 133.3,228"/></g><g class="cube in"><polygon class="l" points="148.9,237 161.1,244 161.1,258.1 148.9,251.1"/><polygon class="r" points="173.3,237 161.1,244 161.1,258.1 173.3,251.1"/><polygon class="t" points="161.1,230 173.3,237 161.1,244 148.9,237"/></g><g class="cube in"><polygon class="l" points="164.5,246 176.7,253.1 176.7,267.2 164.5,260.1"/><polygon class="r" points="188.9,246 176.7,253.1 176.7,267.2 188.9,260.1"/><polygon class="t" points="176.7,239 188.9,246 176.7,253.1 164.5,246"/></g><g class="cube in"><polygon class="l" points="180.1,255 192.3,262.1 192.3,276.2 180.1,269.1"/><polygon class="r" points="204.5,255 192.3,262.1 192.3,276.2 204.5,269.1"/><polygon class="t" points="192.3,248 204.5,255 192.3,262.1 180.1,255"/></g><g class="cube in"><polygon class="l" points="195.7,264.1 207.9,271.1 207.9,285.2 195.7,278.2"/><polygon class="r" points="220.1,264.1 207.9,271.1 207.9,285.2 220.1,278.2"/><polygon class="t" points="207.9,257 220.1,264.1 207.9,271.1 195.7,264.1"/></g><g class="cube in"><polygon class="l" points="211.4,273.1 223.6,280.1 223.6,294.2 211.4,287.2"/><polygon class="r" points="235.8,273.1 223.6,280.1 223.6,294.2 235.8,287.2"/><polygon class="t" points="223.6,266 235.8,273.1 223.6,280.1 211.4,273.1"/></g><g class="cube in"><polygon class="l" points="227,282.1 239.2,289.1 239.2,303.2 227,296.2"/><polygon class="r" points="251.4,282.1 239.2,289.1 239.2,303.2 251.4,296.2"/><polygon class="t" points="239.2,275.1 251.4,282.1 239.2,289.1 227,282.1"/></g><g class="cube in"><polygon class="l" points="242.6,291.1 254.8,298.2 254.8,312.3 242.6,305.2"/><polygon class="r" points="267,291.1 254.8,298.2 254.8,312.3 267,305.2"/><polygon class="t" points="254.8,284.1 267,291.1 254.8,298.2 242.6,291.1"/></g><g class="cube in"><polygon class="l" points="86.4,219 98.6,226 98.6,240.1 86.4,233"/><polygon class="r" points="110.8,219 98.6,226 98.6,240.1 110.8,233"/><polygon class="t" points="98.6,211.9 110.8,219 98.6,226 86.4,219"/></g><g class="cube in"><polygon class="l" points="102,228 114.2,235 114.2,249.1 102,242.1"/><polygon class="r" points="126.4,228 114.2,235 114.2,249.1 126.4,242.1"/><polygon class="t" points="114.2,221 126.4,228 114.2,235 102,228"/></g><g class="cube in"><polygon class="l" points="117.6,237 129.8,244 129.8,258.1 117.6,251.1"/><polygon class="r" points="142,237 129.8,244 129.8,258.1 142,251.1"/><polygon class="t" points="129.8,230 142,237 129.8,244 117.6,237"/></g><g class="cube in"><polygon class="l" points="133.3,246 145.4,253.1 145.4,267.2 133.3,260.1"/><polygon class="r" points="157.6,246 145.4,253.1 145.4,267.2 157.6,260.1"/><polygon class="t" points="145.4,239 157.6,246 145.4,253.1 133.3,246"/></g><g class="cube in"><polygon class="l" points="148.9,255 161.1,262.1 161.1,276.2 148.9,269.1"/><polygon class="r" points="173.3,255 161.1,262.1 161.1,276.2 173.3,269.1"/><polygon class="t" points="161.1,248 173.3,255 161.1,262.1 148.9,255"/></g><g class="cube in"><polygon class="l" points="164.5,264.1 176.7,271.1 176.7,285.2 164.5,278.2"/><polygon class="r" points="188.9,264.1 176.7,271.1 176.7,285.2 188.9,278.2"/><polygon class="t" points="176.7,257 188.9,264.1 176.7,271.1 164.5,264.1"/></g><g class="cube in"><polygon class="l" points="180.1,273.1 192.3,280.1 192.3,294.2 180.1,287.2"/><polygon class="r" points="204.5,273.1 192.3,280.1 192.3,294.2 204.5,287.2"/><polygon class="t" points="192.3,266 204.5,273.1 192.3,280.1 180.1,273.1"/></g><g class="cube in"><polygon class="l" points="195.7,282.1 207.9,289.1 207.9,303.2 195.7,296.2"/><polygon class="r" points="220.1,282.1 207.9,289.1 207.9,303.2 220.1,296.2"/><polygon class="t" points="207.9,275.1 220.1,282.1 207.9,289.1 195.7,282.1"/></g><g class="cube in"><polygon class="l" points="211.4,291.1 223.6,298.2 223.6,312.3 211.4,305.2"/><polygon class="r" points="235.8,291.1 223.6,298.2 223.6,312.3 235.8,305.2"/><polygon class="t" points="223.6,284.1 235.8,291.1 223.6,298.2 211.4,291.1"/></g><g class="cube in"><polygon class="l" points="227,300.1 239.2,307.2 239.2,321.3 227,314.2"/><polygon class="r" points="251.4,300.1 239.2,307.2 239.2,321.3 251.4,314.2"/><polygon class="t" points="239.2,293.1 251.4,300.1 239.2,307.2 227,300.1"/></g><g class="cube in"><polygon class="l" points="70.8,228 83,235 83,249.1 70.8,242.1"/><polygon class="r" points="95.1,228 83,235 83,249.1 95.1,242.1"/><polygon class="t" points="83,221 95.1,228 83,235 70.8,228"/></g><g class="cube in"><polygon class="l" points="86.4,237 98.6,244 98.6,258.1 86.4,251.1"/><polygon class="r" points="110.8,237 98.6,244 98.6,258.1 110.8,251.1"/><polygon class="t" points="98.6,230 110.8,237 98.6,244 86.4,237"/></g><g class="cube in"><polygon class="l" points="102,246 114.2,253.1 114.2,267.2 102,260.1"/><polygon class="r" points="126.4,246 114.2,253.1 114.2,267.2 126.4,260.1"/><polygon class="t" points="114.2,239 126.4,246 114.2,253.1 102,246"/></g><g class="cube in"><polygon class="l" points="117.6,255 129.8,262.1 129.8,276.2 117.6,269.1"/><polygon class="r" points="142,255.1 129.8,262.1 129.8,276.2 142,269.1"/><polygon class="t" points="129.8,248 142,255.1 129.8,262.1 117.6,255"/></g><g class="cube in"><polygon class="l" points="133.3,264.1 145.4,271.1 145.4,285.2 133.3,278.2"/><polygon class="r" points="157.6,264.1 145.4,271.1 145.4,285.2 157.6,278.2"/><polygon class="t" points="145.4,257 157.6,264.1 145.4,271.1 133.3,264.1"/></g><g class="cube in"><polygon class="l" points="148.9,273.1 161.1,280.1 161.1,294.2 148.9,287.2"/><polygon class="r" points="173.3,273.1 161.1,280.1 161.1,294.2 173.3,287.2"/><polygon class="t" points="161.1,266 173.3,273.1 161.1,280.1 148.9,273.1"/></g><g class="cube "><polygon class="l" points="164.5,282.1 176.7,289.1 176.7,303.2 164.5,296.2"/><polygon class="r" points="188.9,282.1 176.7,289.1 176.7,303.2 188.9,296.2"/><polygon class="t" points="176.7,275.1 188.9,282.1 176.7,289.1 164.5,282.1"/></g><g class="cube "><polygon class="l" points="180.1,291.1 192.3,298.2 192.3,312.3 180.1,305.2"/><polygon class="r" points="204.5,291.1 192.3,298.2 192.3,312.3 204.5,305.2"/><polygon class="t" points="192.3,284.1 204.5,291.1 192.3,298.2 180.1,291.1"/></g><g class="cube "><polygon class="l" points="195.7,300.1 207.9,307.2 207.9,321.3 195.7,314.2"/><polygon class="r" points="220.1,300.1 207.9,307.2 207.9,321.3 220.1,314.2"/><polygon class="t" points="207.9,293.1 220.1,300.1 207.9,307.2 195.7,300.1"/></g><g class="cube "><polygon class="l" points="211.4,309.2 223.6,316.2 223.6,330.3 211.4,323.3"/><polygon class="r" points="235.8,309.2 223.6,316.2 223.6,330.3 235.8,323.3"/><polygon class="t" points="223.6,302.1 235.8,309.2 223.6,316.2 211.4,309.2"/></g></g><g class="spill"><polygon class="l" points="286.4,293.6 356.9,334.3 356.9,338.6 286.4,297.9"/><polygon class="r" points="395,312.3 356.9,334.3 356.9,338.6 395,316.6"/><polygon class="t" points="324.5,271.6 395,312.3 356.9,334.3 286.4,293.6"/><g class="cube lost"><polygon class="l" points="312.9,269.9 325.1,276.9 325.1,291 312.9,284"/><polygon class="r" points="337.3,269.9 325.1,276.9 325.1,291 337.3,284"/><polygon class="t" points="325.1,262.9 337.3,269.9 325.1,276.9 312.9,269.9"/></g><g class="cube lost"><polygon class="l" points="328.5,278.9 340.7,286 340.7,300 328.5,293"/><polygon class="r" points="352.9,278.9 340.7,286 340.7,300 352.9,293"/><polygon class="t" points="340.7,271.9 352.9,278.9 340.7,286 328.5,278.9"/></g><g class="cube lost"><polygon class="l" points="344.2,287.9 356.4,295 356.4,309.1 344.2,302"/><polygon class="r" points="368.6,287.9 356.4,295 356.4,309.1 368.6,302"/><polygon class="t" points="356.4,280.9 368.6,287.9 356.4,295 344.2,287.9"/></g><g class="cube lost"><polygon class="l" points="359.8,297 372,304 372,318.1 359.8,311"/><polygon class="r" points="384.2,297 372,304 372,318.1 384.2,311"/><polygon class="t" points="372,289.9 384.2,297 372,304 359.8,297"/></g><g class="cube lost"><polygon class="l" points="297.3,278.9 309.5,286 309.5,300 297.3,293"/><polygon class="r" points="321.7,278.9 309.5,286 309.5,300 321.7,293"/><polygon class="t" points="309.5,271.9 321.7,278.9 309.5,286 297.3,278.9"/></g><g class="cube lost"><polygon class="l" points="312.9,287.9 325.1,295 325.1,309.1 312.9,302"/><polygon class="r" points="337.3,287.9 325.1,295 325.1,309.1 337.3,302"/><polygon class="t" points="325.1,280.9 337.3,287.9 325.1,295 312.9,287.9"/></g><g class="cube lost"><polygon class="l" points="328.5,297 340.7,304 340.7,318.1 328.5,311"/><polygon class="r" points="352.9,297 340.7,304 340.7,318.1 352.9,311"/><polygon class="t" points="340.7,289.9 352.9,297 340.7,304 328.5,297"/></g><g class="cube lost"><polygon class="l" points="344.2,306 356.4,313 356.4,327.1 344.2,320.1"/><polygon class="r" points="368.6,306 356.4,313 356.4,327.1 368.6,320.1"/><polygon class="t" points="356.4,298.9 368.6,306 356.4,313 344.2,306"/></g></g><g class="names"><text x="68.3" y="5.9" text-anchor="middle">Device</text><text x="144.5" y="312.5" text-anchor="end">Waiting on the device</text><text x="262.6" y="187.9" text-anchor="start">Network</text><text x="295" y="49.9" text-anchor="middle">Database</text><text x="340.7" y="354.4" text-anchor="middle">Dropped</text></g></svg></div></div>
+  <div class="id">
     <h1>Multi-tenant SaaS for connected devices</h1>
+    <p>I built it alone, from architecture to deployment: an API, two web dashboards and an app that runs on each device. It keeps device fleets working through network outages and brings back every event they record.</p>
   </div>
-  <div class="hl"><p>A platform I built solo, from architecture to deployment: an API, two web dashboards and a browser-based device app. It sends scheduled content and configuration to device fleets, keeps devices working through network outages, and brings back verified, de-duplicated execution logs. Tenants are isolated, every write is audited, and releases reach production through a zero-traffic canary on Google Cloud Run.</p></div>
-  <a class="hc" href="#journey">Follow one event<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></a>
+  <div class="note days">
+    <label for="days">Days without network</label>
+    <input type="range" id="days" min="0" max="10" step="1" value="8" aria-valuetext="8 days, 46,080 events waiting, none lost">
+    <p class="said"><b id="days-h">8 days, 46,080 events waiting</b> <span id="days-p">None is lost. They go out when the network returns.</span></p>
+    <p class="fine">Calculated for one event every 15 seconds. The device holds 50,000, and each cube is 1,000.</p>
+  </div>
 </section>
-<div class="facts" aria-label="Stack and status">
-  <span>Node.js 22 · Express 5 · TypeScript</span><span>Prisma 7 · PostgreSQL 17</span><span>Redis · Pub/Sub</span><span>React 19 · IndexedDB</span><span>OpenTelemetry · Sentry</span><span class="r">Private repo · walkthrough on request</span>
-</div>
 
-<section class="intro">
-  <div class="ia">
-    <span class="lab">Fig. 02 · Retry delay by attempt</span>
-    <svg class="art" data-draw viewBox="0 0 520 230" role="img" aria-label="Retry delay doubles from 30 seconds per attempt up to a 15-minute cap, with plus or minus 20 percent jitter.">
-      <path class="ld" d="M20 48H510"/>
-      <text class="tm" x="24" y="40">15 MIN CAP</text>
-      <path class="lt" d="M20 190H510"/>
-      <rect class="fk" x="30" y="185.3" width="46" height="4.7"/>
-      <rect class="fk" x="98" y="180.6" width="46" height="9.4"/>
-      <rect class="fk" x="166" y="171.1" width="46" height="18.9"/>
-      <rect class="fk" x="234" y="152.2" width="46" height="37.8"/>
-      <rect class="fk" x="302" y="114.4" width="46" height="75.6"/>
-      <rect class="fk" x="370" y="48.3" width="46" height="141.7"/>
-      <rect class="fk" x="438" y="48.3" width="46" height="141.7"/>
-      <path class="lr2" d="M325 99.3V129.6M319 99.3h12M319 129.6h12M393 20V76.7M387 20h12M387 76.7h12M461 20V76.7M455 20h12M455 76.7h12"/>
-      <g class="tm" text-anchor="middle"><text x="53" y="208">30 s</text><text x="121" y="208">1 min</text><text x="189" y="208">2 min</text><text x="257" y="208">4 min</text><text x="325" y="208">8 min</text><text x="393" y="208">15 min</text><text x="461" y="208">15 min</text></g>
-      <text class="tr" x="472" y="14" text-anchor="end">±20% JITTER</text>
-    </svg>
-    <p class="ncap" style="padding:0">Jitter spreads the retries so a fleet that loses the API together does not return together. The device also flushes as soon as the browser reports it is back online.</p>
+<section class="wait" id="retries">
+  <div class="say">
+    <h2>The whole fleet must not come back at once</h2>
+    <p>After each failed try, a device waits twice as long, up to 15 minutes. Each wait also varies by 20% at random, so devices that lost the API together do not return together.</p>
+    <p>When the browser reports that it is back online, the device sends at once.</p>
   </div>
-  <div class="ib">
-    <div class="ibt">
-      <p class="state">A device can lose its network for about 8 days and still deliver every event, counted once. Past that, it reports what it dropped instead of hiding it.</p>
-      <a class="btn" href="#journey"><span class="bl">Follow one event</span><span class="bi"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></span></a>
-    </div>
-    <div class="crh"><span class="lab">Built with</span><div class="arw"><button type="button" id="cprev" aria-label="Previous"><svg class="arr" viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor"/></svg></button><button type="button" id="cnext" aria-label="Next"><svg class="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></button></div></div>
-    <div class="names" id="corp">
-      <div class="nm"><b>Express 5</b><span>API · Node.js 22</span></div>
-      <div class="nm"><b>Prisma 7</b><span>ORM · 56 models</span></div>
-      <div class="nm"><b>PostgreSQL 17</b><span>Partitioned · triggers</span></div>
-      <div class="nm"><b>Pub/Sub</b><span>Queues · dead letters</span></div>
-      <div class="nm"><b>Redis</b><span>Presence · rate limits</span></div>
-      <div class="nm"><b>Cloud Run</b><span>Zero-traffic canary</span></div>
-      <div class="nm"><b>React 19</b><span>3 front-ends</span></div>
-      <div class="nm"><b>Firebase Auth</b><span>Users · TOTP</span></div>
-      <div class="nm"><b>OpenTelemetry</b><span>Traces · 27 metrics</span></div>
-    </div>
-    <p class="ncap">About 8 days assumes one event every 15 seconds: the outbox holds 50,000.</p>
-  </div>
+  <figure>
+    <table class="cols" data-pass=".85,.45"><caption>Wait before each new try</caption><tbody><tr><td style="--v:0.033;--n:0"><i></i><span>30 s</span></td><td style="--v:0.067;--n:1"><i></i><span>1 min</span></td><td style="--v:0.133;--n:2"><i></i><span>2 min</span></td><td style="--v:0.267;--n:3"><i></i><span>4 min</span></td><td style="--v:0.533;--n:4"><i></i><span>8 min</span></td><td style="--v:1.000;--n:5"><i></i><span>15 min</span></td><td style="--v:1.000;--n:6"><i></i><span>15 min</span></td></tr></tbody></table>
+  </figure>
 </section>
 
 <section class="sec" id="problem">
-  <div class="shead">
-    <div><span class="lab">001 · Problem</span><h2>Devices live on networks nobody controls</h2></div>
-    <div><p>They go offline for hours or days, reboot without warning and all retry at once when the link returns. Each tenant still needs strict isolation, and operators need to know what each device actually ran, not just what it was told to run.</p></div>
-  </div>
-  <div class="pcs">
-    <article class="pc">
-      <div class="pch"><span>Outages</span><span class="n">A</span></div>
-      <div class="pcg"><svg class="art" viewBox="0 0 200 130" aria-hidden="true"><rect class="ln fp" x="70" y="56" width="60" height="44"/><path class="ln" d="M84 46a24 24 0 0 1 32 0"/><path class="ld" d="M74 34a40 40 0 0 1 52 0"/><path class="lr2" d="M120 26l12 12M132 26l-12 12"/><path class="lt" d="M20 112h160"/></svg></div>
-      <div class="pcb"><div class="v">~8<small> days</small></div><h3>Outages are normal</h3><p>The outbox in local storage holds 50,000 events. Media plays from a cache, and each file's SHA-256 is checked before it is used.</p></div>
-    </article>
-    <article class="pc">
-      <div class="pch"><span>Reconnect storm</span><span class="n">B</span></div>
-      <div class="pcg"><svg class="art" viewBox="0 0 200 130" aria-hidden="true"><rect class="ln fp" x="140" y="40" width="36" height="56"/><path class="ln" d="M30 30H134M44 52H134M24 74H134M52 96H134"/><path class="ln" d="M126 26l8 4-8 4M126 48l8 4-8 4M126 70l8 4-8 4M126 92l8 4-8 4"/><path class="lt" d="M20 112h160"/></svg></div>
-      <div class="pcb"><div class="v">±20<small>%</small></div><h3>The fleet comes back at once</h3><p>Retry delays double from 30 seconds to a 15-minute cap, with jitter, so a fleet that drops together does not hit the API together.</p></div>
-    </article>
-    <article class="pc">
-      <div class="pch"><span>Duplicates</span><span class="n">C</span></div>
-      <div class="pcg"><svg class="art" viewBox="0 0 200 130" aria-hidden="true"><rect class="ln fk" x="40" y="30" width="30" height="22"/><rect class="ln fk" x="40" y="70" width="30" height="22"/><path class="ln" d="M70 41h30l20 20M70 81h30l20-20"/><rect class="ln fp" x="122" y="48" width="40" height="26"/><text class="tm" x="142" y="65" text-anchor="middle">1×</text><path class="lt" d="M20 112h160"/></svg></div>
-      <div class="pcb"><div class="v">1<small>×</small></div><h3>A resend must be harmless</h3><p>The device sets each event's ID before sending. A unique registry on the server turns any resend after a reboot into a duplicate, not a second count.</p></div>
-    </article>
-    <article class="pc hot">
-      <div class="pch"><span>Tenants and audit</span><span class="n">D</span></div>
-      <div class="pcg"><svg class="art" viewBox="0 0 200 130" aria-hidden="true"><rect class="ln fp" x="44" y="24" width="112" height="76"/><path class="ln" d="M44 43h112M44 62h112M44 81h112M82 24v76M120 24v76"/><rect class="fr" x="122" y="64" width="32" height="15"/><path class="lt" d="M20 112h160"/></svg></div>
-      <div class="pcb"><div class="v">22<small> tables</small></div><h3>Every write is attributed</h3><p>Database triggers on 22 tables record field-level diffs with the operator, hashed IP, trace ID and action that caused them.</p></div>
-    </article>
-  </div>
+  <div class="top"><h2>Devices live on networks nobody controls</h2><p>They go offline for hours or days and reboot without warning. Each tenant still needs strict isolation, and operators need to know what each device really ran.</p></div>
+  <dl class="facts">
+    <div><dt><b>~8 days</b><span>Outages are normal</span></dt><dd>The device keeps 50,000 events in local storage. Media plays from a 500 MB cache, and each file’s SHA-256 is checked before it is used.</dd></div>
+    <div><dt><b>Once</b><span>A resend is harmless</span></dt><dd>The device sets each event’s ID before sending it. A registry on the server treats any resend as a duplicate, not a second count.</dd></div>
+    <div><dt><b>22 tables</b><span>Every write has an author</span></dt><dd>Database triggers record what changed in each field, with the operator, the hashed IP, the trace ID and the action behind it.</dd></div>
+  </dl>
 </section>
 
 <section class="sec" id="journey">
-  <div class="shead">
-    <div><span class="lab">002 · Event journey</span><h2>Each event is stored once, or accounted for</h2></div>
-    <div><p>The top row is the normal path. Every branch below it is a failure the system expects, with a place for the event to go and a way back.</p></div>
-  </div>
-  <div class="field pfield">
-    <i class="fr"></i><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
-    <div class="plt" style="max-width:124rem">
-      <div class="scroll">
-      <svg class="art" viewBox="0 0 1200 420" role="img" aria-label="An event goes from the device outbox to the API, Pub/Sub, an ingest worker, a unique ID registry, a time-partitioned table and aggregates. Offline devices back off. Rejected batches are split in halves and an item rejected five times is dead-lettered on the device. Pub/Sub retries transient errors; permanent errors go to a dead-letter table and a replay script. A repeated event ID resolves to duplicate." style="min-width:86rem">
-        <defs><marker id="a4" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="fk" d="M0 .5L8 4L0 7.5z"/></marker></defs>
-        <!-- caminho normal -->
-        <rect class="ln fp" x="50" y="84" width="140" height="56"/><text class="t" x="62" y="106">DEVICE OUTBOX</text><text class="tm" x="62" y="124">ID set on device</text>
-        <rect class="ln fp" x="210" y="84" width="140" height="56"/><text class="t" x="222" y="106">API</text><text class="tm" x="222" y="124">50 per batch</text>
-        <rect class="ln fp" x="370" y="84" width="140" height="56"/><text class="t" x="382" y="106">PUB/SUB</text><text class="tm" x="382" y="124">at least once</text>
-        <rect class="ln fp" x="530" y="84" width="140" height="56"/><text class="t" x="542" y="106">INGEST WORKER</text><text class="tm" x="542" y="124">one lease</text>
-        <rect class="lr2 fp" x="690" y="84" width="140" height="56"/><text class="tr" x="702" y="106">ID REGISTRY</text><text class="tm" x="702" y="124">unique event ID</text>
-        <rect class="ln fp" x="850" y="84" width="140" height="56"/><text class="t" x="862" y="106">EVENT TABLE</text><text class="tm" x="862" y="124">time partitions</text>
-        <rect class="ln fk" x="1010" y="84" width="140" height="56"/><text class="t" x="1022" y="106" style="fill:var(--paper)">AGGREGATES</text><text class="tm" x="1022" y="124" style="fill:var(--paper)">hourly · daily</text>
-        <path class="ln" d="M190 112H208" marker-end="url(#a4)"/><path class="ln" d="M350 112H368" marker-end="url(#a4)"/><path class="ln" d="M510 112H528" marker-end="url(#a4)"/><path class="ln" d="M670 112H688" marker-end="url(#a4)"/><path class="ln" d="M830 112H848" marker-end="url(#a4)"/><path class="ln" d="M990 112H1008" marker-end="url(#a4)"/>
-        <text class="tm" x="200" y="76">accepted → device deletes it</text>
-        <path class="ln" d="M410 84C410 52 470 52 470 82" marker-end="url(#a4)"/><text class="tm" x="440" y="46" text-anchor="middle">transient: retry 10–600 s</text>
-        <!-- ramos de falha -->
-        <path class="ld" d="M120 140V228" marker-end="url(#a4)"/><text class="tm" x="128" y="190">offline</text>
-        <rect class="ld fp" x="50" y="230" width="140" height="56"/><text class="t" x="62" y="252">BACKOFF</text><text class="tm" x="62" y="270">30 s → 15 min</text>
-        <path class="ld" d="M280 140V228" marker-end="url(#a4)"/><text class="tm" x="288" y="190">batch rejected</text>
-        <rect class="ld fp" x="210" y="230" width="140" height="56"/><text class="t" x="222" y="252">SPLIT IN HALVES</text><text class="tm" x="222" y="270">up to 16 calls</text>
-        <path class="ld" d="M280 286V328" marker-end="url(#a4)"/><text class="tm" x="288" y="312">5th rejection</text>
-        <rect class="ld fp" x="210" y="330" width="140" height="56"/><text class="t" x="222" y="352">DEAD LETTER</text><text class="tm" x="222" y="370">on device · 2k kept</text>
-        <path class="ld" d="M600 140V228" marker-end="url(#a4)"/><text class="tm" x="608" y="190">permanent error</text>
-        <rect class="ld fp" x="530" y="230" width="140" height="56"/><text class="t" x="542" y="252">DEAD-LETTER TABLE</text><text class="tm" x="542" y="270">alert on arrival</text>
-        <path class="ld" d="M530 258H512" marker-end="url(#a4)"/>
-        <rect class="ld fp" x="370" y="230" width="140" height="56"/><text class="t" x="382" y="252">REPLAY</text><text class="tm" x="382" y="270">script → topic</text>
-        <path class="ld" d="M440 230V142" marker-end="url(#a4)"/>
-        <path class="lr" d="M760 140V228" marker-end="url(#a4)"/><text class="tr" x="768" y="190">same ID again</text>
-        <rect class="lr2 fp" x="690" y="230" width="140" height="56"/><text class="tr" x="702" y="252">DUPLICATE</text><text class="tm" x="702" y="270">acked, not counted</text>
-        <text class="tm" x="370" y="352">Dropped and dead-lettered counts</text><text class="tm" x="370" y="368">ride on the 60 s heartbeat.</text>
-        <path class="lr2" d="M50 404h60"/><text class="tr" x="120" y="408">NORMAL PATH ENDS IN EXACTLY ONE ROW PER EVENT</text>
-      </svg>
-      </div>
-      <div class="pfoot">
-        <p class="ncap" style="padding:0;max-width:56ch">"Accepted" means queued, not yet stored. The device deletes an event only after the API accepts it, and every step from there is idempotent.</p>
-        <div class="tb">
-          <div class="tbt">DEV-01 · Event journey</div>
-          <div><span>Batch</span><strong>50 events</strong></div>
-          <div><span>Outbox</span><strong>50,000 events</strong></div>
-          <div><span>Dead letters</span><strong>2,000 kept</strong></div>
-          <div><span>Device retry</span><strong>30 s → 15 min</strong></div>
-          <div><span>Queue retry</span><strong>10 → 600 s</strong></div>
-          <div><span>Heartbeat</span><strong>60 s</strong></div>
-          <div class="tbl"><span class="st a">Normal path</span><span class="st d">Failure path</span><span class="st r">Duplicate absorbed</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="top"><h2>Each event is stored once, or accounted for</h2><p>The line is the normal path. Under each step is the failure the system expects there, and where the event goes.</p></div>
+  <ol class="path" data-pass=".8,.3">
+    <li style="--n:0"><h3>Device outbox</h3><p>Sets the event ID.</p><div class="fail"><h4>No network</h4><p>Waits 30 seconds, then longer, up to 15 minutes.</p></div></li>
+    <li style="--n:1"><h3>API</h3><p>Takes 50 events per batch.</p><div class="fail"><h4>Batch rejected</h4><p>Splits it in halves, in up to 16 calls. An event rejected five times is set aside on the device, which keeps 2,000.</p></div></li>
+    <li style="--n:2"><h3>Pub/Sub</h3><p>Delivers at least once.</p><div class="fail"><h4>Short failure</h4><p>Tries again after 10 to 600 seconds.</p></div></li>
+    <li style="--n:3"><h3>Ingest worker</h3><p>One lease, so one at a time.</p><div class="fail"><h4>Permanent error</h4><p>Goes to a dead-letter table and raises an alert. A script sends it again.</p></div></li>
+    <li style="--n:4"><h3>ID registry</h3><p>Each ID exists only once.</p><div class="fail"><h4>Same ID again</h4><p>Acknowledged, not counted.</p></div></li>
+    <li style="--n:5"><h3>Event table</h3><p>Split into partitions by time.</p></li>
+    <li style="--n:6"><h3>Totals</h3><p>By hour and by day.</p></li>
+  </ol>
+  <p class="sum">The device deletes an event only after the API accepts it. Accepted means queued, not yet stored, and every step after that can repeat safely. The device reports what it dropped or set aside every 60 seconds.</p>
 </section>
 
 <section class="sec" id="architecture">
-  <div class="shead">
-    <div><span class="lab">003 · Architecture</span><h2>One API, three front-ends, managed parts</h2></div>
-    <div><p>The API is one Cloud Run service with its background workers inside it, built in four layers. Everything stateful is managed: PostgreSQL, Redis, Pub/Sub and object storage.</p></div>
-  </div>
-  <figure class="fig">
-    <div class="scroll">
-    <svg class="art" viewBox="0 0 1200 600" role="img" aria-label="The device app and two dashboards call one API on Cloud Run, built as api, core, infra and main layers with 15 workers. The API uses PostgreSQL, Redis, Pub/Sub, Cloud Storage, Firebase and OpenTelemetry. Devices download media straight from storage. CI builds once and promotes the same image from staging to production.">
-      <defs><marker id="a5" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="fk" d="M0 .5L8 4L0 7.5z"/></marker></defs>
-      <!-- clientes -->
-      <rect class="ln fp" x="35" y="30" width="300" height="74"/><text class="t" x="47" y="52">DEVICE APP</text><text class="tm" x="47" y="70">React 19 · IndexedDB · hls.js</text><text class="tm" x="47" y="88">Cloudflare Pages</text>
-      <rect class="ln fp" x="365" y="30" width="300" height="74"/><text class="t" x="377" y="52">TENANT DASHBOARD</text><text class="tm" x="377" y="70">React 19 · TanStack · Zod forms</text><text class="tm" x="377" y="88">Vercel</text>
-      <rect class="ln fp" x="695" y="30" width="230" height="74"/><text class="t" x="707" y="52">BACK-OFFICE</text><text class="tm" x="707" y="70">React 19 · platform admins</text><text class="tm" x="707" y="88">Vercel</text>
-      <rect class="ld fp" x="955" y="30" width="210" height="74"/><text class="t" x="967" y="52">SHARED PACKAGE</text><text class="tm" x="967" y="70">permissions · roles</text><text class="tm" x="967" y="88">used by API and dashboards</text>
-      <path class="ln" d="M185 104V168" marker-end="url(#a5)"/><text class="tm" x="193" y="140">device token</text>
-      <path class="ln" d="M515 104V168" marker-end="url(#a5)"/><text class="tm" x="523" y="140">Firebase ID token</text>
-      <path class="ln" d="M810 104V168" marker-end="url(#a5)"/><text class="tm" x="818" y="140">admin only</text>
-      <!-- API -->
-      <rect class="ln fp" x="35" y="170" width="1130" height="170"/>
-      <text class="t" x="47" y="190">API · ONE CLOUD RUN SERVICE · 0–3 INSTANCES</text>
-      <rect class="ln" x="55" y="204" width="240" height="80"/><text class="t" x="67" y="224">API LAYER</text><text class="tm" x="67" y="242">26 routers · 213 handlers</text><text class="tm" x="67" y="258">auth · Zod 4 · rate limits</text>
-      <rect class="ln fsd" x="330" y="204" width="240" height="80"/><text class="t" x="342" y="224">CORE</text><text class="tm" x="342" y="242">32 domains · 186 use cases</text><text class="tm" x="342" y="258">defines the ports</text>
-      <rect class="ln" x="605" y="204" width="240" height="80"/><text class="t" x="617" y="224">INFRA</text><text class="tm" x="617" y="242">Prisma 7 · Pub/Sub · Redis</text><text class="tm" x="617" y="258">15 workers with leases</text>
-      <rect class="ln" x="880" y="204" width="265" height="80"/><text class="t" x="892" y="224">MAIN</text><text class="tm" x="892" y="242">tsyringe wiring · config</text><text class="tm" x="892" y="258">OpenTelemetry bootstrap</text>
-      <path class="ln" d="M295 244H328" marker-end="url(#a5)"/><path class="ln" d="M605 244H572" marker-end="url(#a5)"/>
-      <text class="tr" x="47" y="318">CORE MAY NOT IMPORT API OR INFRA: BIOME FAILS THE BUILD</text>
-      <!-- serviços -->
-      <rect class="ln fp" x="35" y="400" width="170" height="64"/><text class="t" x="47" y="422">POSTGRES 17</text><text class="tm" x="47" y="440">56 models · triggers</text>
-      <rect class="ln fp" x="227" y="400" width="170" height="64"/><text class="t" x="239" y="422">REDIS</text><text class="tm" x="239" y="440">presence · limits</text>
-      <rect class="ln fp" x="419" y="400" width="170" height="64"/><text class="t" x="431" y="422">PUB/SUB</text><text class="tm" x="431" y="440">4 topics · DLQs</text>
-      <rect class="ln fp" x="611" y="400" width="170" height="64"/><text class="t" x="623" y="422">CLOUD STORAGE</text><text class="tm" x="623" y="440">media · signed URLs</text>
-      <rect class="ln fp" x="803" y="400" width="170" height="64"/><text class="t" x="815" y="422">FIREBASE</text><text class="tm" x="815" y="440">users · TOTP</text>
-      <rect class="ln fp" x="995" y="400" width="170" height="64"/><text class="t" x="1007" y="422">OTEL · SENTRY</text><text class="tm" x="1007" y="440">traces · errors</text>
-      <path class="ln" d="M120 340V398" marker-end="url(#a5)"/><path class="ln" d="M312 340V398" marker-end="url(#a5)"/><path class="ln" d="M504 340V398" marker-end="url(#a5)"/><path class="ln" d="M696 340V398" marker-end="url(#a5)"/><path class="ln" d="M888 340V398" marker-end="url(#a5)"/><path class="ln" d="M1080 340V398" marker-end="url(#a5)"/>
-      <text class="tm" x="128" y="374">Unit of Work</text><text class="tm" x="320" y="374">shared counters</text><text class="tm" x="512" y="374">publish · consume</text><text class="tm" x="704" y="374">sign uploads</text><text class="tm" x="896" y="374">verify tokens</text><text class="tm" x="1088" y="374">OTLP</text>
-      <path class="ld" d="M35 67H18V484H696V466" marker-end="url(#a5)"/><text class="tm" x="26" y="500">devices download media straight from storage, 3 at a time</text>
-      <!-- entrega -->
-      <rect class="ln fp" x="35" y="530" width="200" height="44"/><text class="t" x="47" y="557">GITHUB ACTIONS</text>
-      <rect class="ln fp" x="265" y="530" width="200" height="44"/><text class="t" x="277" y="557">CLOUD BUILD</text>
-      <rect class="ln fp" x="495" y="530" width="200" height="44"/><text class="t" x="507" y="557">STAGING</text>
-      <rect class="ln fp" x="725" y="530" width="200" height="44"/><text class="t" x="737" y="557">PRODUCTION</text>
-      <path class="ln" d="M235 552H263" marker-end="url(#a5)"/><path class="ln" d="M465 552H493" marker-end="url(#a5)"/><path class="ln" d="M695 552H723" marker-end="url(#a5)"/>
-      <text class="tr" x="955" y="548">SAME IMAGE, BY DIGEST</text><text class="tm" x="955" y="564">keyless: Workload Identity</text>
-    </svg>
+  <div class="top"><h2>One API, three front ends, managed parts</h2></div>
+  <div class="tiers">
+    <div class="draw stack" data-pass=".85,.25"><svg viewBox="0 0 600 812" aria-hidden="true" focusable="false"><g class="posts"><polyline class="dash" points="85.2,243 85.2,639.8"/><polyline class="dash" points="353.7,398 353.7,794.8"/><polyline class="dash" points="568.5,274 568.5,670.8"/></g><g class="plate low"><polygon class="l" points="85.2,632.4 353.7,787.4 353.7,794.8 85.2,639.8"/><polygon class="r" points="568.5,663.4 353.7,787.4 353.7,794.8 568.5,670.8"/><polygon class="t" points="300,508.4 568.5,663.4 353.7,787.4 85.2,632.4"/><path class="l" d="M259.7 555.5V570.4A34.9 20.2 0 0 0 329.5 570.4V555.5Z"/><path class="r" d="M304.4 574.9V589.8A34.9 20.2 0 0 0 329.5 570.4V555.5A34.9 20.2 0 0 1 304.4 574.9Z"/><ellipse class="t" cx="294.6" cy="555.5" rx="34.9" ry="20.2"/><path class="l" d="M259.7 536.9V551.8A34.9 20.2 0 0 0 329.5 551.8V536.9Z"/><path class="r" d="M304.4 556.3V571.2A34.9 20.2 0 0 0 329.5 551.8V536.9A34.9 20.2 0 0 1 304.4 556.3Z"/><ellipse class="t" cx="294.6" cy="536.9" rx="34.9" ry="20.2"/><path class="l" d="M259.7 518.3V533.2A34.9 20.2 0 0 0 329.5 533.2V518.3Z"/><path class="r" d="M304.4 537.7V552.6A34.9 20.2 0 0 0 329.5 533.2V518.3A34.9 20.2 0 0 1 304.4 537.7Z"/><ellipse class="t" cx="294.6" cy="518.3" rx="34.9" ry="20.2"/><path class="l" d="M350.1 605.1V620A30.4 17.5 0 0 0 410.9 620V605.1Z"/><path class="r" d="M389 621.9V636.8A30.4 17.5 0 0 0 410.9 620V605.1A30.4 17.5 0 0 1 389 621.9Z"/><ellipse class="t" cx="380.5" cy="605.1" rx="30.4" ry="17.5"/><path class="l" d="M350.1 586.5V601.4A30.4 17.5 0 0 0 410.9 601.4V586.5Z"/><path class="r" d="M389 603.3V618.2A30.4 17.5 0 0 0 410.9 601.4V586.5A30.4 17.5 0 0 1 389 603.3Z"/><ellipse class="t" cx="380.5" cy="586.5" rx="30.4" ry="17.5"/><polygon class="l" points="410.1,624.6 471.8,660.3 471.8,694.4 410.1,658.7"/><polygon class="r" points="509.4,638.6 471.8,660.3 471.8,694.4 509.4,672.7"/><polygon class="t" points="447.7,602.9 509.4,638.6 471.8,660.3 410.1,624.6"/><polygon class="l" points="147,609.1 238.3,661.8 238.3,674.2 147,621.5"/><polygon class="r" points="267.8,644.8 238.3,661.8 238.3,674.2 267.8,657.2"/><polygon class="t" points="176.5,592.1 267.8,644.8 238.3,661.8 147,609.1"/><polygon class="l" points="161.2,591 175.2,599 175.2,615.2 161.2,607.1"/><polygon class="r" points="189.1,591 175.2,599 175.2,615.2 189.1,607.1"/><polygon class="t" points="175.2,582.9 189.1,591 175.2,599 161.2,591"/><polygon class="l" points="182.7,603.4 196.6,611.4 196.6,627.6 182.7,619.5"/><polygon class="r" points="210.6,603.4 196.6,611.4 196.6,627.6 210.6,619.5"/><polygon class="t" points="196.6,595.3 210.6,603.4 196.6,611.4 182.7,603.4"/><polygon class="l" points="204.2,615.8 218.1,623.8 218.1,640 204.2,631.9"/><polygon class="r" points="232.1,615.8 218.1,623.8 218.1,640 232.1,631.9"/><polygon class="t" points="218.1,607.7 232.1,615.8 218.1,623.8 204.2,615.8"/><polygon class="l" points="225.6,628.2 239.6,636.2 239.6,652.4 225.6,644.3"/><polygon class="r" points="253.6,628.2 239.6,636.2 239.6,652.4 253.6,644.3"/><polygon class="t" points="239.6,620.1 253.6,628.2 239.6,636.2 225.6,628.2"/><polygon class="l" points="257,666.5 294.6,688.2 294.6,713 257,691.3"/><polygon class="r" points="340.3,661.8 294.6,688.2 294.6,713 340.3,686.6"/><polygon class="t" points="302.7,640.1 340.3,661.8 294.6,688.2 257,666.5"/><polygon class="l" points="324.2,705.2 361.7,726.9 361.7,751.7 324.2,730"/><polygon class="r" points="407.4,700.6 361.7,726.9 361.7,751.7 407.4,725.4"/><polygon class="t" points="369.8,678.9 407.4,700.6 361.7,726.9 324.2,705.2"/></g><g class="plate mid"><polygon class="l" points="85.2,434 353.7,589 353.7,596.4 85.2,441.4"/><polygon class="r" points="568.5,465 353.7,589 353.7,596.4 568.5,472.4"/><polygon class="t" points="300,310 568.5,465 353.7,589 85.2,434"/><polygon class="l" points="133.5,409.2 181.9,437.1 181.9,458.8 133.5,430.9"/><polygon class="r" points="343,344.1 181.9,437.1 181.9,458.8 343,365.8"/><polygon class="t" points="294.6,316.2 343,344.1 181.9,437.1 133.5,409.2"/><polygon class="l" points="203.4,418.5 278.5,461.9 278.5,514.6 203.4,471.2"/><polygon class="r" points="439.6,368.9 278.5,461.9 278.5,514.6 439.6,421.6"/><polygon class="t" points="364.4,325.5 439.6,368.9 278.5,461.9 203.4,418.5"/><polygon class="l" points="364.4,468.1 412.8,496 412.8,517.7 364.4,489.8"/><polygon class="r" points="509.4,440.2 412.8,496 412.8,517.7 509.4,461.9"/><polygon class="t" points="461.1,412.3 509.4,440.2 412.8,496 364.4,468.1"/><polygon class="l" points="300,513 348.3,540.9 348.3,554.9 300,527"/><polygon class="r" points="394,514.6 348.3,540.9 348.3,554.9 394,528.5"/><polygon class="t" points="345.6,486.7 394,514.6 348.3,540.9 300,513"/></g><g class="plate high"><polygon class="l" points="85.2,235.6 353.7,390.6 353.7,398 85.2,243"/><polygon class="r" points="568.5,266.6 353.7,390.6 353.7,398 568.5,274"/><polygon class="t" points="300,111.6 568.5,266.6 353.7,390.6 85.2,235.6"/><polygon class="l" points="268.6,176.8 307.3,199.2 307.3,204.1 268.6,181.7"/><polygon class="r" points="342.1,179.1 307.3,199.2 307.3,204.1 342.1,184"/><polygon class="t" points="303.4,156.7 342.1,179.1 307.3,199.2 268.6,176.8"/><polygon class="l" points="298.4,153.4 305.4,157.4 305.4,182 298.4,177.9"/><polygon class="r" points="312.3,153.4 305.4,157.4 305.4,182 312.3,177.9"/><polygon class="t" points="305.4,149.4 312.3,153.4 305.4,157.4 298.4,153.4"/><polygon class="l" points="264.8,85.8 338.2,128.2 338.2,179.5 264.8,137.1"/><polygon class="r" points="346,123.7 338.2,128.2 338.2,179.5 346,175"/><polygon class="t" points="272.5,81.3 346,123.7 338.2,128.2 264.8,85.8"/><polygon class="pic" points="268.6,92.5 334.4,130.4 334.4,172.8 268.6,134.9"/><polygon class="sun" points="291.8,113.7 291.8,140.5 314.1,139.9"/><polygon class="l" points="354.6,226.4 393.2,248.8 393.2,253.7 354.6,231.3"/><polygon class="r" points="428,228.7 393.2,248.8 393.2,253.7 428,233.6"/><polygon class="t" points="389.3,206.3 428,228.7 393.2,248.8 354.6,226.4"/><polygon class="l" points="384.3,203 391.3,207 391.3,231.6 384.3,227.5"/><polygon class="r" points="398.2,203 391.3,207 391.3,231.6 398.2,227.5"/><polygon class="t" points="391.3,199 398.2,203 391.3,207 384.3,203"/><polygon class="l" points="350.7,135.4 424.1,177.8 424.1,229.1 350.7,186.7"/><polygon class="r" points="431.9,173.3 424.1,177.8 424.1,229.1 431.9,224.6"/><polygon class="t" points="358.4,130.9 431.9,173.3 424.1,177.8 350.7,135.4"/><polygon class="pic" points="354.6,142.1 420.3,180 420.3,222.4 354.6,184.5"/><polygon class="sun" points="377.7,163.3 377.7,190.1 400,189.5"/><polygon class="l" points="429.7,269.8 468.4,292.2 468.4,297.1 429.7,274.7"/><polygon class="r" points="503.2,272.1 468.4,292.2 468.4,297.1 503.2,277"/><polygon class="t" points="464.5,249.7 503.2,272.1 468.4,292.2 429.7,269.8"/><polygon class="l" points="459.5,246.4 466.5,250.4 466.5,275 459.5,270.9"/><polygon class="r" points="473.4,246.4 466.5,250.4 466.5,275 473.4,270.9"/><polygon class="t" points="466.5,242.4 473.4,246.4 466.5,250.4 459.5,246.4"/><polygon class="l" points="425.9,178.8 499.3,221.2 499.3,272.5 425.9,230.1"/><polygon class="r" points="507,216.7 499.3,221.2 499.3,272.5 507,268"/><polygon class="t" points="433.6,174.3 507,216.7 499.3,221.2 425.9,178.8"/><polygon class="pic" points="429.7,185.5 495.4,223.4 495.4,265.8 429.7,227.9"/><polygon class="sun" points="452.9,206.7 452.9,233.5 475.1,232.9"/><polygon class="l" points="181.9,236.2 353.7,335.4 353.7,341 181.9,241.8"/><polygon class="r" points="380.5,319.9 353.7,335.4 353.7,341 380.5,325.5"/><polygon class="t" points="208.7,220.7 380.5,319.9 353.7,335.4 181.9,236.2"/></g></svg></div>
+    <div class="tier-text">
+      <div><h3>Three front ends</h3><p>The device app signs in with its own token, the tenant dashboard with a Firebase ID token, and the back-office is for platform admins only. One shared package keeps roles and permissions equal in the API and the dashboards.</p></div>
+      <div><h3>One API, in four layers</h3><p>A single Cloud Run service, from 0 to 3 instances, with its 15 background jobs inside. A lease keeps each job on one instance. The core defines the interfaces and may not import the outer layers: the linter fails the build.</p></div>
+      <div><h3>Managed services</h3><p>PostgreSQL, Redis, Pub/Sub, Cloud Storage and Firebase, with traces in OpenTelemetry and errors in Sentry. Devices download media straight from storage, three files at a time.</p></div>
     </div>
-    <figcaption>Identity comes only from verified tokens. The API strips any identity header a client sends before routing, and sets them itself after verification.</figcaption>
-  </figure>
-  <table class="stack">
-    <thead><tr><th>Component</th><th>Role</th><th>Built with</th></tr></thead>
+  </div>
+  <p class="sum">Identity comes only from verified tokens. The API removes any identity header a client sends and sets its own after checking the token.</p>
+  <table class="parts">
+    <thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Built with</th></tr></thead>
     <tbody>
-      <tr><td><strong>Device app</strong></td><td>Pairs with a short-lived code and a one-time claim secret, plays a compiled schedule from cache, keeps an event outbox, sends a heartbeat every 60 s and runs remote commands.</td><td class="m">React 19, Vite, Zustand, IndexedDB, hls.js</td></tr>
-      <tr><td><strong>Tenant dashboard</strong></td><td>Sites, device groups, devices, media, schedules with recurrence rules, fleet health and reports. 8 role profiles, 51 permissions.</td><td class="m">React 19, TanStack Query and Table, Tailwind 4</td></tr>
-      <tr><td><strong>Back-office</strong></td><td>Tenant lifecycle, plans, trials and audited support sessions that act as a tenant but cannot write.</td><td class="m">React 19, TanStack Query</td></tr>
-      <tr><td><strong>API</strong></td><td>186 use cases behind 213 handlers. Device tokens are stored hashed and can be revoked.</td><td class="m">Node.js 22, Express 5, TypeScript, Zod 4, tsyringe</td></tr>
-      <tr><td><strong>Workers</strong></td><td>15 jobs in the API process: batched heartbeat writes, event ingest, thumbnails, video to HLS, offline alerts, partition upkeep, retention.</td><td class="m">Leases in PostgreSQL, sharp, ffmpeg</td></tr>
-      <tr><td><strong>Data</strong></td><td>56 models and 47 migrations. Events are range-partitioned by time with a BRIN index.</td><td class="m">PostgreSQL 17, Prisma 7, Redis</td></tr>
-      <tr><td><strong>Observability</strong></td><td>Auto-instrumented HTTP, database and Redis, 27 custom metrics, alert policies and an uptime check kept as code.</td><td class="m">OpenTelemetry, Cloud Monitoring, Sentry</td></tr>
+      <tr><th scope="row">Device app</th><td data-k="What it does">Pairs with a short-lived code and a one-time secret, plays its schedule from cache, keeps the outbox, reports every 60 seconds and runs remote commands.</td><td data-k="Built with">React 19, Vite, Zustand, IndexedDB, hls.js</td></tr>
+      <tr><th scope="row">Tenant dashboard</th><td data-k="What it does">Sites, device groups, devices, media, recurring schedules, fleet health and reports. 8 role profiles, 51 permissions.</td><td data-k="Built with">React 19, TanStack Query and Table, Tailwind 4</td></tr>
+      <tr><th scope="row">Back-office</th><td data-k="What it does">Tenant lifecycle, plans, trials, and audited support sessions that act as a tenant but cannot write.</td><td data-k="Built with">React 19, TanStack Query</td></tr>
+      <tr><th scope="row">API</th><td data-k="What it does">186 use cases in 32 domains, behind 213 handlers. Device tokens are stored hashed and can be revoked.</td><td data-k="Built with">Node.js 22, Express 5, TypeScript, Zod 4, tsyringe</td></tr>
+      <tr><th scope="row">Background jobs</th><td data-k="What it does">Batched heartbeat writes, event ingest, thumbnails, video to HLS, offline alerts, partition upkeep and retention.</td><td data-k="Built with">Leases in PostgreSQL, sharp, ffmpeg</td></tr>
+      <tr><th scope="row">Data</th><td data-k="What it does">56 models and 47 migrations. Events are partitioned by time, with a BRIN index.</td><td data-k="Built with">PostgreSQL 17, Prisma 7, Redis</td></tr>
+      <tr><th scope="row">Observability</th><td data-k="What it does">HTTP, database and Redis traced automatically, 27 custom metrics, alert policies and an uptime check kept as code.</td><td data-k="Built with">OpenTelemetry, Cloud Monitoring, Sentry</td></tr>
     </tbody>
   </table>
 </section>
 
 <section class="sec" id="decisions">
-  <div class="shead">
-    <div><span class="lab">004 · Decisions</span><h2>Eight decisions, each with its price</h2></div>
-    <div><p>The reasoning lives in the specs and in two written adversarial engineering reviews, whose findings were tracked to fixes.</p></div>
-  </div>
-  <div class="cg">
-    <article class="gc r"><div class="gch"><span>Sync model</span><span>Core</span></div><div class="gcb"><h3>The server owns the configuration</h3><p>Devices pull a schedule compiled for them and only ever append: events, telemetry and command acknowledgements. With no shared state to edit, there are no merge conflicts to resolve.</p></div><div class="gcf"><b>Trade-off</b>Nothing is authored offline. A change reaches a device within 60 s, or 15 min at worst; a cached schedule lasts 24 h.</div></article>
-    <article class="gc"><div class="gch"><span>Outbox</span></div><div class="gcb"><h3>Keys are born on the device</h3><p>Each event gets its ID when it is queued and is written to local storage before sending. A rejected batch is split in halves to isolate the bad item.</p></div><div class="gcf"><b>Trade-off</b>A 50,000-event cap. Older events are dropped, but counted and reported.</div></article>
-    <article class="gc"><div class="gch"><span>De-duplication</span></div><div class="gcb"><h3>A unique ID on a partitioned table</h3><p>PostgreSQL cannot enforce a unique index across partitions unless it includes the partition key. A trigger keeps a registry of event IDs, and a race resolves to "duplicate".</p></div><div class="gcf"><b>Trade-off</b>One extra write per event.</div></article>
-    <article class="gc"><div class="gch"><span>Retries</span></div><div class="gcb"><h3>Transient or permanent, at every hop</h3><p>Devices back off with jitter, the queue retries for 10–600 s, and deadlocks retry 3 times. Permanent errors go to a dead-letter table with a replay script.</p></div><div class="gcf"><b>Trade-off</b>More moving parts, so every dead letter raises an alert.</div></article>
-    <article class="gc"><div class="gch"><span>Isolation</span></div><div class="gcb"><h3>The tenant comes from the token</h3><p>Never from the body or the query. A tenant-scoped query without a tenant throws; without that guard the ORM silently reads across all tenants.</p></div><div class="gcf"><b>Trade-off</b>Isolation lives in the application. Row-level security is not there yet as a second wall.</div></article>
-    <article class="gc"><div class="gch"><span>Audit</span></div><div class="gcb"><h3>Audit below the application</h3><p>Every write runs in a Unit of Work that hands the operator, hashed IP, trace ID and action to the transaction. Triggers write the diff and a SHA-256 checksum per row.</p></div><div class="gcf"><b>Trade-off</b>Checksums are per row, not chained: they catch accidents, not a database superuser.</div></article>
-    <article class="gc"><div class="gch"><span>Layers</span></div><div class="gcb"><h3>A boundary the linter enforces</h3><p>Requests flow from the api layer to core; infra implements the ports core defines. If core imports api or infra, the build fails.</p></div><div class="gcf"><b>Trade-off</b>Boilerplate: 186 use cases, each with its own class.</div></article>
-    <article class="gc"><div class="gch"><span>Releases</span></div><div class="gcb"><h3>Releases you can reverse</h3><p>The image is built once and promoted by digest. Migrations are linted for expand-and-contract safety. A new revision takes no traffic until a smoke test passes.</p></div><div class="gcf"><b>Trade-off</b>The smoke test checks health and readiness only.</div></article>
-  </div>
+  <div class="top"><h2>Eight decisions, each with its price</h2><p>The reasoning is in the specs and in two written adversarial reviews. Their findings were followed until fixed.</p></div>
+  <table class="choices">
+    <thead><tr><th scope="col">Decision</th><th scope="col">How it works</th><th scope="col">What it costs</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The server owns the configuration</th><td data-k="How it works">Devices pull a schedule made for them, and only add events, telemetry and command replies. With no shared state to edit, there are no conflicts to merge.</td><td data-k="What it costs">Nothing is edited offline. A change reaches a device within 60 seconds, or 15 minutes at worst. A cached schedule lasts 24 hours.</td></tr>
+      <tr><th scope="row">IDs are set on the device</th><td data-k="How it works">Each event gets its ID when it is queued, and is written to local storage before it is sent. A rejected batch is split in halves to find the bad event.</td><td data-k="What it costs">A limit of 50,000 events. Older ones are dropped, but counted and reported.</td></tr>
+      <tr><th scope="row">A unique ID on a partitioned table</th><td data-k="How it works">PostgreSQL cannot keep a unique index across partitions unless it includes the partition key. A trigger keeps a registry of event IDs, and a race ends as a duplicate.</td><td data-k="What it costs">One extra write per event.</td></tr>
+      <tr><th scope="row">Temporary or permanent, at every step</th><td data-k="How it works">Devices wait longer each time, the queue retries for 10 to 600 seconds, and deadlocks retry 3 times. Permanent errors go to a dead-letter table with a script to send them again.</td><td data-k="What it costs">More moving parts, so every dead letter raises an alert.</td></tr>
+      <tr><th scope="row">The tenant comes from the token</th><td data-k="How it works">Never from the body or the query. A tenant query without a tenant throws. Without that guard, the ORM would silently read across all tenants.</td><td data-k="What it costs">Isolation lives in the application. Row-level security is not there yet as a second wall.</td></tr>
+      <tr><th scope="row">Audit below the application</th><td data-k="How it works">Every write carries the operator, hashed IP, trace ID and action into the transaction. Triggers store the difference and a SHA-256 checksum per row.</td><td data-k="What it costs">Checksums are per row, not chained. They catch accidents, not a database superuser.</td></tr>
+      <tr><th scope="row">A boundary the linter enforces</th><td data-k="How it works">Requests go from the API layer to the core, and the infrastructure implements what the core defines. If the core imports either, the build fails.</td><td data-k="What it costs">Boilerplate: 186 use cases, each with its own class.</td></tr>
+      <tr><th scope="row">Releases that can be reversed</th><td data-k="How it works">The image is built once and promoted by digest. Migrations are checked so that old and new code both work. A new version gets no traffic until a smoke test passes.</td><td data-k="What it costs">The smoke test checks health and readiness only.</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <section class="sec" id="numbers">
-  <div class="shead">
-    <div><span class="lab">005 · Numbers</span><h2>1,530 tests run on every change</h2></div>
-    <div><p>Counted from local runs of each suite on Dec 17, 2026, all passing. The CI jobs run the same suites against real PostgreSQL 17 and Redis 7 containers.</p></div>
-  </div>
-  <div class="figs">
-    <div class="fg"><b>186</b><p>Use cases behind 213 HTTP handlers, in 32 domain modules.</p></div>
-    <div class="fg"><b>47</b><p>Database migrations, each linted for expand-and-contract safety and checked for drift.</p></div>
-    <div class="fg"><b>15</b><p>Background workers, each holding a lease so only one instance runs a job.</p></div>
-    <div class="fg r"><b>0<small>%</small></b><p>Traffic a new revision gets until its smoke test passes.</p></div>
-  </div>
-  <div class="res" aria-label="Tests by suite">
-    <div class="rr h sr"><span>Suite</span><span>Share of 1,530</span><span>Tests</span></div>
-    <div id="suites"></div>
-  </div>
-  <div class="key"><span class="st d">18 end-to-end tests against a real database exist, and are not in CI yet</span></div>
-  <div class="steps">
-    <div class="sp"><h3>Check</h3><p>Biome lint, type-check across 5 packages, and a dependency audit that blocks High and Critical.</p></div>
-    <div class="sp"><h3>Test</h3><p>Real PostgreSQL 17 and Redis 7, migrations deployed, and a schema-drift gate.</p></div>
-    <div class="sp"><h3>Build once</h3><p>One image pinned by digest. Actions pinned by commit SHA, keyless sign-in to Google Cloud.</p></div>
-    <div class="sp"><h3>Staging</h3><p>Migrations, a revision with no traffic, smoke test, then the traffic shift.</p></div>
-    <div class="sp"><h3>Production</h3><p>The same digest, verified equal, then the same zero-traffic canary.</p></div>
-  </div>
+  <div class="top"><h2>1,530 tests run on every change</h2><p>Counted on Dec 17, 2026, from local runs of each suite, all passing. CI runs the same suites with real PostgreSQL 17 and Redis 7.</p></div>
+  <table class="meters" data-pass=".85,.45">
+    <thead><tr><th scope="col">Suite</th><th scope="col">Tests</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">API, unit</th><td><b>820</b><i style="--v:1.000"></i></td></tr>
+      <tr><th scope="row">API, use cases</th><td><b>313</b><i style="--v:0.382"></i></td></tr>
+      <tr><th scope="row">Device app</th><td><b>199</b><i style="--v:0.243"></i></td></tr>
+      <tr><th scope="row">Tenant dashboard</th><td><b>117</b><i style="--v:0.143"></i></td></tr>
+      <tr><th scope="row">Back-office</th><td><b>42</b><i style="--v:0.051"></i></td></tr>
+      <tr><th scope="row">Pipeline scripts</th><td><b>22</b><i style="--v:0.027"></i></td></tr>
+      <tr><th scope="row">API, core</th><td><b>17</b><i style="--v:0.021"></i></td></tr>
+    </tbody>
+  </table>
+  <p class="sum">Another 18 end-to-end tests run against a real database. They are not in CI yet.</p>
+  <ol class="steps">
+    <li><h3>Check</h3><p>Lint, types across 5 packages, and a dependency audit that blocks High and Critical.</p></li>
+    <li><h3>Test</h3><p>Real PostgreSQL and Redis, migrations applied, and a check for schema drift.</p></li>
+    <li><h3>Build once</h3><p>One image, pinned by digest. Actions pinned by commit, and no stored key for Google Cloud.</p></li>
+    <li><h3>Staging</h3><p>Migrations, a version with no traffic, a smoke test, then the traffic moves.</p></li>
+    <li><h3>Production</h3><p>The same digest, checked to be equal, then the same steps.</p></li>
+  </ol>
 </section>
 
 <section class="sec" id="limits">
-  <div class="shead">
-    <div><span class="lab">006 · Limits and next steps</span><h2>What is not proven yet</h2></div>
-    <div><p>Both reviews and the docs record these openly, next to the fixes already made.</p></div>
-  </div>
-  <div class="row c2">
-    <div class="note r"><span class="lab">Known limits</span><ul>
-      <li><strong>No load tests yet.</strong> Limits such as 300 requests a minute per tenant are design settings, not measured capacity.</li>
-      <li><strong>API tests mock the database.</strong> The registry trigger and locks are not exercised automatically, and the end-to-end suite is outside CI.</li>
-      <li><strong>Admin MFA runs in report mode.</strong> TOTP is built end to end; a missing second factor is logged, not blocked.</li>
-      <li><strong>Isolation is in the application only</strong>, with no row-level security behind it.</li>
-      <li><strong>Not yet proven on a field fleet.</strong> The pilot ran in browsers, not on deployed hardware, and the service scales to zero to keep costs down.</li>
+  <div class="top"><h2>What is not proven yet</h2></div>
+  <div class="two">
+    <div><h3>Known limits</h3><ul>
+      <li><b>No load test.</b> Limits such as 300 requests a minute per tenant are settings, not measured capacity.</li>
+      <li><b>API tests mock the database.</b> The ID trigger and the locks are not tested automatically, and the end-to-end suite is outside CI.</li>
+      <li><b>Admin two-factor only reports.</b> It is built end to end, but a missing second factor is logged, not blocked.</li>
+      <li><b>Isolation is in the application only,</b> with no row-level security behind it.</li>
+      <li><b>Not proven on a real fleet.</b> The pilot ran in browsers, not on deployed hardware. The service scales to zero to keep costs down.</li>
     </ul></div>
-    <div class="note"><span class="lab">Next</span><ul>
-      <li><strong>Load and soak tests</strong> of a full fleet reconnecting at once.</li>
-      <li><strong>Database-level tests</strong> and the end-to-end suite in CI.</li>
-      <li><strong>Enforce admin MFA</strong> and add row-level security as a second wall.</li>
-      <li><strong>Chained audit checksums</strong>, so tampering by a database superuser shows.</li>
-      <li><strong>Native device apps</strong>, already designed.</li>
+    <div><h3>Next</h3><ul>
+      <li><b>Load and soak tests</b> of a full fleet that reconnects at once.</li>
+      <li><b>Database tests</b> and the end-to-end suite in CI.</li>
+      <li><b>Required two-factor for admins,</b> and row-level security as a second wall.</li>
+      <li><b>Chained audit checksums,</b> so that a change by a database superuser shows.</li>
+      <li><b>Native device apps,</b> already designed.</li>
     </ul></div>
   </div>
 </section>
 
-<section class="close">
-  <div class="clt">
-    <h2>The code is private. The walkthrough is not.</h2>
-    <p>On a call I can walk through the architecture, the event path and the release pipeline, with the running system.</p>
-    <div class="btns">
-      <a class="btn btn-r" href="https://www.linkedin.com/in/yagooliveira599/"><span class="bl">Message me on LinkedIn</span><span class="bi"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></span></a>
-      <a class="btn" href="../security-platform/"><span class="bl">Case study 1 · Security platform</span><span class="bi"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></span></a>
-    </div>
+<section class="contact" id="contact">
+  <h2>Ask me to walk you through it</h2>
+  <div>
+    <p>The code is private. On a call I can show the architecture, the event path and the release pipeline, with the system running.</p>
+    <p class="ways"><a class="mail" href="mailto:ygocontato@gmail.com">Email me</a><a href="../yago-oliveira-resume.pdf">Resume (PDF)</a><a href="https://www.linkedin.com/in/yagooliveira599/">LinkedIn</a><a href="https://github.com/YagoOliveira59">GitHub</a></p>
+    <p class="other"><a class="go" href="../security-platform/">Read the security case study</a></p>
   </div>
-  <footer class="ft">
-    <div><span class="h5">Multi-tenant SaaS for connected devices</span><span class="lab">Case study 2 of 2 · numbers as of Dec 17, 2026, from the repository and local test runs</span></div>
-    <div><span class="lab">Back end</span><span>Node.js 22 · Express 5</span><span>TypeScript · Prisma 7 · Zod 4</span><span>PostgreSQL 17 · Redis · Pub/Sub</span></div>
-    <div><span class="lab">Front end and ops</span><span>React 19 · Vite · TanStack</span><span>Cloud Run · GitHub Actions</span><span>OpenTelemetry · Sentry</span></div>
-    <div><span class="lab">Author</span><span>Yago Oliveira</span><span>Tech Lead &amp; Senior Software Engineer</span><a href="https://www.linkedin.com/in/yagooliveira599/">LinkedIn</a><a href="https://github.com/YagoOliveira59">GitHub</a><a href="../security-platform/">Case study 1 · Security platform</a></div>
-  </footer>
-  <div class="wmf" aria-hidden="true"><div class="wmi"><span class="wl" style="--d:0ms">Y</span><span class="wl" style="--d:60ms">A</span><span class="wl" style="--d:120ms">G</span><span class="wl" style="--d:180ms">O</span><span class="ws"></span><span class="wl o" style="--d:300ms">O</span><span class="wl o" style="--d:360ms">L</span><span class="wl o" style="--d:420ms">I</span><span class="wl o" style="--d:480ms">V</span><span class="wl o" style="--d:540ms">E</span><span class="wl o" style="--d:600ms">I</span><span class="wl o" style="--d:660ms">R</span><span class="wl o" style="--d:720ms">A</span></div></div>
 </section>
 </main>
-
-<script>
-{
-  const suites = [
-    ['API · unit', 820], ['API · use cases', 313], ['Device app', 199], ['Tenant dashboard', 117],
-    ['Back-office', 42], ['Pipeline scripts', 22], ['API · core', 17]
-  ];
-  const total = suites.reduce((s, x) => s + x[1], 0);
-  document.getElementById('suites').innerHTML = suites.map(([n, v]) =>
-    `<div class="rr sr">` +
-    `<div class="nmc"><b style="font-size:1.7rem">${n}</b></div>` +
-    `<div><div class="bar" style="margin-top:0"><i style="width:${(100 * v / total).toFixed(1)}%"></i></div></div>` +
-    `<div class="mt"><b style="font-size:2.2rem">${v.toLocaleString('en-US')}</b></div></div>`
-  ).join('');
-
-  const corp = document.getElementById('corp');
-  const step = dir => corp.scrollBy({left: dir * corp.clientWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  document.getElementById('cprev').addEventListener('click', () => step(-1));
-  document.getElementById('cnext').addEventListener('click', () => step(1));
-  corp.tabIndex = 0;
-  corp.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-}
-</script>
+<footer><p>Yago Oliveira. Figures as of Dec 17, 2026, from the repository and local test runs.</p></footer>
 </body>
 </html>
