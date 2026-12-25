@@ -1,7 +1,4 @@
 /* Case studies. Colors, type and the contact panel come from site.css. */
-.case .menu{grid-area:menu;display:flex;flex-wrap:wrap;gap:.35rem 1.8rem;align-items:center;font-weight:500}
-.case .menu [rel=home]{font-size:inherit;font-weight:600}
-.case .menu [data-ts-keep]{margin-inline-start:auto}
 .open{display:grid;grid-template-columns:7fr 6fr;grid-template-areas:"menu menu" "draw draw" "id note";column-gap:clamp(2rem,5vw,6rem);row-gap:clamp(1.25rem,3svh,2.5rem);padding:1.5rem var(--side) clamp(3rem,5vw,5rem)}
 @media(width > 760px){.open{min-block-size:100svh;align-content:space-between}}
 .case .id h1{font-size:clamp(2.5rem,4.9vw,5.6rem);line-height:.98;letter-spacing:-.034em;text-wrap:balance}
@@ -157,7 +154,6 @@
 }
 @media(max-width:760px){
  .open{grid-template-columns:minmax(0,1fr);grid-template-areas:"menu" "id" "draw" "note";row-gap:1.5rem;padding-block-start:1rem}
- .case .menu{flex-wrap:nowrap}
  .case .tall{margin:0}
  .sec .top,.wait,.silent,.tiers,.two,.film{grid-template-columns:minmax(0,1fr)}
  .facts>div,.facts dt{grid-template-columns:minmax(0,1fr);row-gap:.5rem}

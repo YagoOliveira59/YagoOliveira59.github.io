@@ -28,8 +28,19 @@ section[id]{scroll-margin-top:1.5rem}
 .btn:hover{text-decoration:underline;text-underline-offset:.2em}
 .btn[aria-disabled=true]{opacity:.65;cursor:default}
 .stage{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"menu menu" "draw draw" "id note";column-gap:clamp(2rem,5vw,6rem);padding:1.5rem var(--side) clamp(2rem,3.4vw,3.5rem)}
-.stage .menu{grid-area:menu;display:flex;flex-wrap:wrap;gap:.35rem 1.8rem;align-items:center;font-weight:500}
-.stage .menu [data-ts-keep]{margin-inline-start:auto}
+/* one header for the three pages: who, the two projects, how to reach me */
+.menu{grid-area:menu;display:flex;gap:.35rem 1.8rem;align-items:center;font-weight:500}
+.menu [rel=home]{font-size:inherit;font-weight:600;margin-inline-end:auto;white-space:nowrap}
+.menu [rel=home][aria-current]:not(:hover,:focus-visible){text-decoration:none}
+@media(max-width:760px){.menu{flex-wrap:wrap}}
+.menu .aside{margin-inline-start:clamp(1rem,4vw,4rem)}
+.menu [popover] .aside{margin:0}
+.menu [aria-current=page]{text-decoration-thickness:2px}
+@media(width >= 1280px){
+ .menu:has(.ts-routes){display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,5vw,6rem)}
+ .menu>.ts-routes:not([popover]){display:flex;gap:1.8rem}
+ .menu .aside{margin-inline-start:auto}
+}
 .id{grid-area:id;display:grid;gap:1rem;justify-items:start;align-content:start}
 .id h1{font-weight:500;font-size:clamp(3rem,7.4vw,8.6rem);line-height:.92;letter-spacing:-.04em;margin-inline-start:-.04em}
 .id p{max-inline-size:46ch;font-size:clamp(1.125rem,1.3vw,1.4rem);line-height:1.4}
@@ -125,7 +136,6 @@ section[id]{scroll-margin-top:1.5rem}
 @media(max-width:1100px){.store{grid-template-columns:auto}.log{grid-column:1;grid-row:auto}.log>p:first-child{min-block-size:3.9em}}
 @media(max-width:760px){
  .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"menu" "id" "note" "draw";row-gap:1.5rem;padding-block-start:1rem}
- .stage .menu{flex-wrap:nowrap;justify-content:space-between}
  .wide{display:none}.tall{display:block;margin-inline:calc(var(--side)*-1)}
  .note{min-block-size:12.25rem;padding-block-start:.5rem}
  .point{font-size:.9375rem}.point span{padding:.3rem .5rem}
