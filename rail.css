@@ -1,42 +1,16 @@
-/* The rail: a scale of the page. Its marks invert whatever is behind them. */
-.rail,.rail-marks{position:fixed;inset:5rem 0 1.75rem auto;inline-size:min(var(--side),3rem);z-index:6}
-.rail-marks{z-index:5;mix-blend-mode:difference;color:#fff;pointer-events:none;--unit:.3rem}
-.rail-marks>*{position:absolute;inset-inline-end:0;translate:0 -50%;background:currentColor}
-.rail-marks s{inline-size:calc(var(--unit)*(1 + var(--g,0)*1.6));block-size:1px;opacity:calc(.5 + var(--g,0)*.5)}
-.rail-marks .five{inline-size:calc(var(--unit)*(1.7 + var(--g,0)*1.2))}
-.rail-marks .ten{inline-size:calc(var(--unit)*(2.5 + var(--g,0)*.6))}
-.rail-marks i{inline-size:calc(var(--unit)*3.6);block-size:3px}
-.rail-marks b{inline-size:.7rem;block-size:.7rem;inset-inline-end:calc(var(--unit)*3.4)}
-.rail ol{list-style:none;margin:0;padding:0}
-.rail a{position:absolute;inset-inline-end:0;translate:0 -50%;inline-size:100%;block-size:1.75rem;color:var(--ink);text-decoration:none}
-.rail a span,.rail-here{position:absolute;inset:50% 100% auto auto;translate:0 -50%;padding:.25rem .55rem;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--hair);font:500 .9375rem/1.2 "Host Grotesk",Arial,sans-serif;white-space:nowrap}
-.rail-here,.rail a[aria-current] span{background:var(--ink);color:var(--paper);box-shadow:0 0 0 1px var(--paper)}
-.rail-here{inset-block-start:0;pointer-events:none;opacity:0}
-.rail a span{visibility:hidden}
-.rail-here em{font-style:normal;font-variant-numeric:tabular-nums;display:inline-block;min-inline-size:2.6em;margin-inline-start:.5em;text-align:end;opacity:.72}
-.rail.moving .rail-here{opacity:1}
-.rail:is(:hover,:has(a:focus-visible)) a span{visibility:visible}
-.rail:is(:hover,:has(a:focus-visible)) .rail-here{opacity:0}
-.rail a:hover span{text-decoration:underline;text-underline-offset:.2em}
-.rail-open{display:none}
-section[tabindex="-1"]:focus{outline:0}
-@media(prefers-reduced-motion:no-preference){.rail-here{transition:opacity .25s}}
-
-@media(max-width:760px){
- .rail-here{display:none}
- .rail-marks{--unit:.16rem;inline-size:var(--side);inset-block:1rem}
- .rail-marks b{inline-size:.5rem;block-size:.5rem}
- .rail{inset:auto 1rem max(1rem,env(safe-area-inset-bottom)) auto;inline-size:auto;display:grid;justify-items:end;gap:.5rem;visibility:hidden;opacity:0}
- .rail:is(.show,.open){visibility:visible;opacity:1}
- .rail-open{display:inline-flex;order:2;align-items:center;gap:.7rem;min-block-size:2.75rem;padding:.5rem 1rem;border:0;background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px var(--paper);font:500 1.0625rem/1.2 "Host Grotesk",Arial,sans-serif;cursor:pointer}
- .rail-open::before{content:"";inline-size:.7rem;block-size:.7rem;background:currentColor;flex:none}
- .rail ol{display:none;background:var(--paper);box-shadow:0 0 0 1px var(--hair);padding:.35rem 0;max-block-size:70svh;overflow:auto}
- .rail.open ol{display:block}
- .rail a{position:static;translate:none;display:flex;align-items:center;inline-size:auto;block-size:auto;min-block-size:2.75rem;padding-inline:1.1rem}
- .rail a span{position:static;translate:none;visibility:inherit;padding:0;background:none!important;color:var(--ink)!important;box-shadow:none!important;font-size:1.0625rem}
- .rail a[aria-current] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+/* The scale that stands in for the scrollbar: a line every 8px, a longer one every 64px. */
+.rail,.rail-lines{display:none}
+@media(scripting:enabled) and (hover:hover) and (pointer:fine) and (forced-colors:none){
+ html{scrollbar-width:none}
+ html::-webkit-scrollbar{display:none}
+ .rail,.rail-lines{display:block;position:fixed;inset:80px 0 16px auto}
+ /* the lines invert what is behind them, so they show on light and dark bands alike */
+ .rail-lines{z-index:5;inset-inline-end:6px;inline-size:12px;pointer-events:none;mix-blend-mode:difference;color:rgb(255 255 255/.17);
+  background:repeating-linear-gradient(currentColor 0 1px,transparent 1px 8px) 100% 0/5px 100% no-repeat,repeating-linear-gradient(currentColor 0 1px,transparent 1px 64px) 100% 0/12px 100% no-repeat}
+ .rail{z-index:6;inline-size:clamp(20px,var(--side),28px);cursor:grab;touch-action:none;user-select:none}
+ .rail.dragging{cursor:grabbing}
+ .rail b{position:absolute;inset:0 10px auto auto;inline-size:8px;block-size:8px;border-radius:50%;background:var(--mark);box-shadow:0 0 0 3px var(--paper);will-change:transform}
+ .rail span{position:absolute;inset:-8px 26px auto auto;padding:5px 8px;border:1px solid color-mix(in srgb,var(--ink) 14%,var(--paper));border-radius:4px;background:var(--paper);color:var(--ink);font:400 .6875rem/1 ui-monospace,Consolas,Menlo,monospace;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s cubic-bezier(.23,1,.32,1);will-change:transform}
+ .rail:is(:hover,.moving,.dragging) span{opacity:1}
 }
-@media(max-width:760px) and (prefers-reduced-motion:no-preference){.rail{transition:opacity .2s,visibility .2s}}
-/* on a short screen the single lines would run together */
-@media(max-height:480px){.rail-marks s:not([class]){display:none}}
-@media print{.rail,.rail-marks{display:none}}
+@media print{.rail,.rail-lines{display:none!important}}
